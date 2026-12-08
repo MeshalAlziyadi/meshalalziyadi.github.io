@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>م. مشعل عوض الزيادي | منظومة إدارة المرافق والأصول الذكية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <!-- Fonts: Cairo & Tajawal (AR) + Plus Jakarta Sans & Inter (EN) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        ar: ['"Cairo"', '"Tajawal"', 'sans-serif'],
+                        en: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        raha: {
+                            bg: '#141712',
+                            surface: '#1b1f18',
+                            surfaceAlt: '#23281f',
+                            border: '#2e3529',
+                            ink: '#f3f1ea',
+                            muted: '#a8a69d',
+                            accent: '#b7c47a',
+                            accentHover: '#c7d48c',
+                            sage: '#7fa382',
+                            amber: '#dfb063',
+                            danger: '#d9776c'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#141712;color-scheme:dark}
+        html {
+            scroll-behavior: smooth;
+        }
+        html[lang="ar"] body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+        }
+        html[lang="en"] body {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+        /* Modern refresh */
+        /* Faded photo placeholder next to the name */
+        #top [data-i18n="leaderName"] { display: flex; align-items: center; gap: .75rem; }
+        #top [data-i18n="leaderName"]::before { content: ""; flex: none; width: 4.5rem; height: 4.5rem; border-radius: 50%; border: 2px solid #b7c47a; opacity: .55; background: radial-gradient(circle at 50% 38%, #b7c47a 0 18%, transparent 19%), radial-gradient(ellipse at 50% 100%, #b7c47a 0 40%, transparent 41%); }
+        html[lang="ar"] .in-en, html[lang="en"] .in-ar { display: none; }
+        #top { background: radial-gradient(60rem 24rem at 80% 0%, rgba(183,196,122,.16), transparent 70%); }
+        div:has(> #hero-badge-text) { display: none; }
+        main section { scroll-margin-top: 7rem; }
+        main section + section, main section + div { margin-top: 4rem; }
+        #pillar-tabs button, #items-grid > details, #services .rounded-2xl { border-radius: 1.25rem; transition: transform .2s, border-color .2s; }
+        #pillar-tabs button:hover, #services .rounded-2xl:hover { transform: translateY(-3px); border-color: #b7c47a; }
+        header { backdrop-filter: blur(16px); }
+        button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #b7c47a; outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+        /* Custom subtle range slider styling */
+        input[type="range"].raha-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 999px;
+            background: #2e3529;
+            outline: none;
+        }
+        input[type="range"].raha-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #b7c47a;
+            border: 2px solid #141712;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        input[type="range"].raha-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+            background: #c7d48c;
+        }
+        input[type="range"].raha-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #b7c47a;
+            border: 2px solid #141712;
+            cursor: pointer;
+        }
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #141712 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #isolated-brochure-mount {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-raha-bg text-raha-ink antialiased selection:bg-raha-accent selection:text-raha-bg">
+
+    <!-- Toast Notification -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 inset-x-0 mx-auto w-fit max-w-md px-4 py-3 rounded-xl bg-raha-surfaceAlt border border-raha-accent/60 text-xs sm:text-sm font-bold text-raha-ink shadow-2xl hidden items-center gap-2.5 z-50 no-print">
+        <i class="fa-solid fa-circle-check text-raha-accent shrink-0"></i>
+        <span id="toast-text"></span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-raha-bg/95 backdrop-blur border-b border-raha-border no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
+            <!-- Bold Name & System Subtitle (No RAHA / راحة) -->
+            <a href="#top" class="flex items-center gap-3 min-w-0 group">
+                <span class="w-10 h-10 rounded-xl bg-raha-accent text-raha-bg flex items-center justify-center font-extrabold shadow-sm shrink-0 group-hover:bg-raha-accentHover transition">
+                    <i class="fa-solid fa-layer-group text-sm"></i>
+                </span>
+                
+            </a>
+
+            <!-- Section Navigation (Desktop) -->
+            <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-5 text-xs lg:text-sm font-bold text-raha-muted">
+                <a href="#pillars-data" class="hover:text-raha-ink transition py-1" data-i18n="navPillars">المحاور والبيانات</a>
+                <a href="#services" class="hover:text-raha-ink transition py-1" data-i18n="navServices">الخدمات التخصصية</a>
+                <a href="#pillars-data" class="hover:text-raha-ink transition py-1" data-i18n="navSimulator">الحاسبات</a>
+                <a href="#comparison" class="hover:text-raha-ink transition py-1" data-i18n="navComparison">مصفوفة المقارنة</a>
+            </nav>
+
+            <!-- Prominent AR / EN Switcher + Isolated Brochure Icon + Quick Request -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="lang-switch-btn" type="button" onclick="toggleLanguage()" class="px-3.5 py-1.5 rounded-xl bg-raha-surfaceAlt hover:bg-raha-border border border-raha-accent/50 text-xs font-extrabold text-raha-ink flex items-center gap-2 transition cursor-pointer shadow-sm" aria-label="Switch between Arabic and English">
+                    <i class="fa-solid fa-language text-raha-accent text-sm"></i>
+                    <span id="lang-switch-label">English</span>
+                </button>
+
+                <!-- أيقونة البروشور المنعزلة -->
+                <button id="brochure-icon-btn" type="button" onclick="toggleIsolatedBrochure()" aria-expanded="false" aria-controls="isolated-brochure-mount" class="px-3.5 py-1.5 rounded-xl bg-raha-surfaceAlt hover:bg-raha-border border border-raha-amber/60 text-xs font-extrabold text-raha-amber flex items-center gap-1.5 transition cursor-pointer shadow-sm" title="Brochure">
+                    <i class="fa-solid fa-file-lines text-xs"></i>
+                    <span data-i18n="brochureIconLabel">البروشور</span>
+                </button>
+
+                <button type="button" onclick="openRequestModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-raha-accent hover:bg-raha-accentHover text-raha-bg text-xs font-extrabold transition cursor-pointer">
+                    <i class="fa-solid fa-paper-plane text-[11px]"></i>
+                    <span data-i18n="ctaRequest">طلب خدمة</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Compact Mobile Sub-Nav -->
+        <div class="flex md:hidden items-center gap-2 overflow-x-auto px-4 py-2 border-t border-raha-border/70 bg-raha-surface/60 text-xs font-bold text-raha-muted no-scrollbar">
+            <a href="#pillars-data" class="px-2.5 py-1 rounded-lg bg-raha-surface border border-raha-border whitespace-nowrap hover:text-raha-ink" data-i18n="navPillars">المحاور والبيانات</a>
+            <a href="#services" class="px-2.5 py-1 rounded-lg bg-raha-surface border border-raha-border whitespace-nowrap hover:text-raha-ink" data-i18n="navServices">الخدمات التخصصية</a>
+            <a href="#pillars-data" class="px-2.5 py-1 rounded-lg bg-raha-surface border border-raha-border whitespace-nowrap hover:text-raha-ink" data-i18n="navSimulator">الحاسبات</a>
+            <a href="#comparison" class="px-2.5 py-1 rounded-lg bg-raha-surface border border-raha-border whitespace-nowrap hover:text-raha-ink" data-i18n="navComparison">مصفوفة المقارنة</a>
+            <button type="button" onclick="toggleIsolatedBrochure()" class="px-2.5 py-1 rounded-lg bg-raha-surfaceAlt border border-raha-amber/50 text-raha-amber whitespace-nowrap font-extrabold cursor-pointer">
+                <i class="fa-solid fa-file-lines text-[10px] me-1"></i>
+                <span data-i18n="brochureIconLabel">البروشور</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- حاوية تركيب البروشور المنعزلة: فارغة ومخمّدة تماماً حتى يتم النقر على أيقونة البروشور -->
+    <div id="isolated-brochure-mount" class="empty:hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6" aria-live="polite"></div>
+
+    <!-- Compact Hero Strip -->
+    <section id="top" class="border-b border-raha-border bg-gradient-to-b from-raha-surface/80 to-raha-bg no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-raha-surfaceAlt border border-raha-accent/40 text-xs font-extrabold text-raha-accent">
+                        <span class="w-2 h-2 rounded-full bg-raha-accent"></span>
+                        <span id="hero-badge-text">6 محاور تشغيلية • 24 عنصراً استراتيجياً ومؤشر أداء (KPIs)</span>
+                    </div>
+                    <div class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-raha-ink leading-tight" data-i18n="leaderName">
+                        م. مشعل عوض الزيادي
+                    </div>
+                    <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-raha-accent leading-snug" data-i18n="heroTitle">منظومة المرافق الذكية</h1>
+                    
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#pillars-data" class="px-4 py-2.5 rounded-xl bg-raha-accent hover:bg-raha-accentHover text-raha-bg text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 transition">
+                            <i class="fa-solid fa-table-list"></i>
+                            <span data-i18n="heroCtaExplore">استعراض المحاور الاستراتيجية</span>
+                        </a>
+                        <a href="#pillars-data" class="px-4 py-2.5 rounded-xl bg-raha-surfaceAlt hover:bg-raha-border border border-raha-border text-raha-ink text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition">
+                            <i class="fa-solid fa-calculator text-raha-accent"></i>
+                            <span data-i18n="heroCtaSim">احسب خسائرك حسب المحور</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-span-full w-full grid grid-cols-2 sm:grid-cols-5 gap-2"><div class="p-4 rounded-2xl bg-raha-surface border border-raha-border text-center"><div dir="ltr" class="text-3xl font-extrabold text-raha-accent" data-count="20" data-suffix="+">20+</div><div class="text-xs text-raha-muted mt-1"><span class="in-ar">عقد خدمات مرافق</span><span class="in-en">Facility service contracts</span></div></div><div class="p-4 rounded-2xl bg-raha-surface border border-raha-border text-center"><div dir="ltr" class="text-3xl font-extrabold text-raha-accent" data-count="120" data-suffix="+">120+</div><div class="text-xs text-raha-muted mt-1"><span class="in-ar">أصل ومنظومة مدعومة</span><span class="in-en">Assets supported</span></div></div><div class="p-4 rounded-2xl bg-raha-surface border border-raha-border text-center"><div dir="ltr" class="text-3xl font-extrabold text-raha-accent" data-count="88" data-suffix="%">88%</div><div class="text-xs text-raha-muted mt-1"><span class="in-ar">التزام SLA بعد أن كان 73%</span><span class="in-en">SLA compliance, up from 73%</span></div></div><div class="p-4 rounded-2xl bg-raha-surface border border-raha-border text-center"><div dir="ltr" class="text-3xl font-extrabold text-raha-accent" data-count="92" data-suffix="%">92%</div><div class="text-xs text-raha-muted mt-1"><span class="in-ar">امتثال تدقيق ISO 55001</span><span class="in-en">ISO 55001 audit compliance</span></div></div><div class="p-4 rounded-2xl bg-raha-surface border border-raha-border text-center"><div dir="ltr" class="text-3xl font-extrabold text-raha-accent" data-count="10" data-suffix="+">10+</div><div class="text-xs text-raha-muted mt-1"><span class="in-ar">مقاولين تمت قيادتهم</span><span class="in-en">Contractors led</span></div></div></div><span id="total-items-badge" hidden></span>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16 no-print">
+
+        <section id="power" class="p-5 rounded-2xl bg-raha-surface border border-raha-border text-center space-y-3">
+            <style>
+                #power .node{border:2px solid #4b5340;border-radius:.9rem;padding:.6rem .3rem;font-size:.75rem;font-weight:700;opacity:.4;transition:opacity .5s,border-color .5s,box-shadow .5s}
+                #power .node.on{opacity:1;border-color:#b7c47a;box-shadow:0 0 18px rgba(183,196,122,.35)}
+                #power .node.batt.on{border-color:#e5a54b;box-shadow:0 0 18px rgba(229,165,75,.4)}
+                #power .bus{height:5px;border-radius:5px;background:#4b5340;transition:background .5s}
+                #power .bus.on{background:#b7c47a}
+            </style>
+            <h2 class="text-xl font-extrabold text-raha-ink"><span class="in-ar">ماذا يحدث لو انقطعت الكهرباء؟</span><span class="in-en">What happens if the power fails?</span></h2>
+            <div class="grid grid-cols-3 gap-2 text-raha-ink">
+                <div class="node on" data-n="grid">⚡ <span class="in-ar">الشبكة</span><span class="in-en">Grid</span></div>
+                <div class="node" data-n="gen">⚙️ <span class="in-ar">المولد</span><span class="in-en">Generator</span></div>
+                <div class="node batt" data-n="ups">🔋 UPS</div>
+            </div>
+            <div class="bus on" data-n="bus"></div>
+            <div class="grid grid-cols-3 gap-2 text-raha-ink">
+                <div class="node on" data-n="crit"><span class="in-ar">الأحمال الحرجة</span><span class="in-en">Critical loads</span></div>
+                <div class="node on" data-n="light"><span class="in-ar">الإنارة الأساسية</span><span class="in-en">Essential lighting</span></div>
+                <div class="node on" data-n="hvac"><span class="in-ar">التكييف</span><span class="in-en">HVAC</span></div>
+            </div>
+            <p id="power-msg" role="status" class="text-sm font-bold text-raha-accent min-h-[2.5rem]"><span class="in-ar">الوضع طبيعي</span><span class="in-en">Normal operation</span></p>
+            <label class="flex justify-center items-center gap-2 text-xs font-bold text-raha-muted cursor-pointer"><input id="power-fail" type="checkbox"> <span class="in-ar">سيناريو نادر: المولد يفشل في الإقلاع</span><span class="in-en">Rare scenario: generator fails to start</span></label>
+            <ol id="power-log" class="text-xs text-start text-raha-ink space-y-1 max-w-xl mx-auto"></ol>
+            <button id="power-btn" type="button" class="px-6 py-2.5 rounded-xl bg-raha-accent text-raha-bg font-extrabold cursor-pointer disabled:opacity-40"><span class="in-ar">اقطع الكهرباء</span><span class="in-en">Cut the power</span></button>
+            <p class="text-[11px] text-raha-muted"><span class="in-ar">محاكاة توضيحية مسرّعة، والتسلسل الفعلي يعتمد على تصميم المنشأة.</span><span class="in-en">Accelerated illustration; the real sequence depends on the facility design.</span></p>
+        </section>
+        <script>
+        (() => {
+            const btn = document.getElementById('power-btn');
+            const NORMAL = [
+                ['ups crit', 't = 0 s', 'فقد المصدر: العاكس يغذي الحمل الحرج من البطارية. في UPS مزدوج التحويل زمن النقل صفر', 'Source lost: inverter feeds critical load from battery. Double-conversion UPS has zero transfer time'],
+                ['ups crit gen', 't ≈ 1–3 s', 'تأخير مقصود قبل أمر الإقلاع حتى لا يعمل المولد بسبب هبوط لحظي', 'Intentional start delay so momentary dips do not start the generator'],
+                ['gen bus ups crit light', 't ≤ 10 s', 'ATS ينقل بعد استقرار الجهد والتردد. حد الـ 10 ثوانٍ لأنظمة الطوارئ من فئة Type 10 في NFPA 110', 'ATS transfers once voltage and frequency settle. 10 s is the NFPA 110 Type 10 limit for emergency systems'],
+                ['gen bus crit light hvac', 'Block loading', 'إدخال التكييف على دفعات لتحديد هبوط التردد والجهد الناتج عن تيار بدء المحركات', 'HVAC added in blocks to limit frequency and voltage dips from motor starting current'],
+                ['grid bus crit light hvac gen', 'Retransfer', 'الرجوع للشبكة بعد تأخير للتأكد من استقرارها، ثم تبريد المولد دون حمل قبل إطفائه', 'Retransfer after a stability delay, then generator cools down unloaded before stopping']
+            ];
+            const FAIL = [
+                NORMAL[0], NORMAL[1],
+                ['ups crit', 'Overcrank', 'المولد لم يقلع: إنذار فشل الإقلاع، والبطارية تتناقص. افحص بطاريات البدء والوقود ووضع AUTO', 'No start: overcrank alarm while the battery drains. Check starting batteries, fuel and AUTO mode'],
+                ['ups crit', 'Load shedding', 'فصل الأحمال غير الضرورية عن UPS لإطالة زمن البطارية، وبدء إيقاف منظم للأنظمة', 'Shed non-essential UPS load to extend autonomy and begin orderly shutdown'],
+                ['', 'Battery end', 'انتهت البطارية قبل توفر مصدر بديل: توقف الأحمال الحرجة. الوقاية: اختبار دوري بالحمل ومسار احتياطي N+1', 'Battery exhausted before another source: critical loads drop. Prevention: periodic load testing and N+1']
+            ];
+            let timers = [];
+            btn.addEventListener('click', () => {
+                const steps = document.getElementById('power-fail').checked ? FAIL : NORMAL;
+                const log = document.getElementById('power-log');
+                log.innerHTML = '';
+                btn.disabled = true;
+                timers.forEach(clearTimeout);
+                timers = steps.map(([on, tag, ar, en], i) => setTimeout(() => {
+                    document.querySelectorAll('#power [data-n]').forEach(el => el.classList.toggle('on', on.split(' ').includes(el.dataset.n)));
+                    log.insertAdjacentHTML('beforeend', `<li class="border-s-2 border-raha-accent ps-3"><bdi class="font-extrabold text-raha-accent">${tag}</bdi> <span class="in-ar">${ar}</span><span class="in-en">${en}</span></li>`);
+                    document.getElementById('power-msg').textContent = (i + 1) + ' / ' + steps.length;
+                    if (i === steps.length - 1) btn.disabled = false;
+                }, i * 2800));
+            });
+        })();
+        </script>
+        <section id="about" class="p-5 sm:p-6 rounded-2xl bg-raha-surface border border-raha-border space-y-3">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-raha-ink"><span class="in-ar">عني</span><span class="in-en">About me</span></h2>
+            <p class="text-sm text-raha-muted leading-relaxed"><span class="in-ar">بكالوريوس هندسة كهربائية، متخصص في هندسة المرافق وإدارة الأصول والمشاريع وموثوقية الأنظمة والسلامة.</span><span class="in-en">B.Sc. in Electrical Engineering, focused on facilities engineering, asset and project management, system reliability and safety.</span></p>
+            
+            <div dir="ltr" class="flex flex-wrap gap-2 text-xs font-extrabold text-raha-accent"><span class="px-3 py-1 rounded-full border border-raha-border">NEBOSH-IGC</span><span class="px-3 py-1 rounded-full border border-raha-border">CAMA</span><span class="px-3 py-1 rounded-full border border-raha-border">CMRP</span><span class="px-3 py-1 rounded-full border border-raha-border">CFM</span><span class="px-3 py-1 rounded-full border border-raha-border">FMP</span><span class="px-3 py-1 rounded-full border border-raha-border">PMP</span></div>
+        <h3 class="text-base font-extrabold text-raha-ink pt-3"><span class="in-ar">الخبرات</span><span class="in-en">Experience</span></h3><ol class="space-y-4"><li class="border-s-2 border-raha-accent ps-4"><div class="text-sm font-extrabold text-raha-ink"><span class="in-ar">مدير مشروع | مهندس أول إدارة مرافق</span><span class="in-en">Project Manager | Senior FM Engineer</span></div><div class="text-xs font-bold text-raha-accent"><span class="in-ar">معادن</span><span class="in-en">Ma'aden</span> • <span class="in-ar">الرياض</span><span class="in-en">Riyadh</span></div><p class="text-xs text-raha-muted mt-1"><span class="in-ar">المرافق والأصول والصيانة ومشاريع البنية التحتية.</span><span class="in-en">Facilities, assets, maintenance and infrastructure projects.</span></p></li><li class="border-s-2 border-raha-accent ps-4"><div class="text-sm font-extrabold text-raha-ink"><span class="in-ar">مهندس إدارة مرافق</span><span class="in-en">Facilities Management Engineer</span></div><div class="text-xs font-bold text-raha-accent"><span class="in-ar">الخطوط الحديدية السعودية (SAR)</span><span class="in-en">Saudi Arabia Railways (SAR)</span> • <span class="in-ar">الرياض والقصيم والمجمعة</span><span class="in-en">Riyadh, Al-Qassim and Al-Majmaah</span></div><p class="text-xs text-raha-muted mt-1"><span class="in-ar">صيانة المحطات والأنظمة الكهربائية والحريق وBMS.</span><span class="in-en">Station maintenance, electrical, fire and BMS.</span></p></li><li class="border-s-2 border-raha-accent ps-4"><div class="text-sm font-extrabold text-raha-ink"><span class="in-ar">مهندس موقع</span><span class="in-en">Site Engineer</span></div><div class="text-xs font-bold text-raha-accent"><span class="in-ar">موبي سيرف القابضة</span><span class="in-en">Mobiserve Holding</span> • <span class="in-ar">منطقة الرياض</span><span class="in-en">Riyadh Region</span></div><p class="text-xs text-raha-muted mt-1"><span class="in-ar">أنظمة الحريق وUPS والتكييف.</span><span class="in-en">Fire systems, UPS and HVAC.</span></p></li></ol></section>
+
+        <!-- SECTION 1: 6 CORE PILLARS & BROAD STRATEGIC ITEMS WITH KPIs -->
+        <section id="pillars-data" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-raha-border pb-4">
+                <div>
+                    <span class="text-xs font-extrabold text-raha-accent uppercase tracking-wider" data-i18n="sec1Tag">الإطار الاستراتيجي والتشغيلي</span>
+                    <h2 class="text-xl sm:text-3xl font-extrabold text-raha-ink mt-1" data-i18n="sec1Title">المحاور الستة</h2>
+                </div>
+                <div class="text-xs font-bold text-raha-muted bg-raha-surface px-3 py-1.5 rounded-xl border border-raha-border w-fit">
+                    <span id="visible-items-count" class="text-raha-accent font-en">24</span>
+                    <span data-i18n="itemsShownSuffix">عنصر معروض</span>
+                </div>
+            </div>
+
+            <!-- Pillar Filter Tabs & Search -->
+            <div class="bg-raha-surface border border-raha-border rounded-2xl p-3 sm:p-4 space-y-3">
+                <div id="pillar-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 border-t-4 border-raha-accent pt-3">
+                    <!-- Populated via JS -->
+                </div>
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass text-raha-muted text-xs absolute top-1/2 -translate-y-1/2 start-3.5"></i>
+                    <input id="item-search" type="text" oninput="renderOperationalItems()" class="w-full ps-9 pe-4 py-2 rounded-xl bg-raha-bg border border-raha-border text-xs sm:text-sm text-raha-ink placeholder:text-raha-muted/70 focus:outline-none focus:border-raha-accent" placeholder="ابحث عن محور استراتيجي أو مؤشر أداء (KPI)..." data-i18n-placeholder="searchPlaceholder">
+                </div>
+            </div>
+            <div id="pillar-calc" hidden class="p-4 rounded-2xl bg-raha-surface border border-raha-border space-y-3 max-w-xl mx-auto"></div>
+
+            <!-- Scannable Broad Strategic Items Grid -->
+            <div id="items-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 2: SPECIALIZED SERVICES (الخدمات التخصصية) -->
+        <section id="services" class="space-y-6">
+            <div class="border-b border-raha-border pb-4">
+                <span class="text-xs font-extrabold text-raha-accent uppercase tracking-wider" data-i18n="sec2Tag">نطاقات التنفيذ المتخصصة</span>
+                <h2 class="text-xl sm:text-3xl font-extrabold text-raha-ink mt-1" data-i18n="sec2Title">الخدمات التخصصية</h2>
+            </div>
+
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+        <div class="flex justify-center no-print"><button id="cmp-btn" type="button" aria-expanded="false" aria-controls="comparison" onclick="toggleComparison()" class="flex flex-col items-center gap-2 px-6 py-4 rounded-2xl bg-raha-surface border border-raha-border text-raha-ink text-sm font-extrabold cursor-pointer"><i class="fa-solid fa-scale-balanced text-2xl text-raha-accent"></i><span data-i18n="navComparison">مصفوفة المقارنة</span></button></div>
+        <section id="comparison" hidden class="space-y-6">
+            <div class="border-b border-raha-border pb-4">
+                <span class="text-xs font-extrabold text-raha-accent uppercase tracking-wider" data-i18n="sec4Tag">الفرق المنهجي والتشغيلي</span>
+                <h2 class="text-xl sm:text-3xl font-extrabold text-raha-ink mt-1" data-i18n="sec4Title">مصفوفة المقارنة الفنية والإدارية</h2>
+            </div>
+
+            <div class="bg-raha-surface border border-raha-border rounded-2xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-start border-collapse">
+                        <thead>
+                            <tr class="bg-raha-surfaceAlt border-b border-raha-border text-xs sm:text-sm">
+                                <th class="py-3.5 px-4 text-start font-extrabold text-raha-ink w-1/4" data-i18n="colDimension">البعد الفني / الإداري</th>
+                                <th class="py-3.5 px-4 text-start font-extrabold text-raha-danger w-[37.5%]" data-i18n="colReactive">التشغيل التقليدي العشوائي</th>
+                                <th class="py-3.5 px-4 text-start font-extrabold text-raha-accent w-[37.5%]" data-i18n="colRaha">منظومة راحة المؤسسية</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparison-tbody" class="divide-y divide-raha-border text-xs sm:text-sm">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    <section id="contact" class="p-5 rounded-2xl bg-raha-surface border border-raha-border text-center space-y-3">
+            <h2 class="text-xl font-extrabold text-raha-ink"><span class="in-ar">تواصل معي</span><span class="in-en">Contact me</span></h2>
+            <div class="flex flex-wrap justify-center gap-3 text-sm font-bold text-raha-ink">
+                <a class="px-4 py-2 rounded-xl border border-raha-border" href="mailto:Meshal.Alziyadi@outlook.com"><i class="fa-solid fa-envelope text-raha-accent"></i> <bdi>Meshal.Alziyadi@outlook.com</bdi></a>
+                <a class="px-4 py-2 rounded-xl border border-raha-border" href="https://www.linkedin.com/in/meshal-alziyadi-ba540a220" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin text-raha-accent"></i> LinkedIn</a>
+                <a class="px-4 py-2 rounded-xl border border-raha-border" href="https://wa.me/966557111926" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp text-raha-accent"></i> <span class="in-ar">واتساب</span><span class="in-en">WhatsApp</span></a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-raha-border bg-raha-surface/60 py-6 mt-8 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-raha-muted">
+            <div class="font-bold text-raha-ink">
+                <span data-i18n="leaderName">م. مشعل عوض الزيادي</span> — <span data-i18n="systemSubtitle">منظومة إدارة المرافق والأصول الذكية</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="footer-scope-text">6 محاور • 24 عنصراً ومؤشر أداء</span>
+                <button type="button" onclick="toggleIsolatedBrochure()" class="text-raha-amber hover:underline font-bold cursor-pointer" data-i18n="brochureIconLabel">البروشور</button>
+                <button type="button" onclick="openRequestModal()" class="text-raha-accent hover:underline font-bold cursor-pointer" data-i18n="ctaRequest">طلب خدمة</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Service / Assessment Request Modal -->
+    <div id="request-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs hidden items-center justify-center p-4 no-print">
+        <div class="bg-raha-surface border border-raha-border rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-raha-border pb-3">
+                <h3 id="modal-heading" class="text-base sm:text-lg font-extrabold text-raha-ink" data-i18n="modalTitle">طلب خدمة أو تقييم تشغيلي</h3>
+                <button type="button" onclick="closeRequestModal()" aria-label="Close modal" class="w-8 h-8 rounded-lg bg-raha-surfaceAlt hover:bg-raha-border text-raha-muted hover:text-raha-ink flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="handleRequestSubmit(event)" class="space-y-3.5 text-xs sm:text-sm">
+                <div>
+                    <label for="req-org" class="block font-bold text-raha-muted mb-1" data-i18n="lblOrg">الجهة / المنشأة</label>
+                    <input id="req-org" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-raha-bg border border-raha-border text-raha-ink focus:outline-none focus:border-raha-accent">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="req-name" class="block font-bold text-raha-muted mb-1" data-i18n="lblName">الاسم / الصفة</label>
+                        <input id="req-name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-raha-bg border border-raha-border text-raha-ink focus:outline-none focus:border-raha-accent">
+                    </div>
+                    <div>
+                        <label for="req-contact" class="block font-bold text-raha-muted mb-1" data-i18n="lblContact">البريد أو الجوال</label>
+                        <input id="req-contact" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-raha-bg border border-raha-border text-raha-ink focus:outline-none focus:border-raha-accent">
+                    </div>
+                </div>
+                <div>
+                    <label for="req-notes" class="block font-bold text-raha-muted mb-1" data-i18n="lblScope">الخدمة المطلوبة أو ملخص الحاسبة</label>
+                    <textarea id="req-notes" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-raha-bg border border-raha-border text-raha-ink focus:outline-none focus:border-raha-accent"></textarea>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeRequestModal()" class="px-4 py-2 rounded-xl bg-raha-surfaceAlt hover:bg-raha-border text-raha-muted font-bold transition cursor-pointer" data-i18n="btnCancel">إلغاء</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-raha-accent hover:bg-raha-accentHover text-raha-bg font-extrabold transition cursor-pointer" data-i18n="btnSubmit">إرسال الطلب</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. 6 CORE PILLARS & BROAD HIGH-IMPACT STRATEGIC ITEMS WITH KPIs
+        // =========================================================================
+        const PILLARS = [
+            {
+                id: 'maintenance',
+                icon: 'fa-screwdriver-wrench',
+                ar: { name: 'الصيانة الوقائية والتنبؤية والموثوقية', short: 'الصيانة والموثوقية' },
+                en: { name: 'Preventive, Predictive Maintenance & Reliability', short: 'Maintenance & Reliability' }
+            },
+            {
+                id: 'assets',
+                icon: 'fa-boxes-stacked',
+                ar: { name: 'حوكمة الأصول وإدارة دورة الحياة', short: 'حوكمة الأصول' },
+                en: { name: 'Asset Governance & Lifecycle Management', short: 'Asset Governance' }
+            },
+            {
+                id: 'hse',
+                icon: 'fa-shield-halved',
+                ar: { name: 'ثقافة السلامة والامتثال وحوكمة المخاطر', short: 'السلامة والامتثال' },
+                en: { name: 'Safety Culture, Compliance & Risk Governance', short: 'HSE & Compliance' }
+            },
+            {
+                id: 'energy',
+                icon: 'fa-bolt',
+                ar: { name: 'كفاءة الطاقة والاستدامة والمرافق الذكية', short: 'الطاقة والاستدامة' },
+                en: { name: 'Energy Efficiency, Sustainability & Smart BMS', short: 'Energy & Sustainability' }
+            },
+            {
+                id: 'projects',
+                icon: 'fa-compass-drafting',
+                ar: { name: 'إدارة المشاريع الكبرى والجاهزية التشغيلية', short: 'المشاريع والجاهزية' },
+                en: { name: 'Major Projects & Operational Readiness', short: 'Projects & Readiness' }
+            },
+            {
+                id: 'governance',
+                icon: 'fa-chart-line',
+                ar: { name: 'التخطيط المالي وحوكمة العقود والمؤشرات', short: 'الحوكمة والمؤشرات' },
+                en: { name: 'Financial Planning, Contract Governance & KPIs', short: 'Governance & KPIs' }
+            }
+        ];
+
+        // 24 broad, high-impact strategic items (4 per pillar) with code, scope, and KPI
+        const OPERATIONAL_ITEMS = [
+            // --- Pillar 1: Maintenance & Reliability (4 broad items) ---
+            { code: 'MNT-01', pillar: 'maintenance', ar: { title: 'منظومة الصيانة الوقائية والتنبؤية لرفع موثوقية الأنظمة (MTBF)', kpi: 'KPI: جاهزية تشغيلية ≥ 98.5%' }, en: { title: 'Preventive & Predictive Maintenance for System Reliability (MTBF)', kpi: 'KPI: ≥ 98.5% Operational Uptime' } },
+            { code: 'MNT-02', pillar: 'maintenance', ar: { title: 'إدارة المرافق والأنظمة الكهروميكانيكية الحرجة باستمرارية عالية', kpi: 'KPI: استمرارية تشغيل (OEE) مستدامة' }, en: { title: 'Critical Electromechanical & Utility Operations Continuity', kpi: 'KPI: Sustained OEE & Zero Critical Outage' } },
+            { code: 'MNT-03', pillar: 'maintenance', ar: { title: 'حوكمة أوامر العمل والاتفاقيات (CMMS / SLA) والتحليل الجذري للأعطال', kpi: 'KPI: التزام SLA ≥ 95% وخفض الأعطال المتكررة' }, en: { title: 'CMMS / SLA Governance & Root Cause Analysis (RCA)', kpi: 'KPI: ≥ 95% SLA & Lower Repeat Faults' } },
+            { code: 'MNT-04', pillar: 'maintenance', ar: { title: 'تطوير الكوادر الهندسية والميدانية وإدارة المخزون الاستراتيجي', kpi: 'KPI: جاهزية فنية شاملة للفرق وقطع الغيار' }, en: { title: 'Technical Team Capability & Strategic Spares Governance', kpi: 'KPI: Full Field Readiness & Spares Coverage' } },
+
+            // --- Pillar 2: Asset Governance & Lifecycle (4 broad items) ---
+            { code: 'AST-01', pillar: 'assets', ar: { title: 'تطوير السياسات والأطر المؤسسية لحوكمة الأصول وفق ISO 55001', kpi: 'KPI: توافق مؤسسي مع معيار ISO 55001' }, en: { title: 'Asset Governance Policies & Frameworks Aligned with ISO 55001', kpi: 'KPI: ISO 55001 Governance Alignment' } },
+            { code: 'AST-02', pillar: 'assets', ar: { title: 'إدارة دورة الحياة الكاملة للأصول وتقييم الحالة الفنية والجدوى (TCO)', kpi: 'KPI: خفض التكلفة الكلية للملكية (TCO)' }, en: { title: 'End-to-End Asset Lifecycle, Condition & TCO Optimization', kpi: 'KPI: Reduced Total Cost of Ownership' } },
+            { code: 'AST-03', pillar: 'assets', ar: { title: 'تخطيط الإحلال والإنفاق الرأسمالي (CAPEX) طويل الأمد للأصول', kpi: 'KPI: خطة إحلال متوازنة ومستدامة' }, en: { title: 'Long-Term CAPEX Replacement & Capital Planning', kpi: 'KPI: Balanced Multi-Year Capital Plan' } },
+            { code: 'AST-04', pillar: 'assets', ar: { title: 'توحيد سجلات الأصول وربطها بالأنظمة الذكية والبيانات الموثوقة', kpi: 'KPI: دقة سجل الأصول ≥ 99%' }, en: { title: 'Unified Asset Registry & Smart Data Integration', kpi: 'KPI: ≥ 99% Asset Data Accuracy' } },
+
+            // --- Pillar 3: HSE & Compliance (4 broad items) ---
+            { code: 'HSE-01', pillar: 'hse', ar: { title: 'ترسيخ ثقافة «لا ضرر» (Zero Harm) وحوكمة السلامة المؤسسية', kpi: 'KPI: معدل إصابات مهنية صفري (LTIFR = 0)' }, en: { title: '"Zero Harm" Culture & Institutional Safety Governance', kpi: 'KPI: Zero Lost-Time Injury (LTIFR = 0)' } },
+            { code: 'HSE-02', pillar: 'hse', ar: { title: 'الامتثال للمعايير الدولية والرقابية (OSHA / NFPA) والأنظمة الوقائية', kpi: 'KPI: امتثال رقابي وفني ≥ 98%' }, en: { title: 'OSHA / NFPA & Regulatory Code Compliance Governance', kpi: 'KPI: ≥ 98% Regulatory & Fire Compliance' } },
+            { code: 'HSE-03', pillar: 'hse', ar: { title: 'الاستباقية في تحليل المخاطر (HAZOP) وضبط تصاريح العمل الآمنة', kpi: 'KPI: تقييم مخاطر شامل قبل التنفيذ' }, en: { title: 'Proactive HAZOP Risk Assessment & Safe Work Controls', kpi: 'KPI: 100% Pre-Task Risk & PTW Discipline' } },
+            { code: 'HSE-04', pillar: 'hse', ar: { title: 'جاهزية الطوارئ واستمرارية الأعمال (BCP) والتدريب الميداني', kpi: 'KPI: استمرارية أعمال مختبرة وفعالة' }, en: { title: 'Emergency Readiness, Business Continuity (BCP) & Drills', kpi: 'KPI: Tested & Verified BCP Readiness' } },
+
+            // --- Pillar 4: Energy Efficiency & Sustainability (4 broad items) ---
+            { code: 'NRG-01', pillar: 'energy', ar: { title: 'رفع كفاءة الطاقة وتقليل الهدر التشغيلي عبر التدقيق والقياس المستمر', kpi: 'KPI: خفض كثافة استهلاك الطاقة (EUI)' }, en: { title: 'Energy Efficiency & Waste Reduction via Audits & Metering', kpi: 'KPI: Lower Energy Use Intensity (EUI)' } },
+            { code: 'NRG-02', pillar: 'energy', ar: { title: 'تفعيل الأنظمة الذكية والتحكم الآلي (BMS / IoT) لتحسين الأداء', kpi: 'KPI: استقرار وموثوقية التحكم الذكي' }, en: { title: 'Smart Building Systems (BMS / IoT) Optimization', kpi: 'KPI: Automated & Reliable BMS Control' } },
+            { code: 'NRG-03', pillar: 'energy', ar: { title: 'تعزيز الاستدامة البيئية وخفض البصمة الكربونية للمرافق', kpi: 'KPI: تقارير دورية ومستهدفات استدامة' }, en: { title: 'Environmental Sustainability & Carbon Footprint Reduction', kpi: 'KPI: Measurable Sustainability & GHG Targets' } },
+            { code: 'NRG-04', pillar: 'energy', ar: { title: 'مقارنة الأداء الطاقي بين المنشآت وتبني الحلول الموفرة للموارد', kpi: 'KPI: عائد مالي واضح لمبادرات الكفاءة' }, en: { title: 'Cross-Facility Energy Benchmarking & Resource Savings', kpi: 'KPI: Verified ROI on Efficiency Initiatives' } },
+
+            // --- Pillar 5: Major Projects & Operational Readiness (4 broad items) ---
+            { code: 'PRJ-01', pillar: 'projects', ar: { title: 'قيادة مشاريع البنية التحتية والتطوير من التخطيط حتى التسليم', kpi: 'KPI: التزام بالجدول الزمني والميزانية' }, en: { title: 'Leading Infrastructure Projects from Planning to Handover', kpi: 'KPI: On-Schedule & On-Budget Delivery' } },
+            { code: 'PRJ-02', pillar: 'projects', ar: { title: 'ضبط جودة التنفيذ الهندسي والاختبارات والتشغيل (T&C)', kpi: 'KPI: اجتياز اختبارات التشغيل والاعتماد' }, en: { title: 'Engineering QA/QC, Testing & Commissioning (T&C)', kpi: 'KPI: Full Commissioning & Quality Sign-Off' } },
+            { code: 'PRJ-03', pillar: 'projects', ar: { title: 'ضمان الجاهزية التشغيلية الكاملة والاستلام المنضبط للمرافق', kpi: 'KPI: جاهزية تشغيلية كاملة يوم التسليم' }, en: { title: 'Operational Readiness & Structured Facility Handover', kpi: 'KPI: 100% Day-One Operational Readiness' } },
+            { code: 'PRJ-04', pillar: 'projects', ar: { title: 'إدارة التغيير والمخاطر أثناء المشاريع دون تعطيل العمليات القائمة', kpi: 'KPI: صفر توقف غير مخطط للمرافق القائمة' }, en: { title: 'Project Risk & Change Control with Zero Live Disruption', kpi: 'KPI: 0 Unplanned Live Facility Downtime' } },
+
+            // --- Pillar 6: Financial Planning, Contract Governance & KPIs (4 broad items) ---
+            { code: 'GOV-01', pillar: 'governance', ar: { title: 'بناء السياسات والإجراءات التشغيلية وهيكلة الحوكمة المؤسسية', kpi: 'KPI: وضوح الصلاحيات وحوكمة الإجراءات' }, en: { title: 'Operating Policies, Procedures & Institutional Governance', kpi: 'KPI: Clear DoA, SOPs & Governance Structure' } },
+            { code: 'GOV-02', pillar: 'governance', ar: { title: 'إدارة الميزانيات التشغيلية (OPEX) وترشيد الإنفاق وتعظيم العائد', kpi: 'KPI: انضباط الميزانية وتعظيم العائد' }, en: { title: 'OPEX Budget Governance, Spend Optimization & ROI', kpi: 'KPI: Budget Discipline & Maximized Return' } },
+            { code: 'GOV-03', pillar: 'governance', ar: { title: 'حوكمة عقود مزودي الخدمات وربط المستخلصات بمؤشرات الأداء', kpi: 'KPI: مطابقة العقود والأداء بنسبة 100%' }, en: { title: 'Service Provider Contract Governance & KPI-Linked Billing', kpi: 'KPI: 100% Performance-Verified Contracts' } },
+            { code: 'GOV-04', pillar: 'governance', ar: { title: 'التقارير التنفيذية والتحسين المستمر المبني على المؤشرات (KPIs)', kpi: 'KPI: متابعة دورية وقياس مستدام للتحسن' }, en: { title: 'Executive KPI Reporting & Continuous Improvement', kpi: 'KPI: Timely Executive Insights & CIP Tracking' } }
+        ];
+
+        // =========================================================================
+        // 2. SPECIALIZED SERVICES (الخدمات التخصصية)
+        // =========================================================================
+        const SERVICES = [
+            {
+                id: 'audit',
+                icon: 'fa-magnifying-glass-chart',
+                badge: { ar: 'تشخيص وفحص', en: 'Diagnostic' },
+                ar: {
+                    title: 'تدقيق وتقييم الأصول والمرافق',
+                    scope: 'فحص الحالة الفنية للأصول، كفاءة الأنظمة، وتحديد الفجوات التشغيلية مع خطة معالجة مرتبة بالأولوية.',
+                    cta: 'طلب خدمة التدقيق'
+                },
+                en: {
+                    title: 'Asset & Facility Audit',
+                    scope: 'Technical condition assessment, system performance review, and prioritized gap remediation roadmap.',
+                    cta: 'Request Audit Service'
+                }
+            },
+            {
+                id: 'governance',
+                icon: 'fa-sliders',
+                badge: { ar: 'حوكمة ومؤشرات', en: 'Governance' },
+                ar: {
+                    title: 'حوكمة الصيانة ومؤشرات الأداء',
+                    scope: 'بناء إطار SLA/KPI، هيكلة عقود التشغيل، وضبط لوحات المتابعة والميزانية التشغيلية (OPEX).',
+                    cta: 'طلب خدمة الحوكمة'
+                },
+                en: {
+                    title: 'Maintenance Governance & KPIs',
+                    scope: 'SLA/KPI framework design, O&M contract governance, and OPEX budget & dashboard controls.',
+                    cta: 'Request Governance Service'
+                }
+            },
+            {
+                id: 'mep',
+                icon: 'fa-drafting-compass',
+                badge: { ar: 'هندسة وتجديدات', en: 'Engineering' },
+                ar: {
+                    title: 'مراجعة ومطابقة أنظمة MEP والتجديدات',
+                    scope: 'مراجعة الأعمال الكهروميكانيكية، مشاريع التهيئة والتجديد، واختبارات التشغيل والتسليم (T&C).',
+                    cta: 'طلب مراجعة MEP'
+                },
+                en: {
+                    title: 'MEP & Renovation Review',
+                    scope: 'MEP engineering review, fit-out & renovation oversight, and testing & commissioning verification.',
+                    cta: 'Request MEP Review'
+                }
+            },
+            {
+                id: 'hse',
+                icon: 'fa-shield-virus',
+                badge: { ar: 'امتثال وسلامة', en: 'Compliance' },
+                ar: {
+                    title: 'خطط الامتثال والسلامة والمخاطر',
+                    scope: 'مواءمة اشتراطات السلامة والأنظمة الوقائية، تصاريح العمل، وتقليل المخاطر التشغيلية والرقابية.',
+                    cta: 'طلب خطة الامتثال'
+                },
+                en: {
+                    title: 'HSE & Compliance Roadmap',
+                    scope: 'Safety & fire code alignment, permit-to-work controls, and operational/regulatory risk reduction.',
+                    cta: 'Request HSE Roadmap'
+                }
+            },
+            {
+                id: 'handover',
+                icon: 'fa-database',
+                badge: { ar: 'بيانات وتسليم', en: 'Readiness' },
+                ar: {
+                    title: 'تهيئة سجلات الأصول والتشغيل',
+                    scope: 'بناء سجل الأصول المرمز، تجهيز قوائم الصيانة الوقائية، وضمان جاهزية التشغيل والاستلام.',
+                    cta: 'طلب تهيئة السجلات'
+                },
+                en: {
+                    title: 'Asset Register & Handover Readiness',
+                    scope: 'Tagged asset register setup, preventive task schedules, and operational handover readiness.',
+                    cta: 'Request Handover Setup'
+                }
+            }
+        ];
+
+        // =========================================================================
+        // 3. TECHNICAL & ADMINISTRATIVE COMPARISON MATRIX
+        // =========================================================================
+        const COMPARISON_ROWS = [
+            {
+                ar: {
+                    dim: 'تتبع الأصول والبيانات',
+                    reactive: 'جداول متفرقة وبيانات غير محدثة أو مفقودة عند الأعطال.',
+                    raha: 'سجل أصول موحد ومرمز مرتبط بالحالة الفنية والعمر التشغيلي.'
+                },
+                en: {
+                    dim: 'Asset Tracking & Data',
+                    reactive: 'Scattered sheets with outdated or missing records during faults.',
+                    raha: 'Unified tagged asset register linked to condition & lifecycle.'
+                }
+            },
+            {
+                ar: {
+                    dim: 'جدولة الصيانة والاستجابة',
+                    reactive: 'اعتماد غالب على الإصلاح بعد العطل وتأخر معالجة البلاغات.',
+                    raha: 'صيانة وقائية مجدولة، تتبع SLA، ومعالجة جذرية للأعطال المتكررة.'
+                },
+                en: {
+                    dim: 'Maintenance & Response',
+                    reactive: 'Reactive break-fix reliance and delayed ticket resolution.',
+                    raha: 'Scheduled preventive plans, strict SLA tracking, and root-cause fixes.'
+                }
+            },
+            {
+                ar: {
+                    dim: 'مؤشرات الأداء والرقابة',
+                    reactive: 'تقارير انطباعية متأخرة وصعوبة قياس الأداء الحقيقي.',
+                    raha: 'مؤشرات أداء واضحة (KPIs) وقياس مستمر للجاهزية والالتزام.'
+                },
+                en: {
+                    dim: 'KPIs & Oversight',
+                    reactive: 'Delayed subjective updates with limited performance visibility.',
+                    raha: 'Quantified KPIs with continuous tracking of uptime & compliance.'
+                }
+            },
+            {
+                ar: {
+                    dim: 'السلامة والامتثال النظامي',
+                    reactive: 'معالجة مؤقتة للملاحظات ومخاطر امتثال قبل الفحوصات.',
+                    raha: 'انضباط وقائي مستمر، تصاريح عمل، وجاهزية دائمة للامتثال.'
+                },
+                en: {
+                    dim: 'Safety & Compliance',
+                    reactive: 'Last-minute fixes before inspections and elevated risk exposure.',
+                    raha: 'Preventive safety routines, PTW discipline, and audit readiness.'
+                }
+            },
+            {
+                ar: {
+                    dim: 'وضوح التكلفة والأثر المالي',
+                    reactive: 'ارتفاع الطوارئ والهدر وصعوبة ربط الإنفاق بالعائد.',
+                    raha: 'انضباط الميزانية، خفض الهدر الطاقي، وقياس الأثر المالي الفعلي.'
+                },
+                en: {
+                    dim: 'Cost Clarity & Financial Impact',
+                    reactive: 'Emergency spikes, operational waste, and unclear cost return.',
+                    raha: 'Budget discipline, lower energy/waste leakage, and measurable ROI.'
+                }
+            }
+        ];
+
+        // =========================================================================
+        // 4. UI TRANSLATIONS (AR / EN + RTL / LTR)
+        // =========================================================================
+        const UI_TEXT = {
+            ar: {
+                leaderName: 'م. مشعل عوض الزيادي',
+                systemSubtitle: 'منظومة إدارة المرافق والأصول الذكية',
+                navPillars: 'المحاور والبيانات',
+                navServices: 'الخدمات التخصصية',
+                navSimulator: 'الحاسبات',
+                navComparison: 'مصفوفة المقارنة',
+                ctaRequest: 'طلب خدمة',
+                brochureIconLabel: 'البروشور',
+                langBtn: 'English',
+                heroTitle: 'منظومة المرافق الذكية',
+                heroDesc: 'إطار تنفيذي وهندسي يربط حوكمة الأصول، الصيانة والموثوقية، السلامة والامتثال، كفاءة الطاقة، إدارة المشاريع، والحوكمة المؤسسية مع حاسبة لكل محور ومصفوفة مقارنة.',
+                heroCtaExplore: 'استعراض المحاور الاستراتيجية',
+                heroCtaSim: 'احسب خسائرك حسب المحور',
+                snapPillarsLabel: 'المحاور الرئيسية',
+                snapItemsLabel: 'العناصر الاستراتيجية العامة',
+                snapKpiLabel: 'مؤشرات الأداء المستهدفة',
+                sec1Tag: 'الإطار الاستراتيجي والتشغيلي',
+                sec1Title: 'المحاور الستة',
+                itemsShownSuffix: 'عنصر معروض',
+                searchPlaceholder: 'ابحث عن محور استراتيجي أو مؤشر أداء (KPI)...',
+                noItemsMsg: 'لا توجد عناصر مطابقة للبحث الحالي.',
+                sec2Tag: 'نطاقات التنفيذ المتخصصة',
+                sec2Title: 'الخدمات التخصصية',
+                sec3Tag: 'تقدير القيمة والعائد التشغيلي',
+                sec3Title: 'كم تخسر منشأتك سنوياً؟',
+                simSitesLabel: 'عدد المواقع والمرافق',
+                simOpexLabel: 'إجمالي الإنفاق التشغيلي السنوي (ريال سعودي)',
+                simMaintLabel: 'نسبة تحسين الصيانة والجاهزية (%)',
+                simEnergyLabel: 'خفض الهدر الطاقي والتشغيلي (%)',
+                resTotalSavings: 'الوفورات السنوية التقديرية الإجمالية',
+                resMaintSaving: 'وفورات الصيانة والأعطال',
+                resEnergySaving: 'وفورات الطاقة والهدر',
+                resRoiLabel: 'العائد التقديري على التطوير (ROI)',
+                resKpiGain: 'تحسن مؤشر الجاهزية (SLA/KPI)',
+                simActionCta: 'اعتماد التقدير وطلب دراسة تفصيلية',
+                sec4Tag: 'الفرق المنهجي والتشغيلي',
+                sec4Title: 'مصفوفة المقارنة الفنية والإدارية',
+                colDimension: 'البعد الفني / الإداري',
+                colReactive: 'التشغيل التقليدي العشوائي',
+                colRaha: 'المنظومة المؤسسية المتكاملة',
+                modalTitle: 'طلب خدمة أو تقييم تشغيلي',
+                lblOrg: 'الجهة / المنشأة',
+                lblName: 'الاسم / الصفة',
+                lblContact: 'البريد أو الجوال',
+                lblScope: 'الخدمة المطلوبة أو ملخص الحاسبة',
+                btnCancel: 'إلغاء',
+                btnSubmit: 'تجهيز الطلب',
+                toastSubmitted: 'تم تسجيل طلبك بنجاح وسيتم التواصل معك.',
+                toastLangSwitched: 'تم التحويل إلى اللغة العربية (RTL)'
+            },
+            en: {
+                leaderName: 'Eng. Meshal Awad Alziyadi',
+                systemSubtitle: 'Smart Facilities & Asset Operations System',
+                navPillars: 'Pillars & Data',
+                navServices: 'Specialized Services',
+                navSimulator: 'Calculators',
+                navComparison: 'Comparison Matrix',
+                ctaRequest: 'Request Service',
+                brochureIconLabel: 'Brochure',
+                langBtn: 'العربية',
+                heroTitle: 'Smart Facilities System',
+                heroDesc: 'An executive engineering framework uniting asset governance, maintenance & reliability, HSE & compliance, energy efficiency, major projects, and governance with a calculator per pillar and comparison matrix.',
+                heroCtaExplore: 'Explore Strategic Pillars',
+                heroCtaSim: 'Calculate by Pillar',
+                snapPillarsLabel: 'Core Pillars',
+                snapItemsLabel: 'Strategic & General Items',
+                snapKpiLabel: 'Target Performance Metrics',
+                sec1Tag: 'Strategic & Operational Framework',
+                sec1Title: 'Six Core Pillars',
+                itemsShownSuffix: 'items shown',
+                searchPlaceholder: 'Search strategic item, system, or KPI...',
+                noItemsMsg: 'No items match your current filter or search.',
+                sec2Tag: 'Targeted Execution Scopes',
+                sec2Title: 'Specialized Services',
+                sec3Tag: 'Value & Operational Return Estimation',
+                sec3Title: 'What does your facility lose each year?',
+                simSitesLabel: 'Number of Sites & Facilities',
+                simOpexLabel: 'Annual Operational Expenditure (SAR)',
+                simMaintLabel: 'Maintenance & Uptime Optimization (%)',
+                simEnergyLabel: 'Energy & Waste Reduction (%)',
+                resTotalSavings: 'Estimated Annual Total Savings',
+                resMaintSaving: 'Maintenance & Downtime Savings',
+                resEnergySaving: 'Energy & Waste Savings',
+                resRoiLabel: 'Estimated Improvement ROI',
+                resKpiGain: 'Readiness KPI Uplift (SLA/KPI)',
+                simActionCta: 'Use Estimate & Request Detailed Scope',
+                sec4Tag: 'Methodological & Operational Contrast',
+                sec4Title: 'Technical & Administrative Comparison Matrix',
+                colDimension: 'Technical / Admin Dimension',
+                colReactive: 'Reactive / Traditional Approach',
+                colRaha: 'Structured Governance System',
+                modalTitle: 'Request Service or Operational Assessment',
+                lblOrg: 'Organization / Entity',
+                lblName: 'Name / Role',
+                lblContact: 'Email or Mobile',
+                lblScope: 'Requested Service or Calculator Summary',
+                btnCancel: 'Cancel',
+                btnSubmit: 'Prepare Request',
+                toastSubmitted: 'Your request has been logged successfully.',
+                toastLangSwitched: 'Switched to English (LTR)'
+            }
+        };
+
+        // =========================================================================
+        // 5. STATE & RENDERING LOGIC
+        // =========================================================================
+        let currentLang = 'ar';
+        let activePillar = 'all';
+
+        function syncDynamicCounters() {
+            const totalPillars = PILLARS.length;
+            const totalItems = OPERATIONAL_ITEMS.length;
+            const heroBadge = document.getElementById('hero-badge-text');
+            const totalBadge = document.getElementById('total-items-badge');
+            const footerScope = document.getElementById('footer-scope-text');
+
+            if (totalBadge) totalBadge.textContent = totalItems;
+            if (heroBadge) {
+                heroBadge.textContent = currentLang === 'ar'
+                    ? `${totalPillars} محاور تشغيلية • ${totalItems} عنصراً استراتيجياً ومؤشر أداء (KPIs)`
+                    : `${totalPillars} Core Pillars • ${totalItems} Strategic Items & KPIs`;
+            }
+            if (footerScope) {
+                footerScope.textContent = currentLang === 'ar'
+                    ? `${totalPillars} محاور • ${totalItems} عنصراً ومؤشر أداء`
+                    : `${totalPillars} Pillars • ${totalItems} Items & KPIs`;
+            }
+        }
+
+        function applyLanguage(lang, showToast = false) {
+            currentLang = lang;
+            const html = document.documentElement;
+            html.lang = lang;
+            html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.title = lang === 'ar'
+                ? 'م. مشعل عوض الزيادي | منظومة إدارة المرافق والأصول الذكية'
+                : 'Eng. Meshal Awad Alziyadi | Smart Facilities & Asset Operations System';
+
+            document.getElementById('lang-switch-label').textContent = UI_TEXT[lang].langBtn;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (UI_TEXT[lang][key] !== undefined) {
+                    el.textContent = UI_TEXT[lang][key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (UI_TEXT[lang][key] !== undefined) {
+                    el.placeholder = UI_TEXT[lang][key];
+                }
+            });
+
+            syncDynamicCounters();
+            renderPillarTabs();
+            renderOperationalItems();
+            renderServices();
+            renderComparisonMatrix();
+            calculateImpact();
+
+            if (window.RahaBrochureModule && typeof window.RahaBrochureModule.onHostLangChange === 'function') {
+                window.RahaBrochureModule.onHostLangChange(lang);
+            }
+
+            if (showToast) {
+                triggerToast(UI_TEXT[lang].toastLangSwitched);
+            }
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'ar' ? 'en' : 'ar', true);
+        }
+
+        function selectPillar(pillarId) {
+            activePillar = pillarId;
+            renderPillarTabs();
+            renderOperationalItems();
+        }
+
+        function renderPillarTabs() {
+            renderPillarCalc();
+            const hint = {
+                maintenance: ['أعطال أقل وتشغيل أطول', 'Fewer failures, more uptime'],
+                assets: ['أصول معروفة وعمر أطول', 'Known assets, longer life'],
+                hse: ['مخاطر ومخالفات أقل', 'Fewer risks and violations'],
+                energy: ['استهلاك أقل للطاقة', 'Lower energy use'],
+                projects: ['تسليم منضبط وجاهزية', 'Controlled handover'],
+                governance: ['عقود وميزانية تحت السيطرة', 'Contracts and budget in control']
+            };
+            document.getElementById('pillar-tabs').innerHTML = PILLARS.map(p => {
+                const on = activePillar === p.id;
+                return `<button type="button" aria-pressed="${on}" onclick="selectPillar(activePillar === '${p.id}' ? 'all' : '${p.id}')" class="p-3 rounded-xl border-2 text-center cursor-pointer ${on ? 'border-raha-accent bg-raha-surfaceAlt' : 'border-raha-border bg-raha-bg'}">
+                    <span class="block mx-auto w-9 h-5 rounded-full mb-2 p-0.5 ${on ? 'bg-raha-accent' : 'bg-raha-border'}" dir="ltr"><span class="block w-4 h-4 rounded-full bg-raha-ink ${on ? 'ms-auto' : ''}"></span></span>
+                    <span class="block text-sm font-extrabold text-raha-ink">${p[currentLang].short}</span>
+                    <span class="block text-[11px] text-raha-muted mt-1">${(hint[p.id] || ['', ''])[currentLang === 'ar' ? 0 : 1]}</span>
+                </button>`;
+            }).join('');
+        }
+
+        function renderOperationalItems() {
+            const query = (document.getElementById('item-search').value || '').trim().toLowerCase();
+            const grid = document.getElementById('items-grid');
+
+            const filtered = OPERATIONAL_ITEMS.filter(item => {
+                const pillarMatch = activePillar === 'all' || item.pillar === activePillar;
+                if (!pillarMatch) return false;
+                if (!query) return activePillar !== 'all';
+                const haystack = `${item.code} ${item.ar.title} ${item.ar.kpi} ${item.en.title} ${item.en.kpi}`.toLowerCase();
+                return haystack.includes(query);
+            });
+
+            document.getElementById('visible-items-count').textContent = (!query && activePillar === 'all') ? OPERATIONAL_ITEMS.length : filtered.length;
+            document.querySelector('[data-i18n="itemsShownSuffix"]').parentElement.hidden = !query && activePillar === 'all';
+            syncDynamicCounters();
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full p-8 rounded-2xl bg-raha-surface border border-raha-border text-center text-xs sm:text-sm text-raha-muted">
+                        ${query ? UI_TEXT[currentLang].noItemsMsg : (currentLang === 'ar' ? 'شغّل أي قاطع لعرض بنوده' : 'Switch on a breaker to see its items')}
+                    </div>
+                `;
+                return;
+            }
+
+            const pillarMap = Object.fromEntries(PILLARS.map(p => [p.id, p]));
+
+            grid.innerHTML = filtered.map(item => {
+                const p = pillarMap[item.pillar];
+                const content = item[currentLang];
+                return `
+                    <details class="p-4 rounded-2xl bg-raha-surface border border-raha-border">
+                        <summary class="cursor-pointer text-sm font-bold text-raha-ink">${content.title}</summary>
+                        <div class="mt-3 text-xs text-raha-sage">${content.kpi}</div>
+                        <button type="button" onclick="openRequestModal('${item.code} - ${escapeForAttr(content.title)}')" class="mt-2 text-xs font-extrabold text-raha-accent cursor-pointer">${currentLang === 'ar' ? 'اطلب هذه الخدمة' : 'Request this'}</button>
+                    </details>
+                `;
+            }).join('');
+        }
+
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            grid.innerHTML = SERVICES.map(srv => {
+                const c = srv[currentLang];
+                return `
+                    <article class="p-5 rounded-2xl bg-raha-surface border border-raha-border flex flex-col justify-between gap-4 hover:border-raha-accent/50 transition">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="w-9 h-9 rounded-xl bg-raha-surfaceAlt border border-raha-border text-raha-accent flex items-center justify-center">
+                                    <i class="fa-solid ${srv.icon} text-sm"></i>
+                                </span>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-raha-bg border border-raha-border text-raha-muted">
+                                    ${srv.badge[currentLang]}
+                                </span>
+                            </div>
+                            <h3 class="text-sm sm:text-base font-extrabold text-raha-ink">${c.title}</h3>
+                            <p class="text-xs text-raha-muted leading-relaxed">${c.scope}</p>
+                        </div>
+                        <button type="button" onclick="openRequestModal('${escapeForAttr(c.title)}')" class="w-full py-2 px-3 rounded-xl bg-raha-surfaceAlt hover:bg-raha-accent text-raha-ink hover:text-raha-bg border border-raha-border text-xs font-extrabold transition cursor-pointer">
+                            ${c.cta}
+                        </button>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderComparisonMatrix() {
+            const tbody = document.getElementById('comparison-tbody');
+            tbody.innerHTML = COMPARISON_ROWS.map(row => {
+                const c = row[currentLang];
+                return `
+                    <tr class="hover:bg-raha-surfaceAlt/50 transition">
+                        <td class="py-3.5 px-4 font-extrabold text-raha-ink align-top">${c.dim}</td>
+                        <td class="py-3.5 px-4 text-raha-muted align-top">
+                            <span class="inline-flex items-start gap-2">
+                                <i class="fa-solid fa-minus text-raha-danger text-xs mt-1 shrink-0"></i>
+                                <span>${c.reactive}</span>
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 text-raha-ink font-semibold align-top bg-raha-accent/[0.04]">
+                            <span class="inline-flex items-start gap-2">
+                                <i class="fa-solid fa-check text-raha-accent text-xs mt-1 shrink-0"></i>
+                                <span>${c.raha}</span>
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 6. ONE SIMPLE CALCULATOR PER PILLAR
+        function formatNumber(num) {
+            return num.toLocaleString('en-US', { maximumFractionDigits: 1 });
+        }
+        const money = n => formatNumber(Math.round(n)) + (currentLang === 'ar' ? ' ريال' : ' SAR');
+        const CALCS = {
+            maintenance: { t: ['حاسبة موثوقية الصيانة', 'Maintenance reliability'], f: [['أعطال في السنة', 'Failures per year', 12], ['ساعات إصلاح العطل', 'Repair hours per failure', 6], ['خسارة ساعة التوقف (ريال)', 'Downtime cost per hour (SAR)', 2000]],
+                run: (n, h, c) => n * h <= 8760 ? [money(n * h * c), ['خسارة التوقف سنوياً | التوافرية ', 'Annual downtime loss | availability '], ((1 - n * h / 8760) * 100).toFixed(2) + '%'] : null },
+            assets: { t: ['حاسبة صيانة الأصل مقابل قيمته', 'Asset upkeep ratio'], f: [['كلفة صيانة الأصل سنوياً (ريال)', 'Yearly upkeep (SAR)', 40000], ['قيمة استبداله (ريال)', 'Replacement value (SAR)', 500000]],
+                run: (m, v) => v > 0 ? [formatNumber(m / v * 100) + '%', ['نسبة الصيانة من قيمة الاستبدال', 'Upkeep as share of replacement value'], ''] : null },
+            hse: { t: ['حاسبة خسارة عدم الامتثال للسلامة', 'Safety non-compliance loss'], f: [['غرامات السلامة سنوياً (ريال)', 'Safety fines per year (SAR)', 50000], ['ساعات إيقاف العمل', 'Stoppage hours', 40], ['كلفة ساعة الإيقاف (ريال)', 'Cost per stoppage hour (SAR)', 1500]],
+                run: (x, h, c) => [money(x + h * c), ['خسارة السلامة سنوياً', 'Annual safety loss'], ''] },
+            energy: { t: ['حاسبة وفر الطاقة', 'Energy saving'], f: [['الاستهلاك السنوي (kWh)', 'Yearly use (kWh)', 1000000], ['نسبة التوفير المستهدفة %', 'Target saving %', 10], ['التعرفة (ريال/kWh)', 'Tariff (SAR/kWh)', 0.2]],
+                run: (k, r, t) => r <= 100 ? [money(k * r / 100 * t), ['الوفر السنوي المستهدف', 'Targeted yearly saving'], ''] : null },
+            projects: { t: ['حاسبة خسارة ضعف الجودة', 'Poor quality loss'], f: [['أعمال أعيد تنفيذها في السنة', 'Reworked jobs per year', 15], ['متوسط كلفة الإعادة (ريال)', 'Average rework cost (SAR)', 2000], ['خصومات الجودة (ريال)', 'Quality deductions (SAR)', 20000]],
+                run: (n, c, d) => [money(n * c + d), ['خسارة الجودة سنوياً', 'Annual quality loss'], ''] },
+            governance: { t: ['حاسبة انحراف الميزانية', 'Budget variance'], f: [['الميزانية المعتمدة (ريال)', 'Baseline budget (SAR)', 1000000], ['التكلفة الفعلية (ريال)', 'Actual cost (SAR)', 1080000]],
+                run: (b, x) => b > 0 ? [money(x - b), ['الانحراف (الموجب تجاوز) ', 'Variance (positive is overrun) '], formatNumber((x - b) / b * 100) + '%'] : null }
+        };
+
+        function renderPillarCalc() {
+            const box = document.getElementById('pillar-calc');
+            const c = CALCS[activePillar];
+            const i = currentLang === 'ar' ? 0 : 1;
+            box.hidden = !c;
+            if (!c) { box.innerHTML = ''; return; }
+            box.innerHTML = `<h3 class="text-base font-extrabold text-raha-ink">${c.t[i]}</h3>` +
+                c.f.map(f => `<label class="flex items-center justify-between gap-3 text-xs font-bold text-raha-muted"><span>${f[i]}</span><input type="number" min="0" step="any" value="${f[2]}" oninput="calculateImpact()" class="w-32 shrink-0 px-3 py-2 rounded-xl bg-raha-bg border border-raha-border text-raha-ink"></label>`).join('') +
+                `<div id="calc-out" aria-live="polite" class="p-4 rounded-xl bg-raha-bg border border-raha-danger text-center"></div>
+                <p class="text-[11px] text-raha-muted">${i ? 'Prefilled numbers are examples. Preliminary estimate.' : 'الأرقام المعبأة أمثلة، أدخل أرقامك. النتيجة تقدير أولي.'}</p>
+                <button type="button" onclick="openRequestModal(getSimulatorSummary())" class="w-full py-2.5 rounded-xl bg-raha-accent text-raha-bg font-extrabold cursor-pointer">${i ? 'Request an assessment' : 'اطلب تقييم'}</button>`;
+            calculateImpact();
+        }
+
+        function calculateImpact() {
+            const c = CALCS[activePillar];
+            const out = document.getElementById('calc-out');
+            if (!c || !out) return;
+            const i = currentLang === 'ar' ? 0 : 1;
+            const v = [...document.querySelectorAll('#pillar-calc input')].map(x => parseFloat(x.value));
+            const r = v.every(x => x >= 0) ? c.run(...v) : null;
+            out.innerHTML = r
+                ? `<div class="text-3xl font-extrabold text-raha-danger">${r[0]}</div><div class="text-xs text-raha-muted">${r[1][i]}${r[2]}</div>`
+                : `<div class="text-xs">${i ? 'Enter valid numbers.' : 'أدخل أرقاماً صحيحة.'}</div>`;
+        }
+
+        function getSimulatorSummary() {
+            const out = document.getElementById('calc-out');
+            return CALCS[activePillar].t[currentLang === 'ar' ? 0 : 1] + ': ' + [...out.children].map(e => e.textContent).join(' ');
+        }
+
+        // 7. MODAL & TOAST HELPERS
+        // =========================================================================
+        function escapeForAttr(str) {
+            return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        }
+
+        function openRequestModal(prefillText = '') {
+            const modal = document.getElementById('request-modal');
+            const notesEl = document.getElementById('req-notes');
+            if (prefillText) {
+                notesEl.value = prefillText;
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('req-org').focus();
+        }
+
+        function closeRequestModal() {
+            const modal = document.getElementById('request-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleRequestSubmit(e) {
+            e.preventDefault();
+            const v = id => document.getElementById(id).value;
+            const text = ['req-org', 'req-name', 'req-contact', 'req-notes'].map(v).filter(Boolean).join('\n');
+            let link = document.getElementById('wa-send');
+            if (!link) {
+                link = document.createElement('a');
+                link.id = 'wa-send';
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.className = 'block text-center px-5 py-2.5 rounded-xl bg-raha-sage text-raha-bg font-extrabold';
+                e.target.appendChild(link);
+                e.target.addEventListener('input', () => link.remove());
+            }
+            link.href = 'https://wa.me/966557111926?text=' + encodeURIComponent(text);
+            link.textContent = currentLang === 'ar' ? 'افتح واتساب وأرسل الطلب' : 'Open WhatsApp to send';
+        }
+
+        let toastTimer = null;
+        function triggerToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeRequestModal();
+        });
+
+        // =========================================================================
+        // 8. ISOLATED BROCHURE MODULE (ENG. MESHAL AWAD ALZIYADI — 01/07 TO 07/07)
+        // Strictly dormant and unmounted until the Brochure icon is clicked.
+        // =========================================================================
+        window.RahaBrochureModule = (function () {
+            const BROCHURE_SPEC = {
+                phone: '0557111926',
+                whatsappUrl: 'https://wa.me/966557111926',
+                ar: {
+                    lang: 'ar',
+                    dir: 'rtl',
+                    fileName: 'Brochure-Eng-Meshal-Alziyadi-AR.html',
+                    pageTitle: 'بروشور م. مشعل عوض الزيادي — هندسة المرافق وإدارة الأصول والمشاريع',
+                    moduleTag: 'وحدة البروشور المنعزلة • الأقسام 01/07 إلى 07/07',
+                    nameAr: 'م. مشعل عوض الزيادي',
+                    nameEn: 'ENG. MESHAL AWAD ALZIYADI',
+                    headline: 'خبير في هندسة المرافق وإدارة سياسات وإجراءات الأصول والمشاريع، وموثوقية الأنظمة وسلامة المنشآت.',
+                    creds: 'بكالوريوس الهندسة الكهربائية | معتمد دوليًا: NEBOSH-IGC • CAMA • CMRP • CFM • FMP • PMP',
+                    dlAr: 'تحميل البروشور (عربي)',
+                    dlEn: 'تحميل البروشور (إنجليزي)',
+                    printLabel: 'طباعة / حفظ PDF',
+                    closeLabel: 'إغلاق',
+                    waLabel: 'واتساب • 0557111926',
+                    sections: [
+                        {
+                            code: '01/07',
+                            enSub: 'OVERVIEW & CAREER HIGHLIGHTS',
+                            title: 'الواجهة وأبرز المحطات المهنية',
+                            lead: '«هندسة التميز التشغيلي، استدامة الأصول، موثوقية الأنظمة، وحوكمة السلامة المؤسسية»',
+                            body: 'م. مشعل عوض الزيادي (ENG. MESHAL AWAD ALZIYADI) — خبير في هندسة المرافق وإدارة سياسات وإجراءات الأصول والمشاريع، وموثوقية الأنظمة وسلامة المنشآت. بكالوريوس الهندسة الكهربائية ومعتمد دولياً (NEBOSH-IGC, CAMA, CMRP, CFM, FMP, PMP).',
+                            highlightsTitle: 'أبرز المحطات المهنية (CAREER HIGHLIGHTS)',
+                            highlights: [
+                                { name: 'الخطوط الحديدية السعودية (SAR)', desc: 'SAUDI ARABIA RAILWAYS — تشغيل وموثوقية البنية التحتية والمرافق الحيوية' },
+                                { name: 'معادن (MAADEN)', desc: 'إدارة أصول ومشاريع وهندسة تشغيلية بمعايير صناعية متقدمة' },
+                                { name: 'SIC', desc: 'إدارة وتشغيل المرافق والأنظمة والخدمات الفنية بكفاءة عالية' }
+                            ],
+                            pillars: [
+                                'تطوير السياسات والإجراءات',
+                                'إدارة الأصول الاستراتيجية',
+                                'مشاريع البنية التحتية',
+                                'هندسة الصيانة والموثوقية',
+                                'السلامة (HSE)'
+                            ],
+                            foot: 'هاتف / واتساب: 0557111926 | 01/07'
+                        },
+                        {
+                            code: '02/07',
+                            enSub: 'WHO I AM',
+                            title: 'من أنا',
+                            lead: 'بصفتي خبيرًا في قطاع المشاريع والمرافق والتشغيل والصيانة، أؤمن بأن النجاح المؤسسي يُبنى على هندسة استراتيجية متكاملة تربط التخطيط طويل الأمد بكفاءة التنفيذ.',
+                            body: 'مكنتني خبرتي الميدانية في إدارة مشاريع كبرى بالمملكة من قيادة التحولات الهندسية وفق أحدث الأكواد والمعايير العالمية. هدفي تمكين المنشآت من تعظيم القيمة العائدة من أصولها، وخفض تكاليف دورة الحياة، وتحقيق بيئة تشغيل آمنة وموثوقة.',
+                            cards: [
+                                { num: '1', title: 'حوكمة استراتيجية', desc: 'أطر عمل تربط الأهداف المؤسسية بالتنفيذ الميداني.' },
+                                { num: '2', title: 'معايير عالمية', desc: 'تطبيق متكامل لمعايير ISO 55001 و ISO 41001 و NFPA.' },
+                                { num: '3', title: 'قيمة مستدامة', desc: 'خفض تكاليف دورة الحياة وتحقيق تشغيل آمن وموثوق.' }
+                            ],
+                            foot: 'ISO 55001 • ISO 41001 • NFPA | 0557111926 | 02/07'
+                        },
+                        {
+                            code: '03/07',
+                            enSub: 'ASSET & MAJOR PROJECT GOVERNANCE',
+                            title: 'حوكمة الأصول والمشاريع الكبرى',
+                            lead: 'نقل المنشآت من التشغيل التقليدي إلى إدارة الأصول الذكية لضمان استمرارية الأعمال وتحقيق المستهدفات الاستراتيجية.',
+                            body: 'منظومة متكاملة لحوكمة الأصول والمشاريع الكبرى تجمع بين الحوكمة والهندسة والميزانيات والتحول الرقمي.',
+                            cards: [
+                                { num: '1', title: 'حوكمة الأصول', desc: 'تصميم وتنفيذ أطر عمل مطابقة لمعيار ISO 55001 وإدارة دورة الحياة.' },
+                                { num: '2', title: 'إدارة المشاريع', desc: 'قيادة مشاريع البنية التحتية من التخطيط وحتى التسليم والاستدامة.' },
+                                { num: '3', title: 'التخطيط الاستراتيجي', desc: 'بناء السياسات التشغيلية والأدلة الإجرائية وهيكلة الأنظمة.' },
+                                { num: '4', title: 'إدارة الميزانيات', desc: 'ترشيد الإنفاق الرأسمالي والتشغيلي (CAPEX / OPEX) وتعظيم العائد على الاستثمار.' },
+                                { num: '5', title: 'التحول الرقمي', desc: 'تفعيل منصات CAFM وأنظمة الصيانة المحوسبة CMMS / Maximo لرفع كفاءة البيانات.' }
+                            ],
+                            foot: 'ISO 55001 • CAPEX / OPEX • CAFM / CMMS / Maximo | 0557111926 | 03/07'
+                        },
+                        {
+                            code: '04/07',
+                            enSub: 'SYSTEM RELIABILITY & OPERATIONAL CONTINUITY',
+                            title: 'موثوقية الأنظمة واستمرارية العمليات',
+                            lead: 'اتباع نهج استباقي لمنع الأعطال وإدارة الأصول الحرجة، لضمان أعلى كفاءة تشغيلية (OEE) بأقل زمن توقف.',
+                            body: 'تعزيز استمرارية العمليات عبر الصيانة الوقائية والتنبؤية وحوكمة العقود وكفاءة الطاقة وتأهيل الكوادر.',
+                            cards: [
+                                { num: '1', title: 'الأنظمة الكهروميكانيكية الحرجة', desc: 'الإشراف على صيانة الشيلرات الصناعية والمحولات وشبكات الجهد المتوسط ومولدات الطوارئ.' },
+                                { num: '2', title: 'الصيانة الوقائية والتنبئية', desc: 'تطبيق تقنيات التنبؤ بالأعطال لرفع متوسط الزمن بين الأعطال (MTBF).' },
+                                { num: '3', title: 'حوكمة عقود مزودي الخدمات', desc: 'صياغة ومراقبة اتفاقيات مستوى الخدمة (SLA) ومؤشرات الأداء (KPIs) لضمان الجودة.' },
+                                { num: '4', title: 'كفاءة الطاقة والاستدامة', desc: 'تدقيق استهلاك الطاقة وتقييمه لخفض الهدر وتعزيز الاستدامة.' },
+                                { num: '5', title: 'تطوير الفرق الفنية', desc: 'تأهيل الكوادر الهندسية والميدانية لرفع الكفاءة التشغيلية.' }
+                            ],
+                            foot: 'OEE • MTBF • SLA / KPIs | 0557111926 | 04/07'
+                        },
+                        {
+                            code: '05/07',
+                            enSub: '"ZERO HARM" CULTURE & RISK GOVERNANCE',
+                            title: 'ثقافة «لا ضرر» وحوكمة المخاطر',
+                            lead: 'حماية العنصر البشري والأصول ركيزة أساسية في أي منظومة تشغيل احترافية.',
+                            body: 'بناء بيئة تشغيل آمنة وممتثلة للمعايير الدولية مع جاهزية كاملة للطوارئ واستمرارية الأعمال.',
+                            cards: [
+                                { num: '1', title: 'معايير الامتثال', desc: 'هندسة سياسات الوقاية الصناعية وفق معايير OSHA ومعايير NFPA.' },
+                                { num: '2', title: 'رصد المخاطر وتحليلها', desc: 'وضع خطط تقييم المخاطر التشغيلية الاستباقية عبر دراسة المخاطر وقابلية التشغيل (HAZOP).' },
+                                { num: '3', title: 'جاهزية الطوارئ والحريق', desc: 'الإشراف الهندسي على شبكات الإنذار وأنظمة مكافحة الحريق.' },
+                                { num: '4', title: 'التدريب الميداني', desc: 'بناء وتفعيل برامج التوعية بالسلامة لكافة المستويات.' },
+                                { num: '5', title: 'استمرارية الأعمال (BCP)', desc: 'إعداد وتجربة سيناريوهات الأزمات لضمان استمرارية التشغيل.' }
+                            ],
+                            foot: 'OSHA • NFPA • HAZOP • BCP | 0557111926 | 05/07'
+                        },
+                        {
+                            code: '06/07',
+                            enSub: 'CONSULTING PARTNERSHIP METHODOLOGY',
+                            title: 'منهجية الشراكة الاستشارية',
+                            lead: 'هل تبحث عن نقلة نوعية في كفاءة الأصول أو الصيانة أو السلامة في مؤسستك؟',
+                            body: 'رحلة عمل منهجية لتحقيق عوائد استثمارية وهندسية للمنشآت عبر أربع مراحل متكاملة.',
+                            cards: [
+                                { num: '1', title: 'التشخيص والتدقيق', desc: 'تقييم الوضع الراهن للبنية التحتية والأصول وأنظمة السلامة.' },
+                                { num: '2', title: 'هندسة الحلول', desc: 'تصميم استراتيجيات تناسب المنشأة ووضع خطة واضحة لمعالجة الفجوات.' },
+                                { num: '3', title: 'التنفيذ والحوكمة', desc: 'الإشراف على التنفيذ ومتابعة تطبيق معايير ISO ذات الصلة.' },
+                                { num: '4', title: 'التحسين المستمر', desc: 'متابعة مؤشرات الأداء (KPIs) وقياس التقدم لضمان استدامة النتائج.' }
+                            ],
+                            foot: 'Diagnosis • Solution Engineering • Governance • Continuous Improvement | 0557111926 | 06/07'
+                        },
+                        {
+                            code: '07/07',
+                            enSub: 'LET\'S BUILD A STRATEGIC PARTNERSHIP',
+                            title: 'لنبني شراكة استراتيجية',
+                            lead: 'نتطلع لبناء شراكة استراتيجية مستدامة ترتكز على الهندسة القياسية والتميز التشغيلي.',
+                            body: 'م. مشعل عوض الزيادي — خبير في هندسة المرافق | إدارة الأصول | الصيانة والموثوقية | السلامة (HSE). بكالوريوس الهندسة الكهربائية | معتمد دوليًا: NEBOSH-IGC, CAMA, CMRP, CFM, FMP, PMP. للتواصل: 0557111926 (واتساب). وتفضلوا بقبول فائق الاحترام.',
+                            cards: [
+                                { num: '01', title: 'الاعتماد والتخصص', desc: 'بكالوريوس الهندسة الكهربائية | NEBOSH-IGC, CAMA, CMRP, CFM, FMP, PMP.' },
+                                { num: '02', title: 'التواصل المباشر', desc: '0557111926 | واتساب — للشراكات الاستراتيجية والاستشارات.' }
+                            ],
+                            foot: 'وتفضلوا بقبول فائق الاحترام، م. مشعل عوض الزيادي • 0557111926 | 07/07'
+                        }
+                    ]
+                },
+                en: {
+                    lang: 'en',
+                    dir: 'ltr',
+                    fileName: 'Brochure-Eng-Meshal-Alziyadi-EN.html',
+                    pageTitle: 'Brochure — Eng. Meshal Awad Alziyadi | Facilities, Asset & Project Governance',
+                    moduleTag: 'Isolated Brochure Module • Sections 01/07 to 07/07',
+                    nameAr: 'م. مشعل عوض الزيادي',
+                    nameEn: 'ENG. MESHAL AWAD ALZIYADI',
+                    headline: 'Expert in Facilities Engineering, Asset & Project Policies and Procedures, System Reliability, and Facility Safety.',
+                    creds: 'B.Sc. in Electrical Engineering | Internationally Certified: NEBOSH-IGC • CAMA • CMRP • CFM • FMP • PMP',
+                    dlAr: 'Download Brochure (AR)',
+                    dlEn: 'Download Brochure (EN)',
+                    printLabel: 'Print / Save PDF',
+                    closeLabel: 'Close',
+                    waLabel: 'WhatsApp • 0557111926',
+                    sections: [
+                        {
+                            code: '01/07',
+                            enSub: 'OVERVIEW & CAREER HIGHLIGHTS',
+                            title: 'Overview & Career Highlights',
+                            lead: '“Engineering Operational Excellence, Asset Sustainability, System Reliability, and Institutional Safety Governance”',
+                            body: 'Eng. Meshal Awad Alziyadi (م. مشعل عوض الزيادي) — Expert in Facilities Engineering, Asset & Project Policies and Procedures, System Reliability, and Facility Safety. B.Sc. in Electrical Engineering and internationally certified (NEBOSH-IGC, CAMA, CMRP, CFM, FMP, PMP).',
+                            highlightsTitle: 'Career Highlights',
+                            highlights: [
+                                { name: 'Saudi Arabia Railways (SAR)', desc: 'الخطوط الحديدية السعودية — Critical rail infrastructure, facilities, and operational reliability' },
+                                { name: 'Ma\'aden', desc: 'معادن — Industrial & mining asset governance, project execution, and operational excellence' },
+                                { name: 'SIC', desc: 'Facilities, technical systems, and service operations delivery at scale' }
+                            ],
+                            pillars: [
+                                'Policies & Procedures Development',
+                                'Strategic Asset Management',
+                                'Infrastructure Projects',
+                                'Maintenance & Reliability Engineering',
+                                'Health, Safety & Environment (HSE)'
+                            ],
+                            foot: 'Phone / WhatsApp: 0557111926 | 01/07'
+                        },
+                        {
+                            code: '02/07',
+                            enSub: 'WHO I AM',
+                            title: 'Who I Am',
+                            lead: 'As an expert in projects, facilities, operations, and maintenance, I believe institutional success is built on integrated strategic engineering that links long-term planning with execution efficiency.',
+                            body: 'My field experience leading major projects across the Kingdom has enabled me to drive engineering transformations aligned with the latest international codes and standards—empowering organizations to maximize asset value, lower lifecycle costs, and sustain safe, reliable operations.',
+                            cards: [
+                                { num: '1', title: 'Strategic Governance', desc: 'Frameworks aligning organizational strategy with disciplined field execution.' },
+                                { num: '2', title: 'Global Standards', desc: 'Practical alignment with ISO 55001, ISO 41001, and NFPA standards.' },
+                                { num: '3', title: 'Sustainable Value', desc: 'Reducing lifecycle costs while delivering safe, dependable, and sustainable operations.' }
+                            ],
+                            foot: 'ISO 55001 • ISO 41001 • NFPA | 0557111926 | 02/07'
+                        },
+                        {
+                            code: '03/07',
+                            enSub: 'ASSET & MAJOR PROJECT GOVERNANCE',
+                            title: 'Asset & Major Project Governance',
+                            lead: 'Transitioning facilities from conventional operations to smart asset management to ensure business continuity and strategic targets.',
+                            body: 'Comprehensive asset and major project governance connecting strategic planning, CAPEX/OPEX budgeting, and digital transformation.',
+                            cards: [
+                                { num: '1', title: 'Asset Governance', desc: 'Designing and implementing ISO 55001-aligned frameworks and end-to-end lifecycle management.' },
+                                { num: '2', title: 'Project Management', desc: 'Leading infrastructure projects from initial planning through handover and operational sustainability.' },
+                                { num: '3', title: 'Strategic Planning', desc: 'Establishing operational policies, standard operating procedures, and system structures.' },
+                                { num: '4', title: 'Budget Management', desc: 'Optimizing capital and operational expenditure (CAPEX / OPEX) to maximize return on investment.' },
+                                { num: '5', title: 'Digital Transformation', desc: 'Deploying CAFM platforms and CMMS / Maximo computerized maintenance systems to elevate data quality.' }
+                            ],
+                            foot: 'ISO 55001 • CAPEX / OPEX • CAFM / CMMS / Maximo | 0557111926 | 03/07'
+                        },
+                        {
+                            code: '04/07',
+                            enSub: 'SYSTEM RELIABILITY & OPERATIONAL CONTINUITY',
+                            title: 'System Reliability & Operational Continuity',
+                            lead: 'Adopting a proactive approach to failure prevention and critical asset management to achieve peak Overall Equipment Effectiveness (OEE) with minimal downtime.',
+                            body: 'Strengthening critical electromechanical reliability through predictive maintenance, contractor governance, energy efficiency, and team capability building.',
+                            cards: [
+                                { num: '1', title: 'Critical Electromechanical Systems', desc: 'Overseeing maintenance of industrial chillers, transformers, medium-voltage networks, and emergency generators.' },
+                                { num: '2', title: 'Preventive & Predictive Maintenance', desc: 'Applying failure-prediction practices to increase Mean Time Between Failures (MTBF).' },
+                                { num: '3', title: 'Service Provider Contract Governance', desc: 'Structuring and monitoring Service Level Agreements (SLA) and Key Performance Indicators (KPIs) for quality assurance.' },
+                                { num: '4', title: 'Energy Efficiency & Sustainability', desc: 'Auditing and evaluating energy consumption to reduce waste and advance operational sustainability.' },
+                                { num: '5', title: 'Technical Team Development', desc: 'Upskilling engineering and field teams to elevate operational readiness and performance.' }
+                            ],
+                            foot: 'OEE • MTBF • SLA / KPIs | 0557111926 | 04/07'
+                        },
+                        {
+                            code: '05/07',
+                            enSub: '"ZERO HARM" CULTURE & RISK GOVERNANCE',
+                            title: '"Zero Harm" Culture & Risk Governance',
+                            lead: 'Protecting people and physical assets is a foundational pillar of every professional operating system.',
+                            body: 'Embedding a safety-first culture backed by OSHA and NFPA compliance, HAZOP risk analysis, emergency readiness, and business continuity.',
+                            cards: [
+                                { num: '1', title: 'Compliance Standards', desc: 'Engineering industrial prevention policies aligned with OSHA and NFPA standards.' },
+                                { num: '2', title: 'Risk Monitoring & Analysis', desc: 'Establishing proactive operational risk assessments through Hazard and Operability (HAZOP) studies.' },
+                                { num: '3', title: 'Emergency & Fire Readiness', desc: 'Engineering supervision of fire alarm networks and firefighting systems.' },
+                                { num: '4', title: 'Field Training', desc: 'Building and activating safety awareness and training programs across all organizational levels.' },
+                                { num: '5', title: 'Business Continuity (BCP)', desc: 'Preparing and testing crisis scenarios to safeguard operational continuity.' }
+                            ],
+                            foot: 'OSHA • NFPA • HAZOP • BCP | 0557111926 | 05/07'
+                        },
+                        {
+                            code: '06/07',
+                            enSub: 'CONSULTING PARTNERSHIP METHODOLOGY',
+                            title: 'Consulting Partnership Methodology',
+                            lead: 'Are you looking for a step-change in asset efficiency, maintenance, or safety within your organization?',
+                            body: 'A structured consulting journey delivering measurable engineering and investment value across four phases.',
+                            cards: [
+                                { num: '1', title: 'Diagnosis & Audit', desc: 'Assessing the current state of infrastructure, assets, and safety systems.' },
+                                { num: '2', title: 'Solution Engineering', desc: 'Designing tailored strategies for the organization with a clear gap-closure roadmap.' },
+                                { num: '3', title: 'Execution & Governance', desc: 'Supervising implementation and tracking adherence to relevant ISO standards.' },
+                                { num: '4', title: 'Continuous Improvement', desc: 'Tracking KPIs and measuring progress to ensure sustainable outcomes.' }
+                            ],
+                            foot: 'Diagnosis • Solution Engineering • Governance • Continuous Improvement | 0557111926 | 06/07'
+                        },
+                        {
+                            code: '07/07',
+                            enSub: 'LET\'S BUILD A STRATEGIC PARTNERSHIP',
+                            title: 'Let\'s Build a Strategic Partnership',
+                            lead: 'We look forward to building a sustainable strategic partnership anchored in standard engineering and operational excellence.',
+                            body: 'Eng. Meshal Awad Alziyadi — Expert in Facilities Engineering | Asset Management | Maintenance & Reliability | Safety (HSE). B.Sc. in Electrical Engineering | Internationally Certified: NEBOSH-IGC, CAMA, CMRP, CFM, FMP, PMP. Contact: 0557111926 (WhatsApp). With highest regards.',
+                            cards: [
+                                { num: '01', title: 'Credentials & Expertise', desc: 'B.Sc. in Electrical Engineering | NEBOSH-IGC, CAMA, CMRP, CFM, FMP, PMP.' },
+                                { num: '02', title: 'Direct Contact & WhatsApp', desc: '0557111926 | WhatsApp — For strategic partnerships and advisory.' }
+                            ],
+                            foot: 'With highest regards, Eng. Meshal Awad Alziyadi • 0557111926 | 07/07'
+                        }
+                    ]
+                }
+            };
+
+            let mounted = false;
+            let brochureLang = 'ar';
+
+            // Lighter brochure: drop paragraphs that repeat the cards
+            ['ar', 'en'].forEach(k => {
+                const ar = k === 'ar';
+                BROCHURE_SPEC[k].sections.forEach((sec, n) => { if (n !== 1) sec.body = ''; });
+                BROCHURE_SPEC[k].sections[0].highlights = [
+                    { name: ar ? 'معادن' : "Ma'aden", desc: ar ? 'مدير مشروع | مهندس أول إدارة مرافق' : 'Project Manager | Senior FM Engineer' },
+                    { name: ar ? 'الخطوط الحديدية السعودية' : 'Saudi Arabia Railways', desc: ar ? 'مهندس إدارة مرافق' : 'Facilities Management Engineer' }
+                ];
+            });
+
+            function esc(v) {
+                return String(v || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function buildStandaloneHtml(langKey) {
+                const d = BROCHURE_SPEC[langKey] || BROCHURE_SPEC.ar;
+                const blocks = d.sections.map(sec => {
+                    const hi = sec.highlights
+                        ? `<ul style="margin:10px 0 0 0;padding-${d.dir === 'rtl' ? 'right' : 'left'}:18px;">${sec.highlights.map(h => `<li style="margin-bottom:5px;"><strong>${esc(h.name)}</strong> — ${esc(h.desc)}</li>`).join('')}</ul>`
+                        : '';
+                    const pi = sec.pillars
+                        ? `<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">${sec.pillars.map(p => `<span style="background:#23281f;color:#b7c47a;border:1px solid #2e3529;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;">${esc(p)}</span>`).join('')}</div>`
+                        : '';
+                    const ca = sec.cards
+                        ? `<div style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">${sec.cards.map(c => `<div style="background:#1b1f18;border:1px solid #2e3529;border-radius:12px;padding:12px;"><div style="font-weight:800;color:#f3f1ea;margin-bottom:4px;">${esc(c.num)}. ${esc(c.title)}</div><div style="font-size:12px;color:#a8a69d;line-height:1.5;">${esc(c.desc)}</div></div>`).join('')}</div>`
+                        : '';
+                    return `<section style="background:#141712;border:1px solid #2e3529;border-radius:16px;padding:18px;margin-bottom:14px;page-break-inside:avoid;">
+                        <div style="font-size:12px;font-weight:800;color:#dfb063;margin-bottom:6px;">${esc(sec.code)} • ${esc(sec.enSub)}</div>
+                        <h2 style="margin:0 0 6px 0;font-size:18px;color:#f3f1ea;">${esc(sec.title)}</h2>
+                        <div style="font-size:13px;font-weight:700;color:#7fa382;margin-bottom:6px;">${esc(sec.lead)}</div>
+                        <p style="margin:0;font-size:13px;color:#d6d4cc;line-height:1.6;">${esc(sec.body)}</p>
+                        ${hi}${pi}${ca}
+                        <div style="margin-top:10px;padding-top:8px;border-top:1px solid #2e3529;font-size:11px;color:#a8a69d;">${esc(sec.foot)}</div>
+                    </section>`;
+                }).join('');
+
+                return `<!DOCTYPE html>
+<html lang="${d.lang}" dir="${d.dir}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(d.pageTitle)}</title>
+<style>
+body{margin:0;padding:24px;background:#141712;color:#f3f1ea;font-family:'Cairo','Plus Jakarta Sans',sans-serif;}
+.wrap{max-width:960px;margin:0 auto;}
+.top{background:#1b1f18;border:1px solid #2e3529;border-radius:18px;padding:20px;margin-bottom:16px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1 style="margin:0 0 4px 0;font-size:22px;color:#f3f1ea;">${esc(d.nameAr)} — ${esc(d.nameEn)}</h1>
+<p style="margin:0 0 6px 0;font-size:14px;color:#b7c47a;font-weight:700;">${esc(d.headline)}</p>
+<p style="margin:0;font-size:12px;color:#a8a69d;">${esc(d.creds)} • ${BROCHURE_SPEC.phone}</p>
+</header>
+${blocks}
+</div>
+</body>
+</html>`;
+            }
+
+            async function downloadVersion(langKey) {
+                const d = BROCHURE_SPEC[langKey] || BROCHURE_SPEC.ar;
+                const ar = currentLang === 'ar';
+                try {
+                    const dl = window.claude ? await window.claude.use('downloads') : null;
+                    if (dl) {
+                        await dl.save({ filename: d.fileName, data: buildStandaloneHtml(langKey) });
+                    } else {
+                        const a = document.createElement('a');
+                        a.href = URL.createObjectURL(new Blob([buildStandaloneHtml(langKey)], { type: 'text/html' }));
+                        a.download = d.fileName;
+                        a.click();
+                    }
+                } catch (e) {
+                    triggerToast(ar ? 'لم يتم تحميل البروشور' : 'Brochure was not downloaded');
+                }
+            }
+
+            function renderMount() {
+                const mount = document.getElementById('isolated-brochure-mount');
+                const btn = document.getElementById('brochure-icon-btn');
+                if (!mounted) {
+                    if (mount) mount.innerHTML = '';
+                    if (btn) btn.setAttribute('aria-expanded', 'false');
+                    return;
+                }
+                if (btn) btn.setAttribute('aria-expanded', 'true');
+
+                const d = BROCHURE_SPEC[brochureLang] || BROCHURE_SPEC.ar;
+                const cardsMarkup = d.sections.map(sec => {
+                    const hi = sec.highlights
+                        ? `<div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-2.5">${sec.highlights.map(h => `<div class="p-3 rounded-xl bg-raha-bg border border-raha-border"><div class="text-xs font-extrabold text-raha-ink">${esc(h.name)}</div><div class="text-[11px] text-raha-muted mt-0.5">${esc(h.desc)}</div></div>`).join('')}</div>`
+                        : '';
+                    const pi = sec.pillars
+                        ? `<div class="mt-3 flex flex-wrap gap-1.5">${sec.pillars.map(p => `<span class="px-2.5 py-1 rounded-lg bg-raha-surfaceAlt border border-raha-border text-[11px] font-bold text-raha-accent">${esc(p)}</span>`).join('')}</div>`
+                        : '';
+                    const ca = sec.cards
+                        ? `<div class="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">${sec.cards.map(c => `<div class="p-3 rounded-xl bg-raha-bg border border-raha-border"><div class="text-xs font-extrabold text-raha-ink">${esc(c.num)}. ${esc(c.title)}</div><div class="text-[11px] text-raha-muted mt-1 leading-relaxed">${esc(c.desc)}</div></div>`).join('')}</div>`
+                        : '';
+                    return `<article class="p-4 sm:p-5 rounded-2xl bg-raha-surfaceAlt/80 border border-raha-border space-y-2">
+                        <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-raha-amber">
+                            <span class="font-en">${esc(sec.code)}</span>
+                            <span class="font-en text-raha-muted truncate">${esc(sec.enSub)}</span>
+                        </div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-raha-ink">${esc(sec.title)}</h3>
+                        <p class="text-xs font-bold text-raha-sage leading-relaxed">${esc(sec.lead)}</p>
+                        <p class="text-xs text-raha-muted leading-relaxed">${esc(sec.body)}</p>
+                        ${hi}${pi}${ca}
+                        <div class="pt-2 border-t border-raha-border/70 text-[11px] text-raha-muted font-en">${esc(sec.foot)}</div>
+                    </article>`;
+                }).join('');
+
+                mount.innerHTML = `<div dir="${d.dir}" lang="${d.lang}" class="bg-raha-surface border border-raha-amber/50 rounded-2xl p-4 sm:p-6 space-y-5 shadow-2xl">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-raha-border pb-4">
+                        <div class="space-y-1">
+                            <div class="text-[11px] font-extrabold text-raha-amber">${esc(d.moduleTag)}</div>
+                            <h2 class="text-base sm:text-xl font-extrabold text-raha-ink">${esc(d.nameAr)} <span class="text-raha-accent font-en text-xs sm:text-sm">• ${esc(d.nameEn)}</span></h2>
+                            <p class="text-xs text-raha-muted leading-relaxed">${esc(d.headline)}</p>
+                            <p class="text-[11px] text-raha-sage font-semibold font-en">${esc(d.creds)} • ${BROCHURE_SPEC.phone}</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 no-print shrink-0">
+                            <div class="inline-flex rounded-xl bg-raha-bg p-1 border border-raha-border">
+                                <button type="button" onclick="window.RahaBrochureModule.setLang('ar')" class="px-3 py-1 rounded-lg text-xs font-extrabold cursor-pointer transition ${brochureLang === 'ar' ? 'bg-raha-accent text-raha-bg' : 'text-raha-muted hover:text-raha-ink'}">العربية</button>
+                                <button type="button" onclick="window.RahaBrochureModule.setLang('en')" class="px-3 py-1 rounded-lg text-xs font-extrabold cursor-pointer transition ${brochureLang === 'en' ? 'bg-raha-accent text-raha-bg' : 'text-raha-muted hover:text-raha-ink'}">English</button>
+                            </div>
+                            <button type="button" onclick="window.RahaBrochureModule.download('ar')" class="px-3 py-1.5 rounded-xl bg-raha-surfaceAlt hover:bg-raha-border border border-raha-sage/50 text-xs font-extrabold text-raha-sage cursor-pointer transition">
+                                <i class="fa-solid fa-download me-1"></i>${esc(d.dlAr)}
+                            </button>
+                            <button type="button" onclick="window.RahaBrochureModule.download('en')" class="px-3 py-1.5 rounded-xl bg-raha-surfaceAlt hover:bg-raha-border border border-raha-amber/50 text-xs font-extrabold text-raha-amber cursor-pointer transition">
+                                <i class="fa-solid fa-download me-1"></i>${esc(d.dlEn)}
+                            </button>
+                            
+                            <a href="${BROCHURE_SPEC.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-raha-accent hover:bg-raha-accentHover text-raha-bg text-xs font-extrabold transition">
+                                ${esc(d.waLabel)}
+                            </a>
+                            <button type="button" onclick="window.RahaBrochureModule.close()" class="px-3 py-1.5 rounded-xl bg-raha-bg hover:bg-raha-border border border-raha-danger/50 text-xs font-bold text-raha-danger cursor-pointer transition">
+                                ${esc(d.closeLabel)}
+                            </button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${cardsMarkup}
+                    </div>
+                </div>`;
+            }
+
+            return {
+                toggle: function () {
+                    mounted = !mounted;
+                    if (mounted) brochureLang = currentLang;
+                    renderMount();
+                    if (mounted) {
+                        document.getElementById('isolated-brochure-mount').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                },
+                close: function () {
+                    mounted = false;
+                    renderMount();
+                },
+                setLang: function (langKey) {
+                    brochureLang = langKey;
+                    renderMount();
+                },
+                download: downloadVersion,
+                onHostLangChange: function (langKey) {
+                    if (mounted) {
+                        brochureLang = langKey;
+                        renderMount();
+                    }
+                }
+            };
+        })();
+
+        function toggleIsolatedBrochure() {
+            if (window.RahaBrochureModule) {
+                window.RahaBrochureModule.toggle();
+            }
+        }
+
+        function toggleComparison(show) {
+            const box = document.getElementById('comparison');
+            box.hidden = show === undefined ? !box.hidden : !show;
+            document.getElementById('cmp-btn').setAttribute('aria-expanded', String(!box.hidden));
+        }
+        document.querySelectorAll('a[href="#comparison"]').forEach(a => a.addEventListener('click', () => toggleComparison(true)));
+
+        // Count-up numbers in the hero
+        document.querySelectorAll('[data-count]').forEach(el => {
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const end = +el.dataset.count, start = performance.now();
+            const tick = now => {
+                const k = Math.max(0, Math.min((now - start) / 1800, 1));
+                el.textContent = Math.round(end * k) + el.dataset.suffix;
+                if (k < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+        });
+
+        // Initial Render
+        applyLanguage('ar', false);
+    </script>
+</body>
+</html>
