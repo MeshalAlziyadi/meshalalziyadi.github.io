@@ -244,6 +244,32 @@
     </div>
     </div>
     <style>#ksa{border-radius:0;border-width:0 0 1px 0}</style>
+<style>
+/* منع تكبير iOS التلقائي عند التركيز على الحقول + نوافذ سلسة */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important}
+@media (min-width:1024px) and (pointer:fine){input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select{font-size:inherit!important}#item-search{font-size:.875rem!important}}
+html.rm-lock,html.rm-lock body{overflow:hidden}
+#request-modal{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@supports(height:100dvh){#request-modal{height:100dvh;bottom:auto}}
+#request-modal>div{max-height:calc(100% - .5rem);overflow-y:auto;overscroll-behavior:contain;margin:auto;min-width:0}
+#request-modal.rm-in{animation:rmBg .28s ease both}
+#request-modal.rm-in>div{animation:rmCard .34s cubic-bezier(.2,.8,.2,1) both}
+#request-modal.rm-out{animation:rmBgOut .24s ease both}
+#request-modal.rm-out>div{animation:rmCardOut .24s ease both}
+@keyframes rmBg{from{opacity:0}to{opacity:1}}
+@keyframes rmBgOut{from{opacity:1}to{opacity:0}}
+@keyframes rmCard{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes rmCardOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.98)}}
+#toast.flex{animation:rmCard .3s ease both}
+@media (prefers-reduced-motion:reduce){#request-modal.rm-in,#request-modal.rm-in>div,#request-modal.rm-out,#request-modal.rm-out>div,#toast.flex{animation:none}}
+</style>
+<style>
+.x-cancel{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.5rem 1rem;border-radius:.75rem;border:1px solid rgba(239,83,80,.65);background:rgba(239,83,80,.1);color:#ff8280;font-weight:800;font-size:.75rem;line-height:1;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.x-cancel:hover,.x-cancel:focus-visible{background:#e5484d;border-color:#e5484d;color:#fff;outline:none}
+.sc-x{border-color:rgba(239,83,80,.65)!important;color:#ff8280!important;background:rgba(239,83,80,.1)!important}
+.sc-x:hover{background:#e5484d!important;border-color:#e5484d!important;color:#fff!important}
+</style>
     <header class="sticky top-0 z-40 bg-raha-bg/95 backdrop-blur border-b border-raha-border no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
             <!-- Bold Name & System Subtitle (No RAHA / راحة) -->
@@ -1099,7 +1125,7 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
                     <textarea id="req-notes" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-raha-bg border border-raha-border text-raha-ink focus:outline-none focus:border-raha-accent"></textarea>
                 </div>
                 <div class="flex items-center justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeRequestModal()" class="px-4 py-2 rounded-xl bg-raha-surfaceAlt hover:bg-raha-border text-raha-muted font-bold transition cursor-pointer" data-i18n="btnCancel">إلغاء</button>
+                    <button type="button" onclick="closeRequestModal()" class="x-cancel px-4 py-2 rounded-xl font-bold transition cursor-pointer" data-i18n="btnCancel">إلغاء</button>
                     <button type="submit" class="px-5 py-2 rounded-xl bg-raha-accent hover:bg-raha-accentHover text-raha-bg font-extrabold transition cursor-pointer" data-i18n="btnSubmit">إرسال الطلب</button>
                 </div>
             </form>
@@ -1710,22 +1736,41 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
             return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
         }
 
+        let rmTimer = null;
         function openRequestModal(prefillText = '') {
             const modal = document.getElementById('request-modal');
             const notesEl = document.getElementById('req-notes');
             if (prefillText) {
                 notesEl.value = prefillText;
             }
+            clearTimeout(rmTimer);
+            modal.classList.remove('rm-out');
             modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.getElementById('req-org').focus();
+            modal.classList.add('flex', 'rm-in');
+            document.documentElement.classList.add('rm-lock');
+            // على الجوال لا نفتح الكيبورد تلقائياً (يسبب تكبير وقفزة)، الزائر يضغط الحقل بنفسه
+            if (!(window.matchMedia && matchMedia('(pointer: coarse)').matches)) {
+                try { document.getElementById('req-org').focus({ preventScroll: true }); } catch (e) {}
+            }
         }
 
         function closeRequestModal() {
             const modal = document.getElementById('request-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            if (modal.classList.contains('hidden') || modal.classList.contains('rm-out')) return;
+            const ae = document.activeElement; if (ae && modal.contains(ae) && ae.blur) ae.blur();
+            modal.classList.remove('rm-in');
+            modal.classList.add('rm-out');
+            clearTimeout(rmTimer);
+            rmTimer = setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex', 'rm-out');
+                document.documentElement.classList.remove('rm-lock');
+            }, 240);
         }
+        (function () {
+            const m = document.getElementById('request-modal');
+            if (m) m.addEventListener('click', e => { if (e.target === m) closeRequestModal(); });
+        })();
 
         function handleRequestSubmit(e) {
             e.preventDefault();
@@ -2117,7 +2162,7 @@ ${blocks}
                 const bcls = 'px-4 py-2 rounded-xl bg-raha-accent text-raha-bg text-xs font-extrabold cursor-pointer';
                 const wa = 'https://wa.me/966557111926?text=' + encodeURIComponent(isAr ? 'السلام عليكم، أرغب بالحصول على سيرتكم الذاتية.' : 'Hello, I would like to receive your resume.');
                 const em = 'mailto:Meshal.Alziyadi@outlook.com?subject=' + encodeURIComponent(isAr ? 'طلب السيرة الذاتية' : 'Resume request') + '&body=' + encodeURIComponent(isAr ? 'السلام عليكم،\n\nأرغب بالحصول على سيرتكم الذاتية.\n\nالاسم:\nالجهة:\n' : 'Hello,\n\nI would like to receive your resume.\n\nName:\nCompany:\n');
-                mount.innerHTML = `<div class="bg-raha-surface border border-raha-amber/50 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4"><div class="space-y-1"><div class="text-sm font-extrabold text-raha-ink"><i class="fa-solid fa-envelope-open-text text-raha-amber me-2"></i>${isAr ? 'اطلب السيرة الذاتية' : 'Request my resume'}</div><p class="text-xs text-raha-muted leading-relaxed">${isAr ? 'أرسلها لك مباشرة بعد طلبك. اختر الطريقة المناسبة، وتفتح لك رسالة جاهزة.' : 'I send them to you directly once you ask. Pick a channel and a ready message opens for you.'}</p></div><div class="flex flex-wrap gap-2"><a href="${wa}" target="_blank" rel="noopener noreferrer" data-gc="request-whatsapp" class="${bcls}"><i class="fa-brands fa-whatsapp me-1"></i>${isAr ? 'واتساب' : 'WhatsApp'}</a><a href="${em}" data-gc="request-email" class="${bcls}"><i class="fa-solid fa-envelope me-1"></i>${isAr ? 'إيميل' : 'Email'}</a></div></div>`;
+                mount.innerHTML = `<div class="bg-raha-surface border border-raha-amber/50 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4"><div class="space-y-1"><div class="text-sm font-extrabold text-raha-ink"><i class="fa-solid fa-envelope-open-text text-raha-amber me-2"></i>${isAr ? 'اطلب السيرة الذاتية' : 'Request my resume'}</div><p class="text-xs text-raha-muted leading-relaxed">${isAr ? 'أرسلها لك مباشرة بعد طلبك. اختر الطريقة المناسبة، وتفتح لك رسالة جاهزة.' : 'I send them to you directly once you ask. Pick a channel and a ready message opens for you.'}</p></div><div class="flex flex-wrap gap-2"><a href="${wa}" target="_blank" rel="noopener noreferrer" data-gc="request-whatsapp" class="${bcls}"><i class="fa-brands fa-whatsapp me-1"></i>${isAr ? 'واتساب' : 'WhatsApp'}</a><a href="${em}" data-gc="request-email" class="${bcls}"><i class="fa-solid fa-envelope me-1"></i>${isAr ? 'إيميل' : 'Email'}</a><button type="button" class="x-cancel" onclick="window.RahaBrochureModule.close()"><i class="fa-solid fa-xmark"></i>${isAr ? 'إلغاء الطلب' : 'Cancel'}</button></div></div>`;
                 return;
                 const d = BROCHURE_SPEC[brochureLang] || BROCHURE_SPEC.ar;
                 const cardsMarkup = d.sections.map(sec => {
