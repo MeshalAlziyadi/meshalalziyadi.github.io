@@ -262,6 +262,12 @@ html.rm-lock,html.rm-lock body{overflow:hidden}
 @keyframes rmCard{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes rmCardOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.98)}}
 #toast.flex{animation:rmCard .3s ease both}
+#toast.toast-out{animation:rmCardOut .26s ease both}
+#isolated-brochure-mount>div.cv-out{animation:cvOut .22s ease both}
+@keyframes cvOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-8px) scale(.98)}}
+#qz:not([hidden]),#sc-view:not([hidden]),#dt-go:not([hidden]),#cmp-done:not([hidden]){animation:pnlIn .38s cubic-bezier(.2,.8,.2,1) both}
+#qz>*{animation:pnlIn .32s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){.cv-out,#qz>*,#qz,#sc-view,#dt-go,#cmp-done,#toast.toast-out{animation:none!important}}
 @media (prefers-reduced-motion:reduce){#request-modal.rm-in,#request-modal.rm-in>div,#request-modal.rm-out,#request-modal.rm-out>div,#toast.flex{animation:none}}
 </style>
 <style>
@@ -293,6 +299,8 @@ html.rm-lock,html.rm-lock body{overflow:hidden}
                 .nm-h{display:flex;align-items:center;gap:.45rem;padding:.35rem .6rem .45rem;font:800 .6rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#9d93d1}
                 .nm-h i{width:.4rem;height:.4rem;border-radius:50%;background:#b8a9e8;box-shadow:0 0 8px #b8a9e8}
                 .nm-i{position:relative;display:flex;align-items:center;gap:.7rem;padding:.62rem .7rem;border-radius:.75rem;color:#c9c9d6;font-size:.82rem;font-weight:800;text-decoration:none;opacity:0;transform:translateY(-10px) scale(.97);transition:opacity .28s,transform .38s cubic-bezier(.2,.8,.2,1),background .2s,color .2s;transition-delay:0s}
+                .nm-x{width:100%;margin-top:.35rem;opacity:0;transform:translateY(-8px);transition:opacity .28s,transform .38s cubic-bezier(.2,.8,.2,1),background .2s,color .2s,border-color .2s}
+                .nm.open .nm-x{opacity:1;transform:none;transition-delay:.36s,.36s,0s,0s,0s}
                 .nm.open .nm-i{opacity:1;transform:none;transition-delay:calc(var(--d)*32ms + 40ms),calc(var(--d)*32ms + 40ms),0s,0s}
                 .nm-i:hover,.nm-i:focus-visible{background:rgba(184,169,232,.12);color:#fff;outline:0}
                 .nm-i b{font:800 .62rem/1 ui-monospace,Menlo,Consolas,monospace;color:#8f8fa3;letter-spacing:.06em;min-width:1.2rem}
@@ -317,6 +325,7 @@ html.rm-lock,html.rm-lock body{overflow:hidden}
                     <a role="menuitem" tabindex="-1" href="#comparison" class="nm-i" style="--d:6"><b>07</b><i class="fa-solid fa-table-cells"></i><span><span class="in-ar">مصفوفة المقارنة</span><span class="in-en">Comparison matrix</span></span></a>
                     <a role="menuitem" tabindex="-1" href="#contact" class="nm-i" style="--d:7"><b>08</b><i class="fa-solid fa-paper-plane"></i><span><span class="in-ar">تواصل معي</span><span class="in-en">Contact me</span></span></a>
                     <a role="menuitem" tabindex="-1" href="#top" class="nm-i nm-up" style="--d:8"><b>↑</b><i class="fa-solid fa-arrow-up"></i><span><span class="in-ar">أعلى الصفحة</span><span class="in-en">Back to top</span></span></a>
+                    <button type="button" class="x-cancel nm-x" onclick="document.getElementById('nm-btn').click()"><i class="fa-solid fa-xmark"></i><span class="in-ar">إلغاء</span><span class="in-en">Cancel</span></button>
                 </div>
             </div>
 
@@ -984,6 +993,7 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
             </style><button id="cmp-btn" type="button" aria-expanded="false" aria-controls="comparison" onclick="toggleComparison()" class="cmp-hero flex flex-col items-center gap-2 px-6 py-4 rounded-2xl bg-raha-surface border border-raha-border text-raha-ink text-sm font-extrabold cursor-pointer"><span class="cmp-live-b"><i></i>AI · LIVE</span><i class="fa-solid fa-scale-balanced text-2xl text-raha-accent"></i><span data-i18n="navComparison">مصفوفة المقارنة</span></button></div>
         <section id="comparison" hidden class="space-y-6">
             <div class="border-b border-raha-border pb-4">
+                <div class="flex justify-end mb-2"><button type="button" class="x-cancel" onclick="toggleComparison(false)"><i class="fa-solid fa-xmark"></i><span class="in-ar">إلغاء وإغلاق</span><span class="in-en">Cancel &amp; close</span></button></div>
                 <span class="text-xs font-extrabold text-raha-accent uppercase tracking-wider" data-i18n="sec4Tag">الفرق المنهجي والتشغيلي</span>
                 <h2 class="text-xl sm:text-3xl font-extrabold text-raha-ink mt-1" data-i18n="sec4Title">مصفوفة المقارنة الفنية والإدارية</h2>
             </div>
@@ -1038,6 +1048,7 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
             <div id="cmp-rows" class="space-y-2 mt-2"></div></details>
             <div id="cmp-done" hidden class="p-4 rounded-2xl border border-raha-accent/50 bg-raha-bg text-center space-y-2"><p class="text-sm font-extrabold text-raha-ink"><span class="in-ar">اكتمل التحليل: كل الأبعاد انتقلت من التشغيل العشوائي إلى منظومة محكومة.</span><span class="in-en">Analysis complete: every dimension moved from reactive operations to a governed system.</span></p><button type="button" onclick="openRequestModal(currentLang==='ar'?'مصفوفة المقارنة':'Comparison matrix')" class="px-5 py-2 rounded-xl bg-raha-accent text-raha-bg text-xs font-extrabold cursor-pointer"><span class="in-ar">تشاور معي</span><span class="in-en">Consult Me</span></button></div>
         </div>
+        <div class="flex justify-center pt-2"><button type="button" class="x-cancel" onclick="toggleComparison(false)"><i class="fa-solid fa-xmark"></i><span class="in-ar">إلغاء وإغلاق</span><span class="in-en">Cancel &amp; close</span></button></div>
         </section>
 
     <script>
@@ -1540,7 +1551,14 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
             applyLanguage(currentLang === 'ar' ? 'en' : 'ar', true);
         }
 
+        function closePillarCalc() {
+            const box = document.getElementById('pillar-calc');
+            if (!box || box.hidden) return;
+            box.dataset.x = '1';
+            if (window.__smoothCollapse) window.__smoothCollapse(box, document.getElementById('pillar-tabs')); else box.hidden = true;
+        }
         function selectPillar(pillarId) {
+            const pc = document.getElementById('pillar-calc'); if (pc) delete pc.dataset.x;
             activePillar = pillarId;
             renderPillarTabs();
             renderOperationalItems();
@@ -1702,14 +1720,17 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
             const box = document.getElementById('pillar-calc');
             const c = CALCS[activePillar];
             const i = currentLang === 'ar' ? 0 : 1;
-            box.hidden = !c;
+            const wasHidden = box.hidden;
+            box.hidden = !c || box.dataset.x === '1';
             if (!c) { box.innerHTML = ''; return; }
+            if (wasHidden && !box.hidden && window.__panelIn) window.__panelIn(box);
             box.innerHTML = `<h3 class="text-base font-extrabold text-raha-ink">${c.t[i]}</h3>` +
                 c.f.map(f => `<label class="flex items-center justify-between gap-3 text-xs font-bold text-raha-muted"><span>${f[i]}</span><input type="number" min="0" step="any" value="${f[2]}" oninput="calculateImpact()" class="w-32 shrink-0 px-3 py-2 rounded-xl bg-raha-bg border border-raha-border text-raha-ink"></label>`).join('') +
                 `<div id="calc-out" aria-live="polite" class="p-4 rounded-xl bg-raha-bg border border-raha-danger text-center"></div>
                 <div class="ai-note"><i class="fa-solid fa-wand-magic-sparkles"></i><b>AI · MODEL</b><span>${i ? 'Figures are based on training models, not real measurements.' : 'الأرقام مبنية على نماذج تدريبية وليست قياسات حقيقية.'}</span></div>
                 <p class="text-[11px] text-raha-muted">${i ? 'Prefilled numbers are examples. Preliminary estimate.' : 'الأرقام المعبأة أمثلة، أدخل أرقامك. النتيجة تقدير أولي.'}</p>
-                <button type="button" onclick="openRequestModal(getSimulatorSummary())" class="w-full py-2.5 rounded-xl bg-raha-accent text-raha-bg font-extrabold cursor-pointer">${i ? 'Consult me' : 'تشاور معي'}</button>`;
+                <button type="button" onclick="openRequestModal(getSimulatorSummary())" class="w-full py-2.5 rounded-xl bg-raha-accent text-raha-bg font-extrabold cursor-pointer">${i ? 'Consult me' : 'تشاور معي'}</button>
+                <button type="button" onclick="closePillarCalc()" class="x-cancel w-full" style="padding:.65rem"><i class="fa-solid fa-xmark"></i>${i ? 'Cancel & close' : 'إلغاء وإغلاق الحاسبة'}</button>`;
             calculateImpact();
         }
 
@@ -1794,12 +1815,16 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
         function triggerToast(message) {
             const toast = document.getElementById('toast');
             document.getElementById('toast-text').textContent = message;
+            clearTimeout(toastTimer); clearTimeout(window.__toastOut);
+            toast.classList.remove('toast-out');
             toast.classList.remove('hidden');
             toast.classList.add('flex');
-            clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
-                toast.classList.add('hidden');
-                toast.classList.remove('flex');
+                toast.classList.add('toast-out');
+                window.__toastOut = setTimeout(() => {
+                    toast.classList.add('hidden');
+                    toast.classList.remove('flex', 'toast-out');
+                }, 260);
             }, 3200);
         }
 
@@ -2153,10 +2178,15 @@ ${blocks}
                 const mount = document.getElementById('isolated-brochure-mount');
                 const btn = document.getElementById('brochure-icon-btn');
                 if (!mounted) {
-                    if (mount) mount.innerHTML = '';
                     if (btn) btn.setAttribute('aria-expanded', 'false');
+                    if (mount && mount.firstElementChild && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+                        mount.firstElementChild.classList.add('cv-out');
+                        clearTimeout(window.__cvT);
+                        window.__cvT = setTimeout(() => { if (!mounted) mount.innerHTML = ''; }, 230);
+                    } else if (mount) mount.innerHTML = '';
                     return;
                 }
+                clearTimeout(window.__cvT);
                 if (btn) btn.setAttribute('aria-expanded', 'true');
                 const isAr = currentLang === 'ar';
                 const bcls = 'px-4 py-2 rounded-xl bg-raha-accent text-raha-bg text-xs font-extrabold cursor-pointer';
@@ -2254,8 +2284,16 @@ ${blocks}
 
         function toggleComparison(show) {
             const box = document.getElementById('comparison');
-            box.hidden = show === undefined ? !box.hidden : !show;
-            document.getElementById('cmp-btn').setAttribute('aria-expanded', String(!box.hidden));
+            const btn = document.getElementById('cmp-btn');
+            const open = show === undefined ? box.hidden : !!show;
+            if (open) {
+                if (box.hidden) { box.hidden = false; if (window.__panelIn) window.__panelIn(box); }
+                btn.setAttribute('aria-expanded', 'true');
+            } else {
+                if (box.hidden) return;
+                btn.setAttribute('aria-expanded', 'false');
+                if (window.__smoothCollapse) window.__smoothCollapse(box, btn); else box.hidden = true;
+            }
         }
         document.querySelectorAll('a[href="#comparison"]').forEach(a => a.addEventListener('click', () => toggleComparison(true)));
 
