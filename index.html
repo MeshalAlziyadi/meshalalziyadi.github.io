@@ -481,7 +481,7 @@ html.rm-lock,html.rm-lock body{overflow:hidden}
         </section>
         <script>
         (() => {
-            const INFO = {"ruh": ["الرياض · المقر الرئيسي", "Riyadh · Headquarters", "مقر قيادة إدارة المرافق الإقليمية في 2P، وأيضاً موقع عملي السابق مع معادن والخطوط الحديدية السعودية وموبي سيرف.", "Regional FM command base at 2P, and where I previously worked with Ma'aden, Saudi Arabia Railways and Mobiserve."], "dmm": ["الدمام", "Dammam", "موقع تشغيلي ضمن نطاق إدارة المرافق الإقليمية في 2P.", "An operating site within my regional facilities scope at 2P."], "jed": ["جدة", "Jeddah", "موقع تشغيلي ضمن نطاق إدارة المرافق الإقليمية في 2P.", "An operating site within my regional facilities scope at 2P."], "med": ["المدينة المنورة", "Madinah", "موقع تشغيلي ضمن نطاق إدارة المرافق الإقليمية في 2P.", "An operating site within my regional facilities scope at 2P."], "jiz": ["جازان", "Jizan", "موقع تشغيلي ضمن نطاق إدارة المرافق الإقليمية في 2P.", "An operating site within my regional facilities scope at 2P."]};
+            const INFO = {"ruh": ["الرياض · المقر الرئيسي", "Riyadh · Headquarters", "مقر قيادة إدارة المرافق الإقليمية، وأيضاً موقع عملي السابق مع معادن والخطوط الحديدية السعودية وموبي سيرف.", "Regional FM command base, and where I previously worked with Ma'aden, Saudi Arabia Railways and Mobiserve."], "dmm": ["الدمام", "Dammam", "موقع تشغيلي ضمن نطاق إدارة المرافق الإقليمية.", "An operating site within my regional facilities scope."], "jed": ["جدة", "Jeddah", "موقع تشغيلي ضمن نطاق إدارة المرافق الإقليمية.", "An operating site within my regional facilities scope."], "med": ["المدينة المنورة", "Madinah", "موقع تشغيلي ضمن نطاق إدارة المرافق الإقليمية.", "An operating site within my regional facilities scope."], "jiz": ["جازان", "Jizan", "موقع تشغيلي ضمن نطاق إدارة المرافق الإقليمية.", "An operating site within my regional facilities scope."]};
             const MSG = [['جاري مسح المواقع…','Scanning sites…'],['5 مواقع تشغيلية نشطة','5 active operating sites'],['اضغط أي نقطة لتفاصيل الموقع','Tap any point for site details']];
             const info = document.getElementById('mp-info'), txt = document.getElementById('mp-ai-txt');
             const show = k => {
@@ -1576,7 +1576,7 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
             };
             document.getElementById('pillar-tabs').innerHTML = PILLARS.map(p => {
                 const on = activePillar === p.id;
-                return `<button type="button" aria-pressed="${on}" onclick="selectPillar(activePillar === '${p.id}' ? 'all' : '${p.id}')" class="p-3 rounded-xl border-2 text-center cursor-pointer ${on ? 'border-raha-accent bg-raha-surfaceAlt' : 'border-raha-border bg-raha-bg'}">
+                return `<button type="button" aria-pressed="${on}" onclick="selectPillar(activePillar === '${p.id}' ? 'all' : '${p.id}'); revealPillarCalc()" class="p-3 rounded-xl border-2 text-center cursor-pointer ${on ? 'border-raha-accent bg-raha-surfaceAlt' : 'border-raha-border bg-raha-bg'}">
                     <span class="block mx-auto w-9 h-5 rounded-full mb-2 p-0.5 ${on ? 'bg-raha-accent' : 'bg-raha-border'}" dir="ltr"><span class="block w-4 h-4 rounded-full bg-raha-ink ${on ? 'ms-auto' : ''}"></span></span>
                     <span class="block text-sm font-extrabold text-raha-ink">${p[currentLang].short}</span>
                     <span class="block text-[11px] text-raha-muted mt-1">${(hint[p.id] || ['', ''])[currentLang === 'ar' ? 0 : 1]}</span>
@@ -1786,7 +1786,7 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
                 modal.classList.add('hidden');
                 modal.classList.remove('flex', 'rm-out');
                 document.documentElement.classList.remove('rm-lock');
-            }, 240);
+            }, 460);
         }
         (function () {
             const m = document.getElementById('request-modal');
@@ -1824,8 +1824,8 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
                 window.__toastOut = setTimeout(() => {
                     toast.classList.add('hidden');
                     toast.classList.remove('flex', 'toast-out');
-                }, 260);
-            }, 3200);
+                }, 420);
+            }, 3400);
         }
 
         document.addEventListener('keydown', (e) => {
@@ -2182,7 +2182,7 @@ ${blocks}
                     if (mount && mount.firstElementChild && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
                         mount.firstElementChild.classList.add('cv-out');
                         clearTimeout(window.__cvT);
-                        window.__cvT = setTimeout(() => { if (!mounted) mount.innerHTML = ''; }, 230);
+                        window.__cvT = setTimeout(() => { if (!mounted) mount.innerHTML = ''; }, 420);
                     } else if (mount) mount.innerHTML = '';
                     return;
                 }
@@ -2776,9 +2776,9 @@ ${blocks}
     if(anchor){
       var r=anchor.getBoundingClientRect(),max=Math.max(0,de.scrollHeight-window.innerHeight-h0);
       var target=Math.max(0,Math.min(from+r.top+r.height/2-window.innerHeight/2,max));d=target-from;
-      if(Math.abs(d)<30)d=0;
+      if(Math.abs(d)<30||(r.top>=64&&r.bottom<=window.innerHeight-24))d=0;
     }
-    var dur=Math.max(650,Math.min(1100,560+Math.abs(d)*.32));
+    var dur=Math.max(800,Math.min(1300,700+Math.abs(d)*.3));
     de.style.scrollBehavior='auto';de.style.overflowAnchor='none';bd.style.overflowAnchor='none';
     panel.style.overflow='hidden';panel.style.animation='none';panel.style.transition='none';
     function ease(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;}
@@ -2787,12 +2787,66 @@ ${blocks}
       if(t0===null)t0=t;
       var k=Math.min(1,(t-t0)/dur),e=ease(k);
       panel.style.height=Math.max(0,h0*(1-e))+'px';
-      panel.style.opacity=String(Math.max(0,1-k*1.5));
+      panel.style.opacity=String(Math.max(0,1-k*1.25));
       panel.style.paddingTop=pt*(1-e)+'px';panel.style.paddingBottom=pb*(1-e)+'px';
       if(d)window.scrollTo(0,from+d*e);
       if(k<1)requestAnimationFrame(step);else finish();
     }
     requestAnimationFrame(step);
+  };
+})();
+</script>
+<style id="soft-motion">
+/* حركة هادئة وخفيفة: تلاشي + إزاحة صغيرة جداً، بدون تكبير أو ضبابية متحركة */
+html{scrollbar-gutter:stable}
+@keyframes pnlIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes rmBg{from{opacity:0}to{opacity:1}}
+@keyframes rmBgOut{from{opacity:1}to{opacity:0}}
+@keyframes rmCard{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes rmCardOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(6px)}}
+@keyframes cvIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes cvOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-5px)}}
+.pnl-in{animation:pnlIn .6s cubic-bezier(.22,.61,.36,1) both}
+#qz:not([hidden]),#sc-view:not([hidden]),#dt-go:not([hidden]),#cmp-done:not([hidden]){animation:pnlIn .55s cubic-bezier(.22,.61,.36,1) both}
+#qz>*{animation:pnlIn .45s cubic-bezier(.22,.61,.36,1) both}
+#request-modal,#request-modal.rm-in,#request-modal.rm-out{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#request-modal.rm-in{animation:rmBg .5s ease both}
+#request-modal.rm-in>div{animation:rmCard .65s cubic-bezier(.22,.61,.36,1) both}
+#request-modal.rm-out{animation:rmBgOut .42s ease both}
+#request-modal.rm-out>div{animation:rmCardOut .42s ease both}
+#isolated-brochure-mount>div{-webkit-backdrop-filter:none;backdrop-filter:none;animation:cvIn .6s cubic-bezier(.22,.61,.36,1) both}
+#isolated-brochure-mount>div.cv-out{animation:cvOut .4s ease both}
+#toast.flex{animation:rmCard .5s cubic-bezier(.22,.61,.36,1) both}
+#toast.toast-out{animation:rmCardOut .4s ease both}
+.nm-panel{-webkit-backdrop-filter:none;backdrop-filter:none;transform:translateY(-4px);transition:opacity .4s ease,transform .45s ease,visibility 0s .45s}
+.nm.open .nm-panel{transform:none;transition:opacity .42s ease,transform .55s cubic-bezier(.22,.61,.36,1),visibility 0s}
+.nm-i{transform:translateY(-4px);transition:opacity .4s ease,transform .5s cubic-bezier(.22,.61,.36,1),background .25s,color .25s}
+.nm.open .nm-i{transition-delay:calc(var(--d)*42ms + 90ms),calc(var(--d)*42ms + 90ms),0s,0s}
+.nm-x{transform:translateY(-4px);transition:opacity .4s ease,transform .5s cubic-bezier(.22,.61,.36,1),background .25s,color .25s,border-color .25s}
+.nm.open .nm-x{transition-delay:.5s,.5s,0s,0s,0s}
+.x-cancel{transition:background .3s ease,color .3s ease,border-color .3s ease}
+@media (prefers-reduced-motion:reduce){.pnl-in,#qz>*,#qz,#sc-view,#dt-go,#cmp-done,#request-modal.rm-in,#request-modal.rm-in>div,#request-modal.rm-out,#request-modal.rm-out>div,#isolated-brochure-mount>div,#toast.flex,#toast.toast-out{animation:none!important}.nm-panel,.nm-i,.nm-x{transition:none!important}}
+</style>
+<script>
+(function(){
+  var tm=null;
+  window.revealPillarCalc=function(){
+    clearTimeout(tm);
+    tm=setTimeout(function(){
+      var c=document.getElementById('pillar-calc');
+      if(!c||c.hidden)return;
+      var r=c.getBoundingClientRect(),vh=window.innerHeight;
+      var dy=r.bottom-(vh-18);
+      dy=Math.min(dy,r.top-84);
+      if(dy<24)return;
+      var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var de=document.documentElement,from=window.scrollY;
+      if(reduce){window.scrollTo(0,from+dy);return;}
+      de.style.scrollBehavior='auto';
+      var dur=Math.min(1100,650+dy*.45),t0=null;
+      function ease(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;}
+      (function step(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/dur);window.scrollTo(0,from+dy*ease(k));if(k<1)requestAnimationFrame(step);else de.style.scrollBehavior='';})(performance.now());
+    },260);
   };
 })();
 </script>
