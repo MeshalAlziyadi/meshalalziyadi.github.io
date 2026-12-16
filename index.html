@@ -9,17 +9,17 @@
     <meta property="og:site_name" content="Meshal Alziyadi">
     <meta property="og:locale" content="ar_SA">
     <meta property="og:url" content="https://meshal-alziyadi.com/">
-    <meta property="og:title" content="مشعل عوض الزيادي | منظومة المنشآت والمرافق الذكية">
-    <meta property="og:description" content="منشآت أكثر أماناً وتشغيل أكثر موثوقية. خبراتي وخدماتي، مع أدوات تشخيص سريعة لمنشأتك.">
-    <meta property="og:image" content="https://meshal-alziyadi.com/preview6.jpg">
+    <meta property="og:title" content="ودك تعرف عني المزيد؟ | مشعل الزيادي">
+    <meta property="og:description" content="يشرفني زيارتك لموقعي التجريبي: منظومة المنشآت والمرافق الذكية، مع أدوات لاختبار جاهزية منشأتك في دقيقة.">
+    <meta property="og:image" content="https://meshal-alziyadi.com/preview7.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="مشعل عوض الزيادي، منظومة المنشآت والمرافق الذكية">
+    <meta property="og:image:alt" content="مشعل الزيادي، منظومة المنشآت والمرافق الذكية">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="مشعل عوض الزيادي | منظومة المنشآت والمرافق الذكية">
-    <meta name="twitter:description" content="منشآت أكثر أماناً وتشغيل أكثر موثوقية. خبراتي وخدماتي، مع أدوات تشخيص سريعة.">
-    <meta name="twitter:image" content="https://meshal-alziyadi.com/preview6.jpg">
+    <meta name="twitter:title" content="ودك تعرف عني المزيد؟ | مشعل الزيادي">
+    <meta name="twitter:description" content="يشرفني زيارتك لموقعي التجريبي: منظومة المنشآت والمرافق الذكية، مع أدوات لاختبار جاهزية منشأتك في دقيقة.">
+    <meta name="twitter:image" content="https://meshal-alziyadi.com/preview7.jpg">
     <link rel="canonical" href="https://meshal-alziyadi.com/">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -1073,6 +1073,7 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
                 <a class="px-4 py-2 rounded-xl border border-raha-border" href="https://www.linkedin.com/in/meshal-alziyadi-ba540a220" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin text-raha-accent"></i> LinkedIn</a>
                 <a class="px-4 py-2 rounded-xl border border-raha-border" href="https://wa.me/966557111926" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp text-raha-accent"></i> <span class="in-ar">واتساب</span><span class="in-en">WhatsApp</span></a>
             </div>
+        <div class="rt-inline" id="rt-inline"><p class="rt-ask"></p><div class="rt-instars" id="rt-instars" dir="ltr"></div></div>
         </section>
 
         <section id="ayah-end" class="ayah" aria-label="سورة هود · الآية 88"><style>
@@ -1101,11 +1102,40 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
             </div>
             <div class="flex items-center gap-4">
                 <span id="footer-scope-text">6 محاور • 24 عنصراً ومؤشر أداء</span>
-                <button type="button" onclick="toggleIsolatedBrochure()" class="text-raha-amber hover:underline font-bold cursor-pointer" data-i18n="brochureIconLabel">السيرة الذاتية</button>
-                <button type="button" onclick="openRequestModal()" class="text-raha-accent hover:underline font-bold cursor-pointer" data-i18n="ctaRequest">تشاور معي</button>
+                <span class="font-bold text-raha-accent"><span class="in-ar">ضمن سلسلة مواقع تجريبية تفاعلية، أُنجز في 10 ديسمبر 2026</span><span class="in-en">Part of a series of interactive experimental sites, completed 10 Dec 2026</span></span>
             </div>
         </div>
     </footer>
+
+    <div id="rt-modal" class="rt-modal no-print" role="dialog" aria-modal="true" aria-labelledby="rt-h" hidden>
+        <div class="rt-card">
+            <div class="rt-top">
+                <div>
+                    <div class="rt-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/></svg> AI · FEEDBACK</div>
+                    <h3 id="rt-h" class="rt-title"></h3>
+                </div>
+                <button type="button" class="x-cancel rt-x" id="rt-close" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div id="rt-form">
+                <div class="rt-stars" id="rt-stars" role="radiogroup" aria-labelledby="rt-h"></div>
+                <div class="rt-ai" id="rt-ai" aria-live="polite"></div>
+                <div class="rt-chips" id="rt-chips"></div>
+                <textarea id="rt-text" class="rt-ta" rows="3" maxlength="400"></textarea>
+                <p class="rt-note" id="rt-note"></p>
+                <div class="rt-act">
+                    <button type="button" class="rt-send" id="rt-send"></button>
+                    <button type="button" class="x-cancel" id="rt-cancel"></button>
+                </div>
+            </div>
+            <div id="rt-done" class="rt-done" hidden>
+                <div class="rt-ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+                <p class="rt-thx" id="rt-thx"></p>
+                <p class="rt-sub" id="rt-sub"></p>
+                <div class="rt-send2" id="rt-send2"></div>
+                <button type="button" class="x-cancel" id="rt-close2"></button>
+            </div>
+        </div>
+    </div>
 
     <!-- Service / Assessment Request Modal -->
     <div id="request-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs hidden items-center justify-center p-4 no-print">
@@ -2848,6 +2878,141 @@ html{scrollbar-gutter:stable}
       (function step(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/dur);window.scrollTo(0,from+dy*ease(k));if(k<1)requestAnimationFrame(step);else de.style.scrollBehavior='';})(performance.now());
     },260);
   };
+})();
+</script>
+<style id="rt-css">
+.rt-modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(0,0,0,.72);overflow-y:auto;overscroll-behavior:contain}
+.rt-inline{margin-top:.9rem;padding-top:1rem;border-top:1px solid #2b2b36}
+.rt-ask{margin:0 0 .45rem;font-size:.9rem;font-weight:800;color:#f2f2f5}
+.rt-instars{display:flex;justify-content:center;gap:.25rem}
+.rt-instar{background:none;border:0;padding:.3rem;cursor:pointer;color:#b8a9e8;-webkit-tap-highlight-color:transparent;transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.rt-instar svg{width:2.2rem;height:2.2rem;display:block;fill:transparent;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;transition:fill .35s ease}
+.rt-instar.hv svg{fill:currentColor}
+.rt-instar:hover{transform:translateY(-2px)}
+.rt-instar:focus-visible{outline:2px solid #b8a9e8;outline-offset:2px;border-radius:.5rem}
+.rt-modal[hidden]{display:none}
+.rt-card{width:100%;max-width:27rem;margin:auto;background:#16161b;border:1px solid #2b2b36;border-radius:18px;padding:1.15rem 1.25rem 1.25rem;color:#f2f2f5;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.rt-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:.9rem}
+.rt-tag{display:inline-flex;align-items:center;gap:.35rem;font:700 .62rem ui-monospace,monospace;letter-spacing:.14em;color:#b8a9e8;direction:ltr;margin-bottom:.35rem}
+.rt-title{margin:0;font-size:1.05rem;font-weight:800}
+.rt-x{padding:.45rem .55rem;border-radius:.65rem}
+.rt-stars{display:flex;justify-content:center;gap:.35rem;margin:.4rem 0 .2rem;direction:ltr}
+.rt-star{background:none;border:0;padding:.3rem;cursor:pointer;color:#3a3a48;transition:color .35s ease,transform .45s cubic-bezier(.22,.61,.36,1);-webkit-tap-highlight-color:transparent}
+.rt-star svg{width:2.35rem;height:2.35rem;display:block;fill:currentColor;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round}
+.rt-star.on,.rt-star.hv{color:#b8a9e8}
+.rt-star:hover{transform:translateY(-2px)}
+.rt-star:focus-visible{outline:2px solid #b8a9e8;outline-offset:2px;border-radius:.5rem}
+.rt-ai{min-height:2.7rem;text-align:center;font-size:.8rem;color:#c9c9d6;line-height:1.6;padding:.2rem .5rem;opacity:0;transition:opacity .5s ease}
+.rt-ai.show{opacity:1}
+.rt-ai small{display:block;font-size:.62rem;color:#8f86c4;letter-spacing:.06em}
+.rt-chips{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:.2rem 0 .75rem}
+.rt-chip{border:1px solid #2b2b36;background:#0d0d10;color:#a8a8b8;border-radius:999px;padding:.38rem .8rem;font-size:.74rem;font-weight:700;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.rt-chip.on{border-color:#b8a9e8;background:rgba(184,169,232,.14);color:#cabdf2}
+.rt-ta{width:100%;box-sizing:border-box;background:#0d0d10;border:1px solid #2b2b36;border-radius:.8rem;color:#f2f2f5;padding:.7rem .8rem;font:inherit;font-size:16px;resize:vertical;min-height:4.6rem;transition:border-color .3s}
+.rt-ta:focus{outline:none;border-color:#b8a9e8}
+.rt-note{margin:.5rem 0 .9rem;font-size:.68rem;color:#8c8c9c;text-align:center}
+.rt-act{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.rt-send{background:#b8a9e8;color:#0d0d10;border:0;border-radius:.8rem;padding:.6rem 1.5rem;font-weight:800;font-size:.85rem;cursor:pointer;transition:opacity .3s,background .3s}
+.rt-send:hover{background:#cabdf2}
+.rt-send[aria-disabled=true]{opacity:.45}
+.rt-err{color:#ff8280;font-size:.72rem;text-align:center;margin:-.4rem 0 .6rem;min-height:1em}
+.rt-done{text-align:center;padding:.4rem 0 .2rem}
+.rt-ok{width:3.2rem;height:3.2rem;border-radius:50%;margin:.2rem auto .7rem;display:grid;place-items:center;background:rgba(184,169,232,.14);color:#cabdf2}
+.rt-thx{margin:0;font-weight:800;font-size:1rem}
+.rt-sub{margin:.4rem 0 .9rem;font-size:.78rem;color:#a8a8b8;line-height:1.7}
+.rt-send2{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:.8rem}
+.rt-send2 a{border:1px solid #2b2b36;background:#0d0d10;color:#cabdf2;border-radius:.7rem;padding:.5rem 1rem;font-size:.75rem;font-weight:700;text-decoration:none}
+.rt-modal.rt-in{animation:rmBg .5s ease both}
+.rt-modal.rt-in .rt-card{animation:rmCard .65s cubic-bezier(.22,.61,.36,1) both}
+.rt-modal.rt-out{animation:rmBgOut .42s ease both}
+.rt-modal.rt-out .rt-card{animation:rmCardOut .42s ease both}
+.rt-done:not([hidden]){animation:pnlIn .55s cubic-bezier(.22,.61,.36,1) both}
+@media (prefers-reduced-motion:reduce){.rt-modal.rt-in,.rt-modal.rt-in .rt-card,.rt-modal.rt-out,.rt-modal.rt-out .rt-card,.rt-done:not([hidden]){animation:none!important}.rt-star,.rt-ai{transition:none}}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  var T={
+    ar:{open:'قيّم الموقع',title:'كيف كانت تجربتك؟',ask:'كيف كانت تجربتك مع الموقع؟ قيّمها بنقرة',ph:'تعليقك (اختياري)',note:'تقييمك يصل لمشعل فقط ولا يظهر لأي زائر.',send:'إرسال التقييم',cancel:'إلغاء',pick:'اختر عدد النجوم أولاً',
+      ai:['نأسف أن التجربة لم تكن كما تتوقع. وش الذي ينقص؟','نقدّر صراحتك. وش الذي نحسّنه؟','جيد، وش الذي يجعله ممتازاً؟','ممتاز، وش الذي نحسّنه أكثر؟','يسعدنا ذلك. وش أكثر شي أعجبك؟'],aiTag:'ردّ آلي',
+      chips:['سهولة التصفح','الحاسبات والأدوات','التصميم','المحتوى','السرعة'],thx:'شكراً لتقييمك',sub:'وصل تقييمك لمشعل، وسيساعده على تطوير الموقع.',subc:'إذا حبيت توصّل تعليقك مباشرة، اختر طريقة:',close:'إغلاق',wa:'واتساب',em:'إيميل',sl:['نجمة','نجمتان','3 نجوم','4 نجوم','5 نجوم']},
+    en:{open:'Rate this site',title:'How was your experience?',ask:'How was your experience? Rate it in one tap',ph:'Your comment (optional)',note:'Your rating goes to Meshal only and is never shown to visitors.',send:'Send rating',cancel:'Cancel',pick:'Choose a star rating first',
+      ai:['Sorry it fell short. What is missing?','Thanks for being candid. What should we improve?','Good. What would make it great?','Great. What can we improve further?','Glad to hear it. What did you like most?'],aiTag:'Auto reply',
+      chips:['Easy to browse','Calculators and tools','Design','Content','Speed'],thx:'Thanks for your rating',sub:'Your rating reached Meshal and will help improve the site.',subc:'To send your comment directly, choose a way:',close:'Close',wa:'WhatsApp',em:'Email',sl:['1 star','2 stars','3 stars','4 stars','5 stars']}
+  };
+  var CK=['nav','tools','design','content','speed'];
+  var val=0,tags={},tm=null,tp=null;
+  function L(){try{return (typeof currentLang!=='undefined'&&currentLang==='en')?'en':'ar';}catch(e){return 'ar';}}
+  var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/></svg>';
+  function paint(){
+    var t=T[L()],q=function(s){return document.querySelector(s);};
+    document.querySelectorAll('.rt-ask').forEach(function(e){e.textContent=t.ask;});
+    var ins=$('rt-instars');if(ins){ins.innerHTML='';for(var k=1;k<=5;k++){(function(k){var b=document.createElement('button');b.type='button';b.className='rt-instar';b.setAttribute('aria-label',t.sl[k-1]);b.innerHTML=STAR;b.onmouseenter=function(){ih(k);};b.onfocus=function(){ih(k);};b.onmouseleave=function(){ih(0);};b.onblur=function(){ih(0);};b.onclick=function(){open(k);};ins.appendChild(b);})(k);}}
+    $('rt-h').textContent=t.title;$('rt-text').placeholder=t.ph;$('rt-note').textContent=t.note;
+    $('rt-send').textContent=t.send;$('rt-cancel').textContent=t.cancel;$('rt-close2').textContent=t.close;
+    $('rt-modal').setAttribute('dir',L()==='en'?'ltr':'rtl');
+    var st=$('rt-stars');st.innerHTML='';
+    for(var i=1;i<=5;i++){(function(i){var b=document.createElement('button');b.type='button';b.className='rt-star'+(i<=val?' on':'');b.setAttribute('role','radio');b.setAttribute('aria-checked',String(i===val));b.setAttribute('aria-label',t.sl[i-1]);b.innerHTML=STAR;
+      b.onmouseenter=function(){hv(i);};b.onmouseleave=function(){hv(0);};b.onclick=function(){pick(i);};st.appendChild(b);})(i);}
+    var ch=$('rt-chips');ch.innerHTML='';
+    t.chips.forEach(function(n,i){var b=document.createElement('button');b.type='button';b.className='rt-chip'+(tags[CK[i]]?' on':'');b.textContent=n;b.setAttribute('aria-pressed',String(!!tags[CK[i]]));b.onclick=function(){tags[CK[i]]=!tags[CK[i]];b.classList.toggle('on',!!tags[CK[i]]);b.setAttribute('aria-pressed',String(!!tags[CK[i]]));};ch.appendChild(b);});
+    if(val)aiShow(false);
+  }
+  function ih(n){document.querySelectorAll('.rt-instar').forEach(function(b,i){b.classList.toggle('hv',n&&i<n);});}
+  function hv(n){document.querySelectorAll('.rt-star').forEach(function(b,i){b.classList.toggle('hv',n&&i<n);});}
+  function pick(n){
+    val=n;document.querySelectorAll('.rt-star').forEach(function(b,i){b.classList.toggle('on',i<n);b.setAttribute('aria-checked',String(i+1===n));});
+    var e=$('rt-err');if(e)e.remove();
+    aiShow(true);
+  }
+  function aiShow(type){
+    var t=T[L()],msg=t.ai[val-1],box=$('rt-ai');clearInterval(tp);
+    box.classList.add('show');
+    if(!type||window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){box.innerHTML=msg+'<small>'+t.aiTag+'</small>';return;}
+    var i=0;box.innerHTML='';
+    tp=setInterval(function(){i++;box.textContent=msg.slice(0,i);if(i>=msg.length){clearInterval(tp);box.innerHTML=msg+'<small>'+t.aiTag+'</small>';}},22);
+  }
+  function gc(n,ti){try{var go=function(){window.goatcounter.count({path:n,title:ti||n,event:true});};if(window.goatcounter&&window.goatcounter.count)go();else setTimeout(function(){try{go();}catch(e){}},1500);}catch(e){}}
+  function open(pre){
+    clearTimeout(tm);var m=$('rt-modal');pre=(typeof pre==='number')?pre:0;
+    val=0;tags={};$('rt-text').value='';$('rt-ai').className='rt-ai';$('rt-ai').innerHTML='';
+    $('rt-form').hidden=false;$('rt-done').hidden=true;var er=$('rt-err');if(er)er.remove();
+    paint();if(pre)pick(pre);m.hidden=false;m.classList.remove('rt-out');m.classList.add('rt-in');
+    document.documentElement.classList.add('rm-lock');
+  }
+  function close(){
+    var m=$('rt-modal');if(m.hidden||m.classList.contains('rt-out'))return;
+    var a=document.activeElement;if(a&&m.contains(a)&&a.blur)a.blur();
+    clearInterval(tp);m.classList.remove('rt-in');m.classList.add('rt-out');
+    tm=setTimeout(function(){m.hidden=true;m.classList.remove('rt-out');document.documentElement.classList.remove('rm-lock');},460);
+  }
+  function send(){
+    var t=T[L()];
+    if(!val){if(!$('rt-err')){var p=document.createElement('p');p.id='rt-err';p.className='rt-err';p.textContent=t.pick;$('rt-note').after(p);}return;}
+    gc('rating-'+val,'تقييم '+val+' نجوم');
+    CK.forEach(function(k){if(tags[k])gc('rating-tag-'+k,'وسم التقييم: '+k);});
+    var txt=$('rt-text').value.trim();
+    if(txt)gc('rating-with-comment','تقييم مع تعليق');
+    try{localStorage.setItem('rt-done',String(val));}catch(e){}
+    $('rt-thx').textContent=t.thx;
+    $('rt-sub').textContent=txt?t.sub+' '+t.subc:t.sub;
+    var s=$('rt-send2');s.innerHTML='';
+    if(txt){
+      var stars=new Array(val+1).join('\u2605')+new Array(6-val).join('\u2606');
+      var body=(L()==='en'?'Site rating: ':'تقييم الموقع: ')+stars+' ('+val+'/5)\n'+(L()==='en'?'Comment: ':'التعليق: ')+txt;
+      var w=document.createElement('a');w.href='https://wa.me/966557111926?text='+encodeURIComponent(body);w.target='_blank';w.rel='noopener';w.textContent=t.wa;w.dataset.gc='rating-comment-whatsapp';
+      var m=document.createElement('a');m.href='mailto:Meshal.Alziyadi@outlook.com?subject='+encodeURIComponent(L()==='en'?'Site rating':'تقييم الموقع')+'&body='+encodeURIComponent(body);m.textContent=t.em;m.dataset.gc='rating-comment-email';
+      s.appendChild(w);s.appendChild(m);
+    }
+    $('rt-form').hidden=true;$('rt-done').hidden=false;
+  }
+  $('rt-close').onclick=close;$('rt-cancel').onclick=close;$('rt-close2').onclick=close;$('rt-send').onclick=send;
+  $('rt-modal').addEventListener('click',function(e){if(e.target===$('rt-modal'))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('rt-modal').hidden)close();});
+  var oal=window.applyLanguage;
+  if(typeof oal==='function'){window.applyLanguage=function(){var r=oal.apply(this,arguments);try{paint();}catch(e){}return r;};}
+  paint();
+  window.openRatingModal=open;
 })();
 </script>
 <script>
