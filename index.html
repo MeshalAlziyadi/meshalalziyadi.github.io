@@ -344,11 +344,6 @@ html.rm-lock,html.rm-lock body{overflow:hidden}
                     <span data-i18n="brochureIconLabel">السيرة الذاتية</span>
                 </button>
 
-                <a href="https://meshal-alziyadi.com/book/" id="book-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-raha-surfaceAlt hover:bg-raha-border border border-raha-border text-xs font-extrabold text-raha-ink transition" title="هل تحب قراءة الكتب؟ | Do you love reading books?" aria-label="هل تحب قراءة الكتب؟ | Do you love reading books?">
-                    <i class="fa-solid fa-book-open text-xs text-raha-accent"></i>
-                    <span class="hidden md:inline"><span class="in-ar">هل تحب قراءة الكتب؟</span><span class="in-en">Do you love reading books?</span></span>
-                </a>
-
                 <button type="button" onclick="openRequestModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-raha-accent hover:bg-raha-accentHover text-raha-bg text-xs font-extrabold transition cursor-pointer">
                     <i class="fa-solid fa-paper-plane text-[11px]"></i>
                     <span data-i18n="ctaShort">استشارة</span>
@@ -996,6 +991,7 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
                 @keyframes cmpHead{0%,100%{box-shadow:0 0 0 rgba(184,169,232,0)}50%{box-shadow:0 0 24px rgba(184,169,232,.22)}}
                 @media (prefers-reduced-motion:reduce){.cmp-hero,.cmp-hero::before,.cmp-hero::after,#cmp-ai .cmp-lock i,#cmp-ai .cmp-tag,#cmp-ai .cmp-head,.cmp-live-b i{animation:none!important}}
             </style><button id="cmp-btn" type="button" aria-expanded="false" aria-controls="comparison" onclick="toggleComparison()" class="cmp-hero flex flex-col items-center gap-2 px-6 py-4 rounded-2xl bg-raha-surface border border-raha-border text-raha-ink text-sm font-extrabold cursor-pointer"><span class="cmp-live-b"><i></i>AI · LIVE</span><i class="fa-solid fa-scale-balanced text-2xl text-raha-accent"></i><span data-i18n="navComparison">مصفوفة المقارنة</span></button></div>
+        <div class="flex justify-center -mt-2 mb-2"><a href="https://meshal-alziyadi.com/book/" id="book-btn" class="flex flex-col items-center gap-2 px-6 py-4 rounded-2xl bg-raha-surface border border-raha-border hover:border-raha-accent text-raha-ink text-sm font-extrabold transition" aria-label="هل تحب قراءة الكتب؟ | Do you love reading books?"><i class="fa-solid fa-book-open text-2xl text-raha-accent"></i><span><span class="in-ar">هل تحب قراءة الكتب؟</span><span class="in-en">Do you love reading books?</span></span><small class="text-[11px] font-bold text-raha-muted"><span class="in-ar">المنشأة الذكية والإنسان الذكي</span><span class="in-en">The Smart Facility &amp; the Smart Human</span></small></a></div>
         <section id="comparison" hidden class="space-y-6">
             <div class="border-b border-raha-border pb-4">
                 <div class="flex justify-end mb-2"><button type="button" class="x-cancel" onclick="toggleComparison(false)"><i class="fa-solid fa-xmark"></i><span class="in-ar">إلغاء وإغلاق</span><span class="in-en">Cancel &amp; close</span></button></div>
