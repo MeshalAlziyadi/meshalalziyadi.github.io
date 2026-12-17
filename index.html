@@ -187,7 +187,8 @@
         @media (prefers-reduced-motion:reduce){body.langfade main,body.langfade header{opacity:1}.tilt{transform:none!important}}
     </style>
     <script data-goatcounter="https://meshalalziyadi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<style id="pg-in">@keyframes pgIn{from{opacity:0}to{opacity:1}}body{animation:pgIn .55s ease both}@media(prefers-reduced-motion:reduce){body{animation:none}}</style>
+<style id="pg-in">@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:ease}@keyframes pgIn{from{opacity:0}to{opacity:1}}.no-vt body{animation:pgIn .55s ease both}html:not(.no-vt) body.pg-new{animation:pgIn .55s ease both}@media(prefers-reduced-motion:reduce){.no-vt body,body.pg-new{animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style>
+<script>if(!('CSSViewTransitionRule' in window))document.documentElement.classList.add('no-vt')</script>
 </head>
 <body class="min-h-screen bg-raha-bg text-raha-ink antialiased selection:bg-raha-accent selection:text-raha-bg">
 
@@ -1160,12 +1161,13 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
         <style>
             .ft .ft-in{display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center}
             .ft .ft-id b{display:block;font-size:1rem;font-weight:800;color:#f2f2f5;line-height:1.5}
-            .ft .ft-id span{display:block;margin-top:.15rem;font-size:.78rem;font-weight:700;color:#a8a8b8;line-height:1.7;text-wrap:balance}
+            .ft .ft-id>span{display:block;margin-top:.15rem;font-size:.78rem;font-weight:700;color:#a8a8b8;line-height:1.7;text-wrap:balance}
             .ft .ft-meta{display:flex;flex-direction:column;align-items:center;gap:.55rem;width:100%}
-            .ft .ft-chip{display:inline-block;padding:.25rem .8rem;border-radius:999px;border:1px solid #2b2b36;background:#14131c;font-size:.72rem;font-weight:700;color:#cabdf2}
+            .ft .ft-chip{display:none;padding:.25rem .8rem;border-radius:999px;border:1px solid #2b2b36;background:#14131c;font-size:.72rem;font-weight:700;color:#cabdf2}
             .ft .ft-series{margin:0;max-width:24rem;font-size:.74rem;font-weight:700;line-height:1.9;color:#b8a9e8;text-wrap:balance}
-            .ft .ft-c{margin-top:1.1rem;padding-top:.9rem;border-top:1px solid rgba(43,43,54,.7);font-size:.68rem;color:#8a8a9a;text-align:center}
+            .ft .ft-c{margin-top:.9rem;padding-top:.75rem;border-top:1px solid rgba(43,43,54,.7);font-size:.68rem;color:#8a8a9a;text-align:center}
             @media(min-width:768px){
+                .ft .ft-chip{display:inline-block}
                 .ft .ft-in{flex-direction:row;justify-content:space-between;align-items:center;text-align:start;gap:2rem}
                 .ft .ft-meta{align-items:flex-end;width:auto;max-width:28rem}
                 .ft .ft-series{max-width:28rem;text-align:end}
@@ -1179,12 +1181,12 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
                 </div>
                 <div class="ft-meta">
                     <span class="ft-chip" id="footer-scope-text">6 محاور • 24 عنصراً ومؤشر أداء</span>
-                    <p class="ft-series"><span class="in-ar">ضمن سلسلة مواقع تجريبية تفاعلية مولّدة بمساعدة الذكاء الاصطناعي، أُنجز في 10 ديسمبر 2026</span><span class="in-en">Part of a series of interactive experimental sites generated with AI assistance, completed 10 Dec 2026</span></p>
+                    <p class="ft-series"><span class="in-ar">موقع تجريبي مولّد بمساعدة الذكاء الاصطناعي · ديسمبر 2026</span><span class="in-en">Experimental site, AI-assisted · Dec 2026</span></p>
                 </div>
             </div>
             <div class="ft-c">
-                <span class="in-ar">© 2026 مشعل الزيادي، جميع الحقوق محفوظة</span>
-                <span class="in-en">© 2026 Meshal Alziyadi. All rights reserved.</span>
+                <span class="in-ar">© 2026 مشعل الزيادي، جميع الحقوق محفوظة · <a href="/license.html" style="color:#b8a9e8;text-decoration:none">حقوق الاستخدام</a></span>
+                <span class="in-en">© 2026 Meshal Alziyadi. All rights reserved. · <a href="/license.html" style="color:#b8a9e8;text-decoration:none">Usage rights</a></span>
             </div>
         </div>
     </footer>
@@ -3185,5 +3187,18 @@ html.rm-lock #dock{opacity:0;pointer-events:none}
 })();
 </script>
 
+<script>
+(function(){
+  var de=document.documentElement;
+  document.addEventListener('click',function(e){
+    if(!de.classList.contains('no-vt'))return;
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank')return;
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)return;
+    var u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname||/^#/.test(a.getAttribute('href')))return;
+    e.preventDefault();document.body.style.transition='opacity .4s ease';document.body.style.opacity='0';
+    setTimeout(function(){location.href=u.href;},380);});
+  window.addEventListener('pageshow',function(){document.body.style.opacity='';});
+})();
+</script>
 </body>
 </html>
