@@ -253,8 +253,10 @@ body{transition:opacity .4s ease}
 body.bk-out{opacity:0}
 @media(prefers-reduced-motion:reduce){body{transition:none}.bk{transition:none}}
 </style>
+<style id="pg-in">@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:ease}@keyframes pgIn{from{opacity:0}to{opacity:1}}.no-vt body{animation:pgIn .55s ease both}html:not(.no-vt) body.pg-new{animation:pgIn .55s ease both}@media(prefers-reduced-motion:reduce){.no-vt body,body.pg-new{animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style>
+<script>if(!('CSSViewTransitionRule' in window))document.documentElement.classList.add('no-vt')</script>
 </head>
-<body>
+<body class="pg-new">
 <div id="gate" dir="rtl"><form id="gf" autocomplete="off"><div class="gl"><button type="button" data-gl="ar" aria-pressed="true">العربية</button><button type="button" data-gl="en" aria-pressed="false">English</button></div><div class="lg"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg></div>
 <h1 data-t="h"></h1><p data-t="s"></p>
 <input type="password" id="gpw" aria-label="Password">
@@ -315,7 +317,7 @@ let saved=null;try{saved=sessionStorage.getItem('cafm-k')}catch(x){}if(saved)unl
 </script>
 <script>
 (function(){
-  function go(e){var a=e.target.closest&&e.target.closest('[data-bk]');if(!a)return;
+  function go(e){var a=e.target.closest&&e.target.closest('[data-bk]');if(!a)return;if(!document.documentElement.classList.contains('no-vt'))return;
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)return;
     e.preventDefault();var u=a.href;
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){location.href=u;return;}
