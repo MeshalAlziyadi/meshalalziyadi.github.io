@@ -187,6 +187,7 @@
         @media (prefers-reduced-motion:reduce){body.langfade main,body.langfade header{opacity:1}.tilt{transform:none!important}}
     </style>
     <script data-goatcounter="https://meshalalziyadi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style id="pg-in">@keyframes pgIn{from{opacity:0}to{opacity:1}}body{animation:pgIn .55s ease both}@media(prefers-reduced-motion:reduce){body{animation:none}}</style>
 </head>
 <body class="min-h-screen bg-raha-bg text-raha-ink antialiased selection:bg-raha-accent selection:text-raha-bg">
 
@@ -318,6 +319,7 @@ html.rm-lock,html.rm-lock body{overflow:hidden}
                 </button>
                 <div id="nm-panel" class="nm-panel" role="menu" aria-hidden="true">
                     <div class="nm-h"><i></i><span class="in-ar">أقسام الموقع</span><span class="in-en">SITE SECTIONS</span></div>
+                    <a role="menuitem" tabindex="-1" href="/cafm/" target="_blank" rel="noopener" class="nm-i" style="--d:0" data-gc="cafm-open-menu"><b>★</b><i class="fa-solid fa-diagram-project"></i><span><span class="in-ar">نظام إدارة المرافق</span><span class="in-en">Facilities system</span></span></a>
                     <a role="menuitem" tabindex="-1" href="#map" class="nm-i" style="--d:0"><b>01</b><i class="fa-solid fa-location-dot"></i><span><span class="in-ar">أين أعمل</span><span class="in-en">Where I work</span></span></a>
                     <a role="menuitem" tabindex="-1" href="#about" class="nm-i" style="--d:1"><b>02</b><i class="fa-solid fa-user-tie"></i><span><span class="in-ar">عني والرؤية والخبرات</span><span class="in-en">About, vision &amp; experience</span></span></a>
                     <a role="menuitem" tabindex="-1" href="#power" class="nm-i" style="--d:2"><b>03</b><i class="fa-solid fa-bolt"></i><span><span class="in-ar">هل منشأتك جاهزة؟</span><span class="in-en">Is your facility ready?</span></span></a>
@@ -770,6 +772,7 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
                     <p class="text-[10px] text-raha-muted"><span class="in-ar">حساب تقديري مبني على أرقامك وافتراضاتك، وليس وعداً بنتيجة.</span><span class="in-en">An estimate built on your own numbers and assumptions, not a promised result.</span></p>
                 </div>
             </div></div>
+        <a href="/cafm/" target="_blank" rel="noopener" data-gc="cafm-open-tools" style="display:flex;align-items:center;gap:.7rem;margin-top:1rem;padding:.8rem 1rem;border-radius:1rem;border:1px solid #2b2b36;background:#0d0d10;text-decoration:none;color:#f2f2f5;transition:border-color .35s ease"><i class="fa-solid fa-diagram-project" style="color:#b8a9e8"></i><span style="flex:1;font-size:.85rem;font-weight:700"><span class="in-ar">جرّب الأداة الأكبر: نظام إدارة المرافق الكامل</span><span class="in-en">Try the biggest tool: the full facilities system</span></span><i class="fa-solid fa-arrow-up-right-from-square" style="font-size:.75rem;color:#b8a9e8"></i></a>
         </section>
         <script>
         (() => {
@@ -963,17 +966,70 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
         <!-- SECTION 2: SPECIALIZED SERVICES (الخدمات التخصصية) -->
 
 
-        <section id="services" class="space-y-6">
-            <div class="border-b border-raha-border pb-4">
-                <span class="text-xs font-extrabold text-raha-accent uppercase tracking-wider" data-i18n="sec2Tag">نطاقات التنفيذ المتخصصة</span>
-                <h2 class="text-xl sm:text-3xl font-extrabold text-raha-ink mt-1" data-i18n="sec2Title">الخدمات التخصصية</h2>
-            </div>
-
-            <ol class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-extrabold text-raha-ink"><li class="p-3 rounded-xl bg-raha-surface border border-raha-border"><span class="block text-raha-accent">1</span><span class="in-ar">تشخيص</span><span class="in-en">Diagnosis</span></li><li class="p-3 rounded-xl bg-raha-surface border border-raha-border"><span class="block text-raha-accent">2</span><span class="in-ar">هندسة الحل</span><span class="in-en">Solution</span></li><li class="p-3 rounded-xl bg-raha-surface border border-raha-border"><span class="block text-raha-accent">3</span><span class="in-ar">تنفيذ وحوكمة</span><span class="in-en">Delivery</span></li><li class="p-3 rounded-xl bg-raha-surface border border-raha-border"><span class="block text-raha-accent">4</span><span class="in-ar">تحسين مستمر</span><span class="in-en">Improvement</span></li></ol>
-            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- Populated via JS -->
+        <section id="cafm" class="cf-wrap no-print" aria-label="نظام إدارة المرافق | Facilities management system">
+            <style>
+                #cafm .cf{display:flex;flex-direction:column;gap:1.1rem;padding:1.25rem;border-radius:1.25rem;background:#0d0d10;border:1px solid rgba(184,169,232,.45);transition:border-color .4s ease}
+                #cafm .cf:hover{border-color:#b8a9e8}
+                #cafm .cf-k{display:inline-flex;align-items:center;gap:.45rem;font:800 .68rem ui-monospace,monospace;letter-spacing:.12em;color:#b8a9e8;direction:ltr}
+                #cafm .cf-k i{width:.45rem;height:.45rem;background:#e5484d;border-radius:50%}
+                #cafm .cf-h{font-size:1.35rem;font-weight:800;color:#f2f2f5;line-height:1.35;margin:.35rem 0 .4rem}
+                #cafm .cf-p{font-size:.86rem;color:#a8a8b8;line-height:1.85;margin:0}
+                #cafm .cf-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0 1rem}
+                #cafm .cf-tags span{font-size:.7rem;font-weight:700;color:#cabdf2;border:1px solid #2b2b36;border-radius:999px;padding:.2rem .65rem;background:#14131c}
+                #cafm .cf-go{display:inline-flex;align-items:center;gap:.55rem;padding:.7rem 1.2rem;border-radius:.9rem;background:#b8a9e8;color:#0d0d10;font-weight:800;font-size:.9rem;text-decoration:none;transition:background .35s ease,transform .45s cubic-bezier(.22,.61,.36,1)}
+                #cafm .cf-go:hover,#cafm .cf-go:focus-visible{background:#cabdf2;transform:translateY(-1px);outline:none}
+                #cafm .cf-rq{display:inline-flex;align-items:center;padding:.7rem 1.1rem;border-radius:.9rem;border:1px solid #b8a9e8;background:transparent;color:#cabdf2;font-weight:800;font-size:.85rem;cursor:pointer;transition:background .35s ease,color .35s ease}
+                #cafm .cf-rq:hover,#cafm .cf-rq:focus-visible{background:#b8a9e8;color:#0d0d10;outline:none}
+                #cafm .cf-art{flex:none;width:100%;max-width:21rem;margin-inline:auto}
+                #cafm .cf-art svg{display:block;width:100%;height:auto;border-radius:.9rem}
+                @media(min-width:768px){#cafm .cf{flex-direction:row;align-items:center;gap:2rem;padding:1.6rem 1.8rem}#cafm .cf-art{width:21rem;margin:0}#cafm .cf-h{font-size:1.6rem}}
+            </style>
+            <div class="cf">
+                <div style="flex:1">
+                    <div class="cf-k"><i></i>CAFM · DEMO</div>
+                    <h2 class="cf-h"><span class="in-ar">نظامي الأهم: نظام إدارة المرافق التجريبي</span><span class="in-en">My flagship: a demo facilities management system</span></h2>
+                    <p class="cf-p"><span class="in-ar">لوحة تحكم لموقع صناعي نموذجي، وسجل أصول، وأوامر عمل، وصيانة وقائية، ومساعد ذكي يحوّل بلاغ العطل المكتوب إلى أمر عمل جاهز. النسخة التجريبية محمية بكلمة مرور، اطلبها مني.</span><span class="in-en">A dashboard for a sample industrial site, with an asset register, work orders, preventive maintenance and an assistant that turns a typed fault report into a ready work order. The demo is password protected, request access from me.</span></p>
+                    <div class="cf-tags"><span class="in-ar">الأصول</span><span class="in-en">Assets</span><span class="in-ar">أوامر العمل</span><span class="in-en">Work orders</span><span class="in-ar">الصيانة الوقائية</span><span class="in-en">PPM</span><span class="in-ar">مساعد ذكي</span><span class="in-en">AI assistant</span></div>
+                    <div style="display:flex;flex-wrap:wrap;gap:.6rem"><a class="cf-go" href="/cafm/" target="_blank" rel="noopener" data-gc="cafm-open-hero"><span class="in-ar">افتح النظام</span><span class="in-en">Open the system</span><i class="fa-solid fa-arrow-up-right-from-square" style="font-size:.8rem"></i></a><button type="button" onclick="openRequestModal('نظام إدارة المرافق: طلب كلمة المرور')" data-gc="cafm-request-access" class="cf-rq"><span class="in-ar">اطلب كلمة المرور</span><span class="in-en">Request the password</span></button></div>
+                </div>
+                <div class="cf-art" aria-hidden="true">
+                    <svg viewBox="0 0 260 160" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="260" height="160" rx="12" fill="#0b0c10" stroke="#272935"/>
+                        <rect x="0" y="0" width="260" height="22" rx="12" fill="#101117"/><rect x="0" y="12" width="260" height="10" fill="#101117"/>
+                        <circle cx="246" cy="11" r="3" fill="#e5484d"/><circle cx="235" cy="11" r="3" fill="#272935"/><circle cx="224" cy="11" r="3" fill="#272935"/>
+                        <rect x="10" y="30" width="46" height="120" rx="6" fill="#14151b"/>
+                        <rect x="16" y="38" width="34" height="6" rx="3" fill="#338ced"/><rect x="16" y="52" width="34" height="5" rx="2.5" fill="#272935"/><rect x="16" y="64" width="34" height="5" rx="2.5" fill="#272935"/><rect x="16" y="76" width="34" height="5" rx="2.5" fill="#272935"/><rect x="16" y="88" width="34" height="5" rx="2.5" fill="#272935"/>
+                        <rect x="64" y="30" width="58" height="30" rx="6" fill="#14151b"/><rect x="70" y="37" width="24" height="5" rx="2.5" fill="#9a9cab"/><rect x="70" y="47" width="36" height="8" rx="3" fill="#338ced"/>
+                        <rect x="128" y="30" width="58" height="30" rx="6" fill="#14151b"/><rect x="134" y="37" width="24" height="5" rx="2.5" fill="#9a9cab"/><rect x="134" y="47" width="30" height="8" rx="3" fill="#e76624"/>
+                        <rect x="192" y="30" width="58" height="30" rx="6" fill="#14151b"/><rect x="198" y="37" width="24" height="5" rx="2.5" fill="#9a9cab"/><rect x="198" y="47" width="40" height="8" rx="3" fill="#00a888"/>
+                        <rect x="64" y="68" width="122" height="82" rx="6" fill="#14151b"/>
+                        <rect x="74" y="118" width="12" height="24" rx="2" fill="#338ced"/><rect x="92" y="100" width="12" height="42" rx="2" fill="#338ced"/><rect x="110" y="108" width="12" height="34" rx="2" fill="#338ced"/><rect x="128" y="86" width="12" height="56" rx="2" fill="#e76624"/><rect x="146" y="104" width="12" height="38" rx="2" fill="#338ced"/><rect x="164" y="94" width="12" height="48" rx="2" fill="#00a888"/>
+                        <rect x="192" y="68" width="58" height="82" rx="6" fill="#14151b"/>
+                        <circle cx="221" cy="102" r="20" fill="none" stroke="#272935" stroke-width="8"/>
+                        <circle cx="221" cy="102" r="20" fill="none" stroke="#00a888" stroke-width="8" stroke-dasharray="88 126" transform="rotate(-90 221 102)"/>
+                        <rect x="201" y="130" width="40" height="5" rx="2.5" fill="#272935"/>
+                    </svg>
+                </div>
             </div>
         </section>
+
+        <section id="services" class="space-y-6">
+            <div class="border-b border-raha-border pb-4">
+                <span class="text-xs font-extrabold text-raha-accent uppercase tracking-wider" data-i18n="sec2Tag">نطاقات التنفيذ والفرق المنهجي</span>
+                <h2 class="text-xl sm:text-3xl font-extrabold text-raha-ink mt-1" data-i18n="sec2Title">الخدمات ومصفوفة المقارنة</h2>
+            </div>
+
+            <style>
+                #services-grid details.sv>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.75rem;padding:.8rem 1rem}
+                #services-grid details.sv>summary::-webkit-details-marker{display:none}
+                #services-grid details.sv .sv-ch{margin-inline-start:auto;font-size:.7rem;color:#a8a8b8;transition:transform .35s ease}
+                #services-grid details.sv[open] .sv-ch{transform:rotate(180deg)}
+                #services-grid details.sv[open]{border-color:rgba(184,169,232,.5)}
+            </style>
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 items-start">
+                <!-- Populated via JS -->
+            </div>
+        
 
         <div class="flex justify-center no-print"><style>
                 .cmp-hero{position:relative;overflow:visible;animation:cmpBeat 3.4s ease-in-out infinite}
@@ -994,6 +1050,8 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
                 @media (prefers-reduced-motion:reduce){.cmp-hero,.cmp-hero::before,.cmp-hero::after,#cmp-ai .cmp-lock i,#cmp-ai .cmp-tag,#cmp-ai .cmp-head,.cmp-live-b i{animation:none!important}}
             </style><button id="cmp-btn" type="button" aria-expanded="false" aria-controls="comparison" onclick="toggleComparison()" class="cmp-hero flex flex-col items-center gap-2 px-6 py-4 rounded-2xl bg-raha-surface border border-raha-border text-raha-ink text-sm font-extrabold cursor-pointer"><span class="cmp-live-b"><i></i>AI · LIVE</span><i class="fa-solid fa-scale-balanced text-2xl text-raha-accent"></i><span data-i18n="navComparison">مصفوفة المقارنة</span></button></div>
         <div class="flex justify-center -mt-2 mb-2"><a href="https://meshal-alziyadi.com/book/" id="book-btn" class="flex flex-col items-center gap-2 px-6 py-4 rounded-2xl bg-raha-surface border border-raha-border hover:border-raha-accent text-raha-ink text-sm font-extrabold transition" aria-label="هل تحب قراءة الكتب؟ | Do you love reading books?"><i class="fa-solid fa-book-open text-2xl text-raha-accent"></i><span><span class="in-ar">هل تحب قراءة الكتب؟</span><span class="in-en">Do you love reading books?</span></span><small class="text-[11px] font-bold text-raha-muted"><span class="in-ar">المنشأة الذكية والإنسان الذكي</span><span class="in-en">The Smart Facility &amp; the Smart Human</span></small></a></div>
+        </section>
+
         <section id="comparison" hidden class="space-y-6">
             <div class="border-b border-raha-border pb-4">
                 <div class="flex justify-end mb-2"><button type="button" class="x-cancel" onclick="toggleComparison(false)"><i class="fa-solid fa-xmark"></i><span class="in-ar">إلغاء وإغلاق</span><span class="in-en">Cancel &amp; close</span></button></div>
@@ -1098,19 +1156,36 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
     </main>
 
     <!-- Minimal Footer -->
-    <footer class="border-t border-raha-border bg-raha-surface/60 py-6 mt-8 no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-raha-muted">
-            <div class="font-bold text-raha-ink">
-                <span data-i18n="leaderName">مشعل عوض الزيادي</span> — <span data-i18n="systemSubtitle">منظومة إدارة المرافق والأصول الذكية</span>
+    <footer class="ft border-t border-raha-border bg-raha-surface/60 py-7 mt-8 no-print">
+        <style>
+            .ft .ft-in{display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center}
+            .ft .ft-id b{display:block;font-size:1rem;font-weight:800;color:#f2f2f5;line-height:1.5}
+            .ft .ft-id span{display:block;margin-top:.15rem;font-size:.78rem;font-weight:700;color:#a8a8b8;line-height:1.7;text-wrap:balance}
+            .ft .ft-meta{display:flex;flex-direction:column;align-items:center;gap:.55rem;width:100%}
+            .ft .ft-chip{display:inline-block;padding:.25rem .8rem;border-radius:999px;border:1px solid #2b2b36;background:#14131c;font-size:.72rem;font-weight:700;color:#cabdf2}
+            .ft .ft-series{margin:0;max-width:24rem;font-size:.74rem;font-weight:700;line-height:1.9;color:#b8a9e8;text-wrap:balance}
+            .ft .ft-c{margin-top:1.1rem;padding-top:.9rem;border-top:1px solid rgba(43,43,54,.7);font-size:.68rem;color:#8a8a9a;text-align:center}
+            @media(min-width:768px){
+                .ft .ft-in{flex-direction:row;justify-content:space-between;align-items:center;text-align:start;gap:2rem}
+                .ft .ft-meta{align-items:flex-end;width:auto;max-width:28rem}
+                .ft .ft-series{max-width:28rem;text-align:end}
+            }
+        </style>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="ft-in">
+                <div class="ft-id">
+                    <b data-i18n="leaderName">مشعل عوض الزيادي</b>
+                    <span><span class="in-ar">منظومة المنشآت والمرافق الذكية</span><span class="in-en">Smart Facilities &amp; Buildings System</span></span>
+                </div>
+                <div class="ft-meta">
+                    <span class="ft-chip" id="footer-scope-text">6 محاور • 24 عنصراً ومؤشر أداء</span>
+                    <p class="ft-series"><span class="in-ar">ضمن سلسلة مواقع تجريبية تفاعلية مولّدة بمساعدة الذكاء الاصطناعي، أُنجز في 10 ديسمبر 2026</span><span class="in-en">Part of a series of interactive experimental sites generated with AI assistance, completed 10 Dec 2026</span></p>
+                </div>
             </div>
-            <div class="flex items-center gap-4">
-                <span id="footer-scope-text">6 محاور • 24 عنصراً ومؤشر أداء</span>
-                <span class="font-bold text-raha-accent"><span class="in-ar">ضمن سلسلة مواقع تجريبية تفاعلية مولّدة بمساعدة الذكاء الاصطناعي، أُنجز في 10 ديسمبر 2026</span><span class="in-en">Part of a series of interactive experimental sites generated with AI assistance, completed 10 Dec 2026</span></span>
+            <div class="ft-c">
+                <span class="in-ar">© 2026 مشعل الزيادي، جميع الحقوق محفوظة</span>
+                <span class="in-en">© 2026 Meshal Alziyadi. All rights reserved.</span>
             </div>
-        </div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3 pt-3 border-t border-raha-border/60 text-[11px] text-raha-muted text-center leading-relaxed">
-            <span class="in-ar">© 2026 مشعل الزيادي، جميع الحقوق محفوظة</span>
-            <span class="in-en">© 2026 Meshal Alziyadi. All rights reserved.</span>
         </div>
     </footer>
 
@@ -1436,8 +1511,8 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
                 itemsShownSuffix: 'عنصر معروض',
                 searchPlaceholder: 'ابحث عن محور استراتيجي أو مؤشر أداء (KPI)...',
                 noItemsMsg: 'لا توجد عناصر مطابقة للبحث الحالي.',
-                sec2Tag: 'نطاقات التنفيذ المتخصصة',
-                sec2Title: 'الخدمات التخصصية',
+                sec2Tag: 'نطاقات التنفيذ والفرق المنهجي',
+                sec2Title: 'الخدمات ومصفوفة المقارنة',
                 sec3Tag: 'تقدير القيمة والعائد التشغيلي',
                 sec3Title: 'كم تخسر منشأتك سنوياً؟',
                 simSitesLabel: 'عدد المواقع والمرافق',
@@ -1487,8 +1562,8 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
                 itemsShownSuffix: 'items shown',
                 searchPlaceholder: 'Search strategic item, system, or KPI...',
                 noItemsMsg: 'No items match your current filter or search.',
-                sec2Tag: 'Targeted Execution Scopes',
-                sec2Title: 'Specialized Services',
+                sec2Tag: 'Execution scopes and methodology',
+                sec2Title: 'Services and comparison matrix',
                 sec3Tag: 'Value & Operational Return Estimation',
                 sec3Title: 'What does your facility lose each year?',
                 simSitesLabel: 'Number of Sites & Facilities',
@@ -1676,21 +1751,18 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
                 const c = srv[currentLang];
                 const out = (SERVICE_OUT[srv.id] || [[], []])[k].map(x => `<li>${x}</li>`).join('');
                 return `
-                    <article class="p-5 rounded-2xl bg-raha-surface border border-raha-border flex flex-col justify-between gap-4 hover:border-raha-accent/50 transition">
-                        <div class="space-y-2.5">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="w-9 h-9 rounded-xl bg-raha-surfaceAlt border border-raha-border text-raha-accent flex items-center justify-center"><i class="fa-solid ${srv.icon} text-sm"></i></span>
-                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-raha-bg border border-raha-border text-raha-muted">${srv.badge[currentLang]}</span>
-                            </div>
-                            <h3 class="text-sm sm:text-base font-extrabold text-raha-ink">${c.title}</h3>
-                            <details>
-                                <summary class="cursor-pointer text-xs font-extrabold text-raha-accent">${k ? 'Details and deliverables' : 'التفاصيل والمخرجات'}</summary>
-                                <p class="mt-2 text-xs text-raha-muted leading-relaxed">${c.scope}</p>
-                                <ul class="mt-2 ps-4 list-disc text-xs text-raha-ink space-y-1">${out}</ul>
-                            </details>
+                    <details class="sv rounded-2xl bg-raha-surface border border-raha-border transition" ontoggle="if(this.open)this.parentNode.querySelectorAll('details[open]').forEach(function(d){if(d!==this)d.open=false},this)">
+                        <summary>
+                            <span class="w-9 h-9 rounded-xl bg-raha-surfaceAlt border border-raha-border text-raha-accent flex items-center justify-center flex-none"><i class="fa-solid ${srv.icon} text-sm"></i></span>
+                            <span class="text-sm font-extrabold text-raha-ink">${c.title}</span>
+                            <i class="fa-solid fa-chevron-down sv-ch" aria-hidden="true"></i>
+                        </summary>
+                        <div class="px-4 pb-4 space-y-2.5">
+                            <p class="text-xs text-raha-muted leading-relaxed">${c.scope}</p>
+                            <ul class="ps-4 list-disc text-xs text-raha-ink space-y-1">${out}</ul>
+                            <button type="button" onclick="openRequestModal('${escapeForAttr(c.title)}')" class="w-full py-2 px-3 rounded-xl bg-raha-surfaceAlt hover:bg-raha-accent text-raha-ink hover:text-raha-bg border border-raha-border text-xs font-extrabold transition cursor-pointer">${c.cta}</button>
                         </div>
-                        <button type="button" onclick="openRequestModal('${escapeForAttr(c.title)}')" class="w-full py-2 px-3 rounded-xl bg-raha-surfaceAlt hover:bg-raha-accent text-raha-ink hover:text-raha-bg border border-raha-border text-xs font-extrabold transition cursor-pointer">${c.cta}</button>
-                    </article>`;
+                    </details>`;
             }).join('');
         }
         const cmpOn = new Set();
