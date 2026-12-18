@@ -265,13 +265,13 @@ html.sp-off #sp{display:none}
 #sp .sp-t{font-size:1.05rem;font-weight:500;color:#cabdf2;margin:1rem 0 .35rem}
 #sp .sp-s{font-size:.85rem;color:#a79ddc;line-height:1.9}
 #sp .sp-b{height:2px;background:#2b2b36;border-radius:2px;margin:1.6rem 2rem 0;overflow:hidden}
-#sp .sp-b i{display:block;height:100%;width:0;background:#b8a9e8;border-radius:2px;transition:width 3s linear}
+#sp .sp-b i{display:block;height:100%;width:0;background:#b8a9e8;border-radius:2px;transition:width 6s linear}
 #sp.go .sp-b i{width:100%}
-#sp .sp-m,#sp .sp-n,#sp .sp-t,#sp .sp-s{opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .7s ease}
+#sp .sp-m,#sp .sp-n,#sp .sp-t,#sp .sp-s{opacity:0;transform:translateY(8px);transition:opacity 1s ease,transform 1s ease}
 #sp.go .sp-m{opacity:1;transform:none}
-#sp.go .sp-n{opacity:1;transform:none;transition-delay:.25s}
-#sp.go .sp-t{opacity:1;transform:none;transition-delay:.6s}
-#sp.go .sp-s{opacity:1;transform:none;transition-delay:.95s}
+#sp.go .sp-n{opacity:1;transform:none;transition-delay:.5s}
+#sp.go .sp-t{opacity:1;transform:none;transition-delay:1.2s}
+#sp.go .sp-s{opacity:1;transform:none;transition-delay:1.9s}
 @media(prefers-reduced-motion:reduce){#sp,#sp *{transition:none!important}#sp .sp-m,#sp .sp-n,#sp .sp-t,#sp .sp-s{opacity:1;transform:none}#sp .sp-b i{width:100%}}
 </style>
 <script>try{if(sessionStorage.getItem('cafm-sp'))document.documentElement.classList.add('sp-off')}catch(e){}</script>
@@ -288,7 +288,7 @@ document.getElementById('sp-n').textContent=T[0];document.getElementById('sp-t')
 if(document.documentElement.classList.contains('sp-off'))return;
 var done=0;function end(){if(done)return;done=1;try{sessionStorage.setItem('cafm-sp','1');}catch(e){}sp.classList.add('out');setTimeout(function(){document.documentElement.classList.add('sp-off');},750);}
 requestAnimationFrame(function(){requestAnimationFrame(function(){sp.classList.add('go');});});
-setTimeout(end,3000);sp.addEventListener('click',end);document.addEventListener('keydown',end,{once:true});
+setTimeout(end,6000);sp.addEventListener('click',end);document.addEventListener('keydown',end,{once:true});
 })();
 </script>
 <div id="gate" dir="rtl"><form id="gf" autocomplete="off"><div class="gl"><button type="button" data-gl="ar" aria-pressed="true">العربية</button><button type="button" data-gl="en" aria-pressed="false">English</button></div><div class="lg"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg></div>
