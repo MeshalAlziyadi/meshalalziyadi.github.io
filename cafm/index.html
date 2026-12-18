@@ -22,7 +22,7 @@
 <meta name="claude:search" content="A demo facility management (CAFM) web app for a sample industrial site, covering facility systems and production lines, with a dashboard, asset register, work orders, preventive maintenance schedule and a simulated AI assistant that turns a typed fault report into a work order. Also covers safety and risk, security, projects, spare parts, procurement, budget, communication plans and document tracking. Dark interface with a site status view by area. Switches between Arabic and English. Similar to CMMS or maintenance management software.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Cairo:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0b0c10;--p1:#14151b;--p2:#1b1c24;--p3:#22232d;--ln:#272935;--ink:#e9eaf0;--mut:#9a9cab;--ac:#338ced;--s1:#338ced;--s2:#e76624;--s3:#00a888;--ok:#3ccf91;--wn:#f5b942;--dn:#ff5d5d;--r:12px;--side:248px}
 *{box-sizing:border-box;min-width:0}
@@ -236,13 +236,13 @@ label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style id="bk-css">
-.bk{display:inline-flex;align-items:center;gap:8px;flex:none;padding:8px 14px;border-radius:10px;border:1px solid #b8a9e8;background:#14131c;color:#cabdf2;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;transition:background .35s ease,border-color .35s ease,color .35s ease}
+.bk{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1;flex:none;padding:8px 14px;border-radius:10px;border:1px solid #b8a9e8;background:#14131c;color:#cabdf2;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;transition:background .35s ease,border-color .35s ease,color .35s ease}
 .bk:hover,.bk:focus-visible{background:#b8a9e8;color:#0b0c10;outline:none}
-.bk svg{width:16px;height:16px;flex:none}
+.bk svg{width:20px;height:20px;flex:none;display:block;stroke-width:2.8}
 html[lang=en] .bk svg{transform:scaleX(-1)}
 .bk .bk-s{display:none}
 html[lang=en] .bk-a,html:not([lang=en]) .bk-e{display:none}
-html[lang=en] .bk-e,html:not([lang=en]) .bk-a{display:inline}
+html[lang=en] .bk-e,html:not([lang=en]) .bk-a{display:inline-flex;align-items:center;gap:8px;line-height:1}
 .bkg{display:flex;justify-content:center;margin:14px 0 4px}
 .bkg .bk{padding:10px 18px;font-size:15px}
 @media(max-width:900px){.bk .bk-l{display:none}.bk .bk-s{display:inline}}
@@ -255,8 +255,42 @@ body.bk-out{opacity:0}
 </style>
 <style id="pg-in">@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:ease}@keyframes pgIn{from{opacity:0}to{opacity:1}}.no-vt body{animation:pgIn .55s ease both}html:not(.no-vt) body.pg-new{animation:pgIn .55s ease both}@media(prefers-reduced-motion:reduce){.no-vt body,body.pg-new{animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style>
 <script>if(!('CSSViewTransitionRule' in window))document.documentElement.classList.add('no-vt')</script>
+<style id="sp-css">
+#sp{position:fixed;inset:0;z-index:99999;background:#0d0d10;display:flex;align-items:center;justify-content:center;padding:1.2rem;text-align:center;font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;color:#f2effc;opacity:1;transition:opacity .7s ease}
+#sp.out{opacity:0;pointer-events:none}
+html.sp-off #sp{display:none}
+#sp .sp-in{max-width:24rem;width:100%}
+#sp .sp-m{width:4.2rem;height:4.2rem;border-radius:1.1rem;background:#b8a9e8;color:#0d0d10;font-weight:700;font-size:1.6rem;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;letter-spacing:.02em}
+#sp .sp-n{font-size:1.35rem;font-weight:700}
+#sp .sp-t{font-size:1.05rem;font-weight:500;color:#cabdf2;margin:1rem 0 .35rem}
+#sp .sp-s{font-size:.85rem;color:#a79ddc;line-height:1.9}
+#sp .sp-b{height:2px;background:#2b2b36;border-radius:2px;margin:1.6rem 2rem 0;overflow:hidden}
+#sp .sp-b i{display:block;height:100%;width:0;background:#b8a9e8;border-radius:2px;transition:width 3s linear}
+#sp.go .sp-b i{width:100%}
+#sp .sp-m,#sp .sp-n,#sp .sp-t,#sp .sp-s{opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .7s ease}
+#sp.go .sp-m{opacity:1;transform:none}
+#sp.go .sp-n{opacity:1;transform:none;transition-delay:.25s}
+#sp.go .sp-t{opacity:1;transform:none;transition-delay:.6s}
+#sp.go .sp-s{opacity:1;transform:none;transition-delay:.95s}
+@media(prefers-reduced-motion:reduce){#sp,#sp *{transition:none!important}#sp .sp-m,#sp .sp-n,#sp .sp-t,#sp .sp-s{opacity:1;transform:none}#sp .sp-b i{width:100%}}
+</style>
+<script>try{if(sessionStorage.getItem('cafm-sp'))document.documentElement.classList.add('sp-off')}catch(e){}</script>
 </head>
 <body class="pg-new">
+<div id="sp" role="status" aria-live="polite"><div class="sp-in"><div class="sp-m">MZ</div><div class="sp-n" id="sp-n"></div><div class="sp-t" id="sp-t"></div><div class="sp-s" id="sp-s"></div><div class="sp-b"><i></i></div></div></div>
+<noscript><style>#sp{display:none}</style></noscript>
+<script>
+(function(){var sp=document.getElementById('sp');if(!sp)return;
+var en=false;try{en=localStorage.getItem('cafm-lang')==='en';}catch(e){}
+var T=en?['Meshal Alziyadi','Welcome to the smart facilities system','Solo-built · AI-assisted · field experience']:['مشعل الزيادي','أهلاً بك في نظام المرافق الذكي','إنتاج فردي · مولّد بمساعدة الذكاء الاصطناعي · بخبرة ميدانية'];
+if(en)sp.setAttribute('dir','ltr');
+document.getElementById('sp-n').textContent=T[0];document.getElementById('sp-t').textContent=T[1];document.getElementById('sp-s').textContent=T[2];
+if(document.documentElement.classList.contains('sp-off'))return;
+var done=0;function end(){if(done)return;done=1;try{sessionStorage.setItem('cafm-sp','1');}catch(e){}sp.classList.add('out');setTimeout(function(){document.documentElement.classList.add('sp-off');},750);}
+requestAnimationFrame(function(){requestAnimationFrame(function(){sp.classList.add('go');});});
+setTimeout(end,3000);sp.addEventListener('click',end);document.addEventListener('keydown',end,{once:true});
+})();
+</script>
 <div id="gate" dir="rtl"><form id="gf" autocomplete="off"><div class="gl"><button type="button" data-gl="ar" aria-pressed="true">العربية</button><button type="button" data-gl="en" aria-pressed="false">English</button></div><div class="lg"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg></div>
 <h1 data-t="h"></h1><p data-t="s"></p>
 <input type="password" id="gpw" aria-label="Password">
