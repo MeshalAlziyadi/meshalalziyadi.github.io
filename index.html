@@ -171,10 +171,6 @@
         #bd-panel .bd.on{color:#f2f2f5}
         #bd-panel .bd i{width:1.5rem;text-align:center;color:#44445a}
         #bd-panel .bd.on i{color:#b8a9e8}
-        body.present #power,body.present #map,body.present #tools,body.present #comparison,body.present #pillars-data,body.present #cmp-btn,body.present div:has(> #cmp-btn),body.present #isolated-brochure-mount,body.present #cur-glow{display:none!important}
-        body.present main{font-size:1.04em}
-        body.present #pm-btn{background:#b8a9e8;color:#0d0d10}
-        body.present #pm-btn i{color:#0d0d10}
         main,header{transition:opacity .2s}
         body.langfade main,body.langfade header{opacity:0}
         #gl-pop{position:fixed;z-index:110;max-width:17rem;padding:.7rem .85rem;border-radius:.85rem;background:#1e1e26;border:1px solid #b8a9e8;color:#f2f2f5;font-size:.76rem;line-height:1.7;box-shadow:0 10px 30px rgba(0,0,0,.55)}
@@ -226,7 +222,141 @@ setTimeout(end,6000);w.addEventListener('click',end);document.addEventListener('
 </script>
 
 
-    <div id="read-prog" aria-hidden="true"></div><div id="dock" class="no-print"><button type="button" id="pm-btn" aria-label="Presentation mode"><i class="fa-solid fa-display"></i><span class="in-ar">وضع العرض</span><span class="in-en">Present</span></button></div><div id="cur-glow" aria-hidden="true"></div>
+    <div id="read-prog" aria-hidden="true"></div><style id="pm-css">
+#pm-veil{position:fixed;inset:0;z-index:110;opacity:0;pointer-events:none;background:#0d0d10;transition:opacity .26s ease}
+#pm-veil.on{opacity:1;pointer-events:auto}
+.pm-top{position:relative;cursor:pointer}
+.pm-top svg,#pm-btn svg{width:.95rem;height:.95rem;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pm-top .pm-ic2,#pm-btn .pm-ic2,.pm-top .pm-l2,#pm-btn .pm-l2{display:none}
+.pm-top[data-on="1"]::after{content:"";position:absolute;top:-.2rem;inset-inline-end:-.2rem;width:.6rem;height:.6rem;border-radius:50%;background:#b8a9e8;border:2px solid #0d0d10}
+@media(max-width:639px){.pm-top{padding:.45rem .6rem}.pm-top .pm-l1,.pm-top .pm-l2{display:none!important}}
+html.pm-on #pm-btn .pm-ic1,html.pm-on #pm-btn .pm-l1{display:none}
+html.pm-on #pm-btn .pm-ic2{display:inline-block}
+html.pm-on #pm-btn .pm-l2{display:inline}
+html.pm-on #dock>#pm-btn{background:#b3261e;border-color:#e5484d;color:#fff}
+html.pm-on #dock>#pm-btn svg,html.pm-on #dock>#pm-btn i{color:#fff}
+body.pm-tour #dock{display:none}
+body.pm-tour{padding-bottom:9.5rem}
+body.pm-client #map,body.pm-client #about,body.pm-client #power,body.pm-client #tools,body.pm-client #pillars-data{display:none!important}
+body.pm-cv #power,body.pm-cv #tools,body.pm-cv #pillars-data,body.pm-cv #cafm,body.pm-cv #services,body.pm-cv #comparison,body.pm-cv #fieldcases{display:none!important}
+.pm-cur{outline:2px solid rgba(184,169,232,.55);outline-offset:6px;transition:outline-color .4s ease}
+#pm-bd{position:fixed;inset:0;z-index:128;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
+#pm-bd.open{opacity:1;visibility:visible;transition-delay:0s}
+#pm-menu{position:fixed;z-index:130;inset-inline:.6rem;bottom:.6rem;max-height:82vh;overflow:auto;overscroll-behavior:contain;background:#16161b;border:1px solid rgba(184,169,232,.45);border-radius:1.15rem;padding:.9rem;box-shadow:0 20px 60px -20px rgba(0,0,0,.75);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+#pm-menu.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+@media(min-width:640px){#pm-bd{background:transparent}#pm-menu{inset-inline:auto;inset-inline-end:1rem;top:4.6rem;bottom:auto;width:22rem;max-height:calc(100vh - 6rem);transform:translateY(-8px)}}
+#pm-menu .pm-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;margin-bottom:.7rem}
+#pm-menu .pm-ht b{display:block;font-size:1rem;font-weight:800;color:#f2f2f5;line-height:1.5}
+#pm-menu .pm-ht small{display:block;font-size:.74rem;color:#a8a8b8;line-height:1.6}
+#pm-menu .pm-x{flex:none;width:2.2rem;height:2.2rem;border-radius:.7rem;border:1px solid #2b2b36;background:#1b1a22;color:#cabdf2;display:grid;place-items:center;cursor:pointer;padding:0}
+#pm-menu .pm-x svg{width:.9rem;height:.9rem;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#pm-menu .pm-x:hover{border-color:#b8a9e8}
+#pm-menu .pm-ls{display:grid;gap:.5rem}
+#pm-menu .pm-o{display:flex;align-items:center;gap:.8rem;width:100%;text-align:start;font:inherit;color:inherit;background:#1b1a22;border:1px solid #2b2b36;border-radius:.95rem;padding:.7rem .8rem;cursor:pointer;transition:border-color .3s ease,background .3s ease}
+#pm-menu .pm-o:hover{border-color:#8f86c4}
+#pm-menu .pm-o.on{border-color:#b8a9e8;background:#221f31}
+#pm-menu .pm-oi{flex:none;width:2.4rem;height:2.4rem;border-radius:.8rem;display:grid;place-items:center;background:linear-gradient(135deg,#cabdf2,#8f86c4);color:#0d0d10;font-size:.95rem}
+#pm-menu .pm-ot{flex:1;min-width:0}
+#pm-menu .pm-ot b{display:block;font-size:.88rem;font-weight:800;color:#f2f2f5;line-height:1.5}
+#pm-menu .pm-ot small{display:block;font-size:.72rem;color:#a8a8b8;line-height:1.65}
+#pm-menu .pm-sw{display:flex;align-items:center;gap:.8rem;margin-top:.6rem;padding:.7rem .8rem;border:1px dashed #3a3550;border-radius:.95rem;cursor:pointer}
+#pm-menu .pm-sw input{position:absolute;opacity:0;pointer-events:none}
+#pm-menu .pm-tg{flex:none;position:relative;width:2.6rem;height:1.45rem;border-radius:999px;background:#2b2b36;transition:background .3s ease}
+#pm-menu .pm-tg::after{content:"";position:absolute;top:.2rem;inset-inline-start:.2rem;width:1.05rem;height:1.05rem;border-radius:50%;background:#cabdf2;transition:transform .3s ease,background .3s ease}
+#pm-menu .pm-sw input:checked+.pm-tg{background:#b8a9e8}
+#pm-menu .pm-sw input:checked+.pm-tg::after{transform:translateX(1.15rem);background:#0d0d10}
+html[dir="rtl"] #pm-menu .pm-sw input:checked+.pm-tg::after{transform:translateX(-1.15rem)}
+#pm-menu .pm-sw input:focus-visible+.pm-tg{outline:2px solid #cabdf2;outline-offset:3px}
+#pm-menu .pm-o:focus-visible,#pm-menu .pm-x:focus-visible,#pm-menu .pm-end:focus-visible{outline:2px solid #cabdf2;outline-offset:2px}
+#pm-menu .pm-end{display:none;width:100%;margin-top:.7rem;font:inherit;font-size:.85rem;font-weight:800;color:#fff;background:#b3261e;border:0;border-radius:.85rem;padding:.7rem;cursor:pointer;transition:background .3s ease}
+#pm-menu .pm-end:hover{background:#c8322a}
+#pm-menu.act .pm-end{display:block}
+#pm-tour{position:fixed;z-index:100;inset-inline:.7rem;bottom:calc(.7rem + env(safe-area-inset-bottom,0px));max-width:36rem;margin-inline:auto;background:rgba(22,22,27,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(184,169,232,.5);border-radius:1.1rem;padding:.85rem .95rem .75rem;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .3s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s;overflow:hidden}
+#pm-tour.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+#pm-tour .pt-bar{position:absolute;top:0;inset-inline:0;height:3px;background:#2b2b36}
+#pm-tour .pt-bar i{position:absolute;top:0;bottom:0;inset-inline-start:0;width:0;background:linear-gradient(90deg,#8f86c4,#cabdf2)}
+#pm-tour .pt-top{display:flex;align-items:baseline;gap:.6rem;margin-top:.2rem}
+#pm-tour .pt-n{flex:none;font:800 .7rem ui-monospace,monospace;color:#b8a9e8;direction:ltr}
+#pm-tour .pt-h{font-size:.95rem;font-weight:800;color:#f2f2f5;line-height:1.5}
+#pm-tour .pt-p{margin:.3rem 0 .65rem;font-size:.82rem;line-height:1.85;color:#cfcfda;min-height:3.1em}
+#pm-tour .pt-ctl{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+#pm-tour .pt-btns{display:flex;align-items:center;gap:.4rem}
+#pm-tour .pt-b{width:2.4rem;height:2.4rem;border-radius:.8rem;border:1px solid #3a3550;background:#1b1a22;color:#cabdf2;display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .3s ease,background .3s ease}
+#pm-tour .pt-b:hover{border-color:#b8a9e8}
+#pm-tour .pt-b svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#pm-tour .pt-b .pl{fill:currentColor;stroke:none}
+#pm-tour .pt-b .i-play{display:none}
+#pm-tour.paused .pt-b .i-play{display:block}
+#pm-tour.paused .pt-b .i-pause{display:none}
+html[dir="rtl"] #pm-tour .pt-prev svg,html[dir="rtl"] #pm-tour .pt-next svg{transform:scaleX(-1)}
+#pm-tour .pt-end{font:inherit;font-size:.78rem;font-weight:800;color:#fff;background:#b3261e;border:0;border-radius:.8rem;padding:.6rem 1rem;cursor:pointer;transition:background .3s ease}
+#pm-tour .pt-end:hover{background:#c8322a}
+#pm-tour .pt-st{font-size:.7rem;font-weight:700;color:#a79ddc}
+#pm-tour button:focus-visible{outline:2px solid #cabdf2;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#pm-veil,#pm-menu,#pm-bd,#pm-tour,#pm-menu *{transition-duration:.01s!important}}
+
+/* قائمة مضغوطة */
+#pm-menu{padding:.65rem;border-radius:1rem}
+@media(min-width:640px){#pm-menu{width:18.5rem}}
+#pm-menu .pm-hd{margin-bottom:.45rem;gap:.5rem;align-items:center}
+#pm-menu .pm-ht b{font-size:.9rem;line-height:1.4}
+#pm-menu .pm-ht small{display:none}
+#pm-menu .pm-x{width:1.9rem;height:1.9rem;border-radius:.6rem}
+#pm-menu .pm-ls{gap:.35rem}
+#pm-menu .pm-o{gap:.6rem;padding:.45rem .6rem;border-radius:.8rem}
+#pm-menu .pm-oi{width:1.9rem;height:1.9rem;border-radius:.6rem;font-size:.8rem}
+#pm-menu .pm-ot b{font-size:.8rem;line-height:1.4}
+#pm-menu .pm-ot small{font-size:.66rem;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pm-menu .pm-sw{margin-top:.4rem;padding:.45rem .6rem;gap:.6rem;border-radius:.8rem}
+#pm-menu .pm-tg{width:2.3rem;height:1.3rem}
+#pm-menu .pm-tg::after{width:.9rem;height:.9rem}
+#pm-menu .pm-sw input:checked+.pm-tg::after{transform:translateX(1rem)}
+html[dir="rtl"] #pm-menu .pm-sw input:checked+.pm-tg::after{transform:translateX(-1rem)}
+#pm-menu .pm-end{margin-top:.45rem;padding:.5rem;font-size:.8rem;border-radius:.7rem}
+
+#pm-menu .pm-ot small{white-space:normal;overflow:visible;text-overflow:clip}
+#pm-menu .pm-sw{margin-top:0;margin-bottom:.4rem}
+
+#pm-menu .pm-x{background:#b3261e;border-color:#b3261e;color:#fff}
+#pm-menu .pm-x:hover{background:#c8322a;border-color:#c8322a}
+#pm-menu .pm-dot{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><clipPath id='c'><circle cx='16' cy='16' r='14'/></clipPath></defs><g clip-path='url(%23c)'><rect width='16' height='32' fill='%23ffffff'/><rect x='16' width='16' height='32' fill='%23195739'/></g><circle cx='16' cy='16' r='14' fill='none' stroke='%23195739' stroke-width='2.5'/></svg>") center/100% 100% no-repeat}
+</style>
+    <div id="dock" class="no-print"><button type="button" id="pm-btn" aria-label="وضع العرض | Presentation mode" aria-haspopup="dialog" aria-controls="pm-menu"><svg class="pm-ic1" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><svg class="pm-ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="pm-l1"><span class="in-ar">وضع العرض</span><span class="in-en">Present</span></span><span class="pm-l2"><span class="in-ar">إنهاء العرض</span><span class="in-en">End</span></span></button></div>
+<div id="pm-veil" aria-hidden="true"></div>
+<div id="pm-bd" aria-hidden="true"></div>
+<section id="pm-menu" class="no-print" role="dialog" aria-labelledby="pm-mh" aria-hidden="true">
+    <div class="pm-hd">
+        <div class="pm-ht"><b id="pm-mh"><span class="in-ar">وضع العرض</span><span class="in-en">Presentation mode</span></b><small><span class="in-ar">اختر كيف يُعرض الموقع</span><span class="in-en">Choose how the site is shown</span></small></div>
+        <button type="button" class="pm-x" data-pm="close" aria-label="إغلاق | Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <label class="pm-sw" data-gc="pm-gov">
+        <span class="pm-dot" aria-hidden="true"></span>
+        <span class="pm-ot"><b><span class="in-ar">المظهر الرسمي</span><span class="in-en">Official theme</span></b><small><span class="in-ar">أبيض وأسود وأخضر غامق بخط رسمي</span><span class="in-en">White, black and dark green with a formal typeface</span></small></span>
+        <input type="checkbox" id="pm-gov" role="switch">
+        <span class="pm-tg" aria-hidden="true"></span>
+    </label>
+    <div class="pm-ls">
+        <button type="button" class="pm-o" data-pm="tour" data-gc="pm-tour">
+            <span class="pm-oi"><i class="fa-solid fa-route"></i></span>
+            <span class="pm-ot"><b><span class="in-ar">جولة موجّهة</span><span class="in-en">Guided tour</span></b><small><span class="in-ar">شرح موجز لكل قسم، نحو 3 دقائق</span><span class="in-en">A short note on each section, about 3 min</span></small></span>
+        </button>
+    </div>
+</section>
+<section id="pm-tour" class="no-print" role="region" aria-label="جولة موجّهة | Guided tour" aria-hidden="true">
+    <div class="pt-bar"><i id="pt-fill"></i></div>
+    <div class="pt-top"><span class="pt-n" id="pt-n">01 / 10</span><b class="pt-h" id="pt-h"></b></div>
+    <p class="pt-p" id="pt-p" aria-live="polite"></p>
+    <div class="pt-ctl">
+        <div class="pt-btns">
+            <button type="button" class="pt-b pt-prev" data-pm="prev" aria-label="السابق | Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="pt-b" data-pm="toggle" aria-label="إيقاف أو متابعة | Pause or resume"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l11-6.5z"/></svg></button>
+            <button type="button" class="pt-b pt-next" data-pm="next" aria-label="التالي | Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <span class="pt-st" id="pt-st"></span>
+        <button type="button" class="pt-end" data-pm="end" data-gc="pm-tour-end"><span class="in-ar">إنهاء</span><span class="in-en">End</span></button>
+    </div>
+</section>
+<div id="cur-glow" aria-hidden="true"></div>
     <!-- Toast Notification -->
     <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 inset-x-0 mx-auto w-fit max-w-md px-4 py-3 rounded-xl bg-raha-surfaceAlt border border-raha-accent/60 text-xs sm:text-sm font-bold text-raha-ink shadow-2xl hidden items-center gap-2.5 z-50 no-print">
         <i class="fa-solid fa-circle-check text-raha-accent shrink-0"></i>
@@ -272,7 +402,7 @@ setTimeout(end,6000);w.addEventListener('click',end);document.addEventListener('
     </style>
     <div class="k-lab">
       
-      <div><div class="k-t"><span class="in-ar">نصنع تشغيلاً يُحتذى به</span><span class="in-en">We build operations worth emulating</span></div><div class="k-ai"><i></i>AI · COMPLIANCE SCAN</div></div>
+      <div><div class="k-t"><span class="in-ar">نصنع تشغيلاً يُحتذى به</span><span class="in-en">We build operations worth emulating</span></div><div class="k-ai"><i></i>COMPLIANCE SCAN</div></div>
     </div>
     <div class="k-vp" id="k-vp"><div class="k-tr" id="k-tr"><div class="k-set" id="k-set"><span class="k-it"><i class="k-ck">✓</i><span class="in-ar">كود البناء السعودي (SBC)</span><span class="in-en">Saudi Building Code (SBC)</span></span><span class="k-it"><i class="k-ck">✓</i><span class="in-ar">متطلبات الدفاع المدني</span><span class="in-en">Civil Defense requirements</span></span><span class="k-it"><i class="k-ck">✓</i><span class="in-ar"><bdi dir="ltr">ISO 55001</bdi> · إدارة الأصول</span><span class="in-en"><bdi dir="ltr">ISO 55001</bdi> · Asset Management</span></span><span class="k-it"><i class="k-ck">✓</i><span class="in-ar"><bdi dir="ltr">ISO 41001</bdi> · إدارة المرافق</span><span class="in-en"><bdi dir="ltr">ISO 41001</bdi> · Facility Management</span></span><span class="k-it"><i class="k-ck">✓</i><span class="in-ar">متطلبات إكسبرو (<bdi dir="ltr">EXPRO</bdi>)</span><span class="in-en"><bdi dir="ltr">EXPRO</bdi> requirements</span></span><span class="k-it"><i class="k-ck">✓</i><span class="in-ar">متطلبات الشركة السعودية للكهرباء</span><span class="in-en">Saudi Electricity Company requirements</span></span><span class="k-it"><i class="k-ck">✓</i><span class="in-ar">معايير <bdi dir="ltr">IFMA</bdi></span><span class="in-en"><bdi dir="ltr">IFMA</bdi> standards</span></span><span class="k-it"><i class="k-ck">✓</i><span class="in-ar">أكواد <bdi dir="ltr">NFPA</bdi></span><span class="in-en"><bdi dir="ltr">NFPA</bdi> codes</span></span><span class="k-it"><i class="k-ck">✓</i><span class="in-ar">التشريعات الحكومية</span><span class="in-en">Government regulations</span></span><span class="k-it"><i class="k-ck">✓</i><span class="in-ar">كفاءة الطاقة والاستدامة</span><span class="in-en">Energy efficiency &amp; sustainability</span></span><span class="k-it"><i class="k-ck">✓</i><span class="in-ar">مستهدفات رؤية 2030</span><span class="in-en">Vision 2030 goals</span></span></div></div></div>
     <div class="k-ctl" role="group" aria-label="سرعة الشريط | Ticker speed">
@@ -373,6 +503,7 @@ html.rm-lock,html.rm-lock body{overflow:hidden}
 
             <!-- Prominent AR / EN Switcher + Isolated Brochure Icon + Quick Request -->
             <div class="flex items-center gap-2 shrink-0">
+                <button id="pm-top" type="button" class="pm-top px-3 py-1.5 rounded-xl bg-raha-surfaceAlt hover:bg-raha-border border border-raha-accent/50 text-xs font-extrabold text-raha-ink flex items-center gap-2 transition shadow-sm" aria-haspopup="dialog" aria-expanded="false" aria-controls="pm-menu" aria-label="وضع العرض | Presentation mode" data-gc="pm-top-open"><svg class="pm-ic1" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><svg class="pm-ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="pm-l1"><span class="in-ar">وضع العرض</span><span class="in-en">Present</span></span><span class="pm-l2"><span class="in-ar">إنهاء العرض</span><span class="in-en">End</span></span></button>
                 <button id="lang-switch-btn" type="button" onclick="toggleLanguage()" class="px-3.5 py-1.5 rounded-xl bg-raha-surfaceAlt hover:bg-raha-border border border-raha-accent/50 text-xs font-extrabold text-raha-ink flex items-center gap-2 transition cursor-pointer shadow-sm" aria-label="Switch between Arabic and English">
                     <i class="fa-solid fa-language text-raha-accent text-sm"></i>
                     <span id="lang-switch-label">English</span>
@@ -511,7 +642,7 @@ html.rm-lock,html.rm-lock body{overflow:hidden}
                 @media (prefers-reduced-motion:reduce){#map .mp-border,#map .mp-ring,#map .mp-ai i,#map .mp-ai b{animation:none}}
             </style>
             <h2 class="text-xl sm:text-2xl font-extrabold text-raha-ink"><span class="in-ar">أين أعمل؟ رادار المواقع</span><span class="in-en">Where I work: site radar</span></h2>
-            <div class="mp-ai"><i></i><span>AI · Site Radar</span><span>›</span><b id="mp-ai-txt"></b></div>
+            <div class="mp-ai"><i></i><span>Site Radar</span><span>›</span><b id="mp-ai-txt"></b></div>
             <div class="mp-wrap"><svg id="mp-svg" viewBox="0 0 600 500" class="w-full h-auto" role="img" aria-label="Saudi Arabia map"><defs><pattern id="mp-grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#b8a9e8" opacity=".28"/></pattern><clipPath id="mp-clip"><path d="M25.7 94.5 L55.9 99.0 L78.3 87.0 L97.2 72.0 L108.0 60.0 L129.6 21.0 L140.4 10.5 L175.5 27.0 L216.0 42.0 L256.5 75.0 L288.9 99.0 L338.8 102.0 L364.5 108.0 L388.8 118.5 L396.9 141.0 L413.1 159.0 L429.3 174.0 L436.0 186.0 L434.7 213.0 L453.6 232.5 L467.1 237.0 L475.2 247.5 L502.2 288.0 L572.4 294.0 L584.5 315.0 L572.4 375.0 L486.0 405.0 L405.0 417.0 L332.1 456.0 L286.2 453.0 L248.4 456.0 L237.6 477.0 L230.8 468.0 L232.2 438.0 L210.6 408.0 L191.7 390.0 L175.5 366.0 L148.5 336.0 L137.7 321.0 L124.2 285.0 L108.0 252.0 L89.1 225.0 L67.5 195.0 L45.9 156.0 L29.7 129.0 L21.6 108.0 Z"/></clipPath><radialGradient id="mp-sweep" cx="0" cy="0" r="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#b8a9e8" stop-opacity=".0"/><stop offset="1" stop-color="#b8a9e8" stop-opacity=".0"/></radialGradient><linearGradient id="mp-wedge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8a9e8" stop-opacity=".5"/><stop offset="1" stop-color="#b8a9e8" stop-opacity="0"/></linearGradient></defs>
 <path d="M25.7 94.5 L55.9 99.0 L78.3 87.0 L97.2 72.0 L108.0 60.0 L129.6 21.0 L140.4 10.5 L175.5 27.0 L216.0 42.0 L256.5 75.0 L288.9 99.0 L338.8 102.0 L364.5 108.0 L388.8 118.5 L396.9 141.0 L413.1 159.0 L429.3 174.0 L436.0 186.0 L434.7 213.0 L453.6 232.5 L467.1 237.0 L475.2 247.5 L502.2 288.0 L572.4 294.0 L584.5 315.0 L572.4 375.0 L486.0 405.0 L405.0 417.0 L332.1 456.0 L286.2 453.0 L248.4 456.0 L237.6 477.0 L230.8 468.0 L232.2 438.0 L210.6 408.0 L191.7 390.0 L175.5 366.0 L148.5 336.0 L137.7 321.0 L124.2 285.0 L108.0 252.0 L89.1 225.0 L67.5 195.0 L45.9 156.0 L29.7 129.0 L21.6 108.0 Z" fill="#1a1a22"/><rect width="600" height="500" fill="url(#mp-grid)" clip-path="url(#mp-clip)"/>
 <g clip-path="url(#mp-clip)"><g class="mp-radar"><path d="M342.4 233.7 L762.4 123.69999999999999 A435 435 0 0 1 762.4 343.7 Z" fill="url(#mp-wedge)"><animateTransform attributeName="transform" type="rotate" from="0 342.4 233.7" to="360 342.4 233.7" dur="7s" repeatCount="indefinite"/></path></g><rect class="mp-scan" x="0" y="0" width="600" height="3" fill="#b8a9e8" opacity=".35"><animate attributeName="y" from="-5" to="505" dur="5s" repeatCount="indefinite"/></rect></g>
@@ -798,8 +929,8 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
             <div id="tl-panel" hidden class="space-y-3">
                 <div class="sc-bar" style="margin:0;border-radius:1rem"><span class="sc-live"><i></i><span class="in-ar">أدوات المنشأة</span><span class="in-en">Facility tools</span></span><button id="tl-close" type="button" class="sc-x cursor-pointer" aria-label="Close"><i class="fa-solid fa-xmark"></i><span class="in-ar">إغلاق</span><span class="in-en">Close</span></button></div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div class="tl-card" id="dg-card"><div class="tl-k"><i></i>AI · Readiness Scan</div><div class="tl-h"><span class="in-ar">شخّص منشأتك في دقيقة</span><span class="in-en">Diagnose your facility in a minute</span></div><div id="dg-body"></div></div>
-                <div class="tl-card" id="dt-card"><div class="tl-k"><i></i>AI · Downtime Cost</div><div class="tl-h"><span class="in-ar">كم تكلفك ساعة توقف؟</span><span class="in-en">What does an hour of downtime cost you?</span></div>
+                <div class="tl-card" id="dg-card"><div class="tl-k"><i></i>Readiness Scan</div><div class="tl-h"><span class="in-ar">شخّص منشأتك في دقيقة</span><span class="in-en">Diagnose your facility in a minute</span></div><div id="dg-body"></div></div>
+                <div class="tl-card" id="dt-card"><div class="tl-k"><i></i>Downtime Cost</div><div class="tl-h"><span class="in-ar">كم تكلفك ساعة توقف؟</span><span class="in-en">What does an hour of downtime cost you?</span></div>
                     <div><label class="tl-lbl" for="dt-cost"><span class="in-ar">تكلفة ساعة التوقف التقريبية (ريال)</span><span class="in-en">Approx. cost of one downtime hour (SAR)</span></label><input id="dt-cost" type="number" inputmode="numeric" min="0" placeholder="50000"></div>
                     <div><label class="tl-lbl" for="dt-hrs"><span class="in-ar">ساعات التوقف غير المخطط في السنة</span><span class="in-en">Unplanned downtime hours per year</span></label><input id="dt-hrs" type="number" inputmode="numeric" min="0" value="24"></div>
                     <div><label class="tl-lbl" for="dt-red"><span class="in-ar">نسبة التخفيض المستهدفة (افتراضك)</span><span class="in-en">Target reduction (your assumption)</span>: <b id="dt-redv" dir="ltr">25%</b></label><input id="dt-red" type="range" min="5" max="70" value="25"></div>
@@ -954,7 +1085,7 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
 </style>
 <div class="dt-head">
  <div>
-  <span class="dt-tag"><i></i>AI · LIVE TWIN</span>
+  <span class="dt-tag"><i></i>DIGITAL TWIN</span>
   <h3><span class="in-ar">منظومتك الذكية وهي تعمل لحظة بلحظة</span><span class="in-en">Your smart system, working live</span></h3>
   <p class="dt-sub"><span class="in-ar">ست محاور يراقبها عقل واحد. اضغط «أحدث عطلاً» وشاهد كيف يكتشف ويشخّص ويعالج قبل ما يتحول إلى توقف.</span><span class="in-en">Six pillars watched by one brain. Press “Trigger a fault” and watch it detect, diagnose and act before it becomes downtime.</span></p>
  </div>
@@ -1057,25 +1188,39 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
             </div>
 
             <style>
-                #services-grid details.sv>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.75rem;padding:.8rem 1rem}
-                #services-grid details.sv>summary::-webkit-details-marker{display:none}
-                #services-grid details.sv .sv-ch{margin-inline-start:auto;font-size:.7rem;color:#a8a8b8;transition:transform .35s ease}
-                #services-grid details.sv[open] .sv-ch{transform:rotate(180deg)}
-                #services-grid details.sv[open]{border-color:rgba(184,169,232,.5)}
+                #services-grid{display:block}
+                #services-grid .jy-t{position:relative;display:grid;grid-template-columns:repeat(6,1fr);align-items:start}
+                #services-grid .jy-l{position:absolute;top:1.2rem;inset-inline:8.33%;height:2px;background:#2b2b36;border-radius:2px}
+                #services-grid .jy-f{position:absolute;top:0;bottom:0;inset-inline-start:0;background:linear-gradient(90deg,#8f86c4,#cabdf2);border-radius:2px;transition:width .5s ease}
+                #services-grid .jy-n{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.4rem;width:100%;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+                #services-grid .jy-w{display:block}
+                #services-grid .jy-c{width:2.4rem;height:2.4rem;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#16161b;border:1.5px solid #2b2b36;color:#a8a8b8;font-size:.85rem;transition:background .35s ease,border-color .35s ease,color .35s ease,box-shadow .35s ease}
+                #services-grid .jy-n:hover .jy-c{border-color:#8f86c4}
+                #services-grid .jy-n.done .jy-c{border-color:#8f86c4;color:#cabdf2}
+                #services-grid .jy-n.on .jy-c{background:linear-gradient(135deg,#cabdf2,#a79ddc);border-color:transparent;color:#0d0d10;box-shadow:0 0 0 3px #0d0d10,0 6px 18px -6px rgba(184,169,232,.8)}
+                #services-grid .jy-b{font-size:.62rem;font-weight:800;color:#a8a8b8;text-align:center;line-height:1.35;max-width:4.8rem;transition:color .35s ease}
+                #services-grid .jy-n.on .jy-b{color:#f2f2f5}
+                #services-grid .jy-end .jy-c{background:#14131c;border-color:#b8a9e8;color:#b8a9e8}
+                #services-grid .jy-end .jy-b{color:#cabdf2}
+                #services-grid .jy-end[aria-expanded="true"] .jy-c{background:linear-gradient(135deg,#cabdf2,#a79ddc);color:#0d0d10;border-color:transparent}
+                #services-grid .jy-d{margin-top:.8rem;background:#16161b;border:1px solid rgba(184,169,232,.4);border-radius:1rem;padding:.85rem .95rem;animation:jyIn .35s ease both}
+                @keyframes jyIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+                #services-grid .jy-h{display:flex;align-items:baseline;gap:.6rem}
+                #services-grid .jy-s{flex:none;font:800 .7rem ui-monospace,monospace;color:#b8a9e8;direction:ltr}
+                #services-grid .jy-h b{font-size:.92rem;font-weight:800;color:#f2f2f5;line-height:1.5}
+                #services-grid .jy-d p{margin:.35rem 0 0;font-size:.8rem;line-height:1.85;color:#a8a8b8}
+                #services-grid .jy-o{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem}
+                #services-grid .jy-o span{font-size:.68rem;font-weight:700;color:#cabdf2;background:#2b2540;border-radius:999px;padding:.12rem .65rem}
+                #services-grid .jy-cta{margin-top:.7rem;font:inherit;font-size:.78rem;font-weight:800;color:#cabdf2;background:transparent;border:1px solid #3a3550;border-radius:.8rem;padding:.45rem 1rem;cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease}
+                #services-grid .jy-cta:hover{background:#b8a9e8;color:#0d0d10;border-color:#b8a9e8}
+                @media(prefers-reduced-motion:reduce){#services-grid *{transition:none!important;animation:none!important}}
             </style>
-            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 items-start">
+            <div id="services-grid">
                 <!-- Populated via JS -->
             </div>
         
 
-        <div class="flex justify-center no-print"><style>
-                .cmp-hero{position:relative;overflow:visible;animation:cmpBeat 3.4s ease-in-out infinite}
-                .cmp-hero::before,.cmp-hero::after{content:"";position:absolute;inset:0;border-radius:1rem;border:2px solid #b8a9e8;opacity:0;pointer-events:none;animation:cmpRing 4.2s ease-out infinite}
-                .cmp-hero::after{animation-delay:2.1s}
-                .cmp-live-b{position:absolute;top:-.6rem;inset-inline-end:.8rem;font-family:ui-monospace,monospace;font-size:.62rem;font-weight:800;padding:.1rem .5rem;border-radius:999px;background:#b8a9e8;color:#0d0d10;display:inline-flex;align-items:center;gap:.3rem}
-                .cmp-live-b i{width:.4rem;height:.4rem;border-radius:50%;background:#e5484d;animation:scBlink 1s infinite}
-                @keyframes cmpBeat{0%,100%{box-shadow:0 0 0 rgba(184,169,232,0);transform:scale(1)}50%{box-shadow:0 0 14px rgba(184,169,232,.28);transform:scale(1.012)}}
-                @keyframes cmpRing{0%{transform:scale(1);opacity:.4}100%{transform:scale(1.15,1.3);opacity:0}}
+        <div class="no-print"><style>
                 #cmp-ai .cmp-row:not(.on) .cmp-lock i{animation:cmpLock 1.4s ease-in-out infinite}
                 @keyframes cmpLock{0%,100%{transform:scale(1);text-shadow:none}50%{transform:scale(1.35);text-shadow:0 0 10px #b8a9e8}}
                 #cmp-ai .cmp-row:not(.on) .cmp-tag{animation:cmpTag 1.4s ease-in-out infinite}
@@ -1084,8 +1229,8 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
                 @keyframes cmpHint{0%,100%{box-shadow:0 0 0 rgba(184,169,232,0)}40%{box-shadow:0 0 22px rgba(184,169,232,.5)}}
                 #cmp-ai .cmp-head{animation:cmpHead 3s ease-in-out infinite}
                 @keyframes cmpHead{0%,100%{box-shadow:0 0 0 rgba(184,169,232,0)}50%{box-shadow:0 0 24px rgba(184,169,232,.22)}}
-                @media (prefers-reduced-motion:reduce){.cmp-hero,.cmp-hero::before,.cmp-hero::after,#cmp-ai .cmp-lock i,#cmp-ai .cmp-tag,#cmp-ai .cmp-head,.cmp-live-b i{animation:none!important}}
-            </style><button id="cmp-btn" type="button" aria-expanded="false" aria-controls="comparison" onclick="toggleComparison()" class="cmp-hero flex flex-col items-center gap-2 px-6 py-4 rounded-2xl bg-raha-surface border border-raha-border text-raha-ink text-sm font-extrabold cursor-pointer"><span class="cmp-live-b"><i></i>AI · LIVE</span><i class="fa-solid fa-scale-balanced text-2xl text-raha-accent"></i><span data-i18n="navComparison">مصفوفة المقارنة</span></button></div>
+                @media (prefers-reduced-motion:reduce){#cmp-ai .cmp-lock i,#cmp-ai .cmp-tag,#cmp-ai .cmp-head{animation:none!important}}
+            </style></div>
         <div class="flex justify-center -mt-2 mb-2"><a href="https://meshal-alziyadi.com/book/" id="book-btn" class="flex flex-col items-center gap-2 px-6 py-4 rounded-2xl bg-raha-surface border border-raha-border hover:border-raha-accent text-raha-ink text-sm font-extrabold transition" aria-label="هل تحب قراءة الكتب؟ | Do you love reading books?"><i class="fa-solid fa-book-open text-2xl text-raha-accent"></i><span><span class="in-ar">هل تحب قراءة الكتب؟</span><span class="in-en">Do you love reading books?</span></span><small class="text-[11px] font-bold text-raha-muted"><span class="in-ar">المنشأة الذكية والإنسان الذكي</span><span class="in-en">The Smart Facility &amp; the Smart Human</span></small></a></div>
         </section>
 
@@ -1131,16 +1276,16 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
             <div class="cmp-head">
                 <div class="cmp-ring"><svg viewBox="0 0 80 80" width="100%" height="100%"><circle class="bg" cx="40" cy="40" r="36"/><circle class="fg" id="cmp-fg" cx="40" cy="40" r="36"/></svg><div class="cmp-pct" id="cmp-pct" dir="ltr">0%</div></div>
                 <div class="flex-1 min-w-[12rem] space-y-1.5">
-                    <div class="cmp-ai-t"><i></i><span>AI · Gap Analyzer</span></div>
+                    <div class="cmp-ai-t"><i></i><span>Gap Analyzer</span></div>
                     <div class="text-sm font-extrabold text-raha-ink" id="cmp-status"></div><div id="cmp-live" class="text-[11px] text-raha-accent" style="font-family:ui-monospace,monospace" aria-hidden="true"></div>
                     <div class="flex flex-wrap gap-2"><button type="button" id="cmp-all" class="px-4 py-2 rounded-xl bg-raha-accent text-raha-bg text-xs font-extrabold cursor-pointer"></button></div>
                 </div>
             </div>
             <div id="cmp-twin" class="cmp-tw">
-                <div class="tw-top"><span class="tw-tag"><i></i>AI · DIGITAL TWIN</span><span class="tw-hint"><span class="in-ar">حرّك الشريط لأي نسبة تبيها، أو اضغط اسم البُعد لتحويله مباشرة</span><span class="in-en">Drag the slider to any level, or tap a dimension name to switch it directly</span></span></div>
+                <div class="tw-top"><span class="tw-tag"><i></i>DIGITAL TWIN</span><span class="tw-hint"><span class="in-ar">حرّك الشريط لأي نسبة تبيها، أو اضغط اسم البُعد لتحويله مباشرة</span><span class="in-en">Drag the slider to any level, or tap a dimension name to switch it directly</span></span></div>
                 <div class="tw-nodes" id="tw-nodes"></div>
                 <div class="tw-d" id="tw-d"></div>
-                <div class="ai-note"><i class="fa-solid fa-wand-magic-sparkles"></i><b>AI · MODEL</b><span><span class="in-ar">الأرقام مبنية على نماذج تدريبية وليست قياسات حقيقية.</span><span class="in-en">Figures are based on training models, not real measurements.</span></span></div>
+                <div class="ai-note"><i class="fa-solid fa-wand-magic-sparkles"></i><b>MODEL</b><span><span class="in-ar">الأرقام مبنية على نماذج تدريبية وليست قياسات حقيقية.</span><span class="in-en">Figures are based on training models, not real measurements.</span></span></div>
             </div>
             <details class="cmp-det"><summary><span class="in-ar">عرض المصفوفة النصية</span><span class="in-en">Show the text matrix</span></summary>
             <div id="cmp-rows" class="space-y-2 mt-2"></div></details>
@@ -1166,122 +1311,225 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
 </script>
         <section id="fieldcases" class="no-print" aria-label="مشاكل ميدانية حقيقية | Real field problems">
             <style>
-                #fieldcases .fc-k{font:800 .68rem ui-monospace,monospace;letter-spacing:.12em;color:#b8a9e8;direction:ltr;display:inline-block}
-                #fieldcases .fc-h{font-size:1.35rem;font-weight:800;color:#f2f2f5;line-height:1.35;margin:.3rem 0 .3rem}
-                #fieldcases .fc-sub{font-size:.85rem;color:#a8a8b8;line-height:1.8;margin:0 0 1rem}
-                #fieldcases .fc-tools{display:flex;flex-direction:column;gap:.7rem;margin-bottom:.9rem}
-                #fieldcases .fc-in{width:100%;background:#0d0d10;border:1px solid #2b2b36;border-radius:.85rem;padding:.7rem 1rem;color:#f2f2f5;font:inherit;font-size:.88rem;outline:none;transition:border-color .35s ease}
-                #fieldcases .fc-in:focus{border-color:#b8a9e8}
-                #fieldcases .fc-chips{display:flex;flex-wrap:wrap;gap:.4rem}
-                #fieldcases .fc-chip{font:inherit;font-size:.74rem;font-weight:700;color:#cabdf2;background:#14131c;border:1px solid #2b2b36;border-radius:999px;padding:.3rem .85rem;cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease}
-                #fieldcases .fc-chip.on{background:#b8a9e8;color:#0d0d10;border-color:#b8a9e8}
-                #fieldcases .fc-res{display:none;background:#0f0e16;border:1px solid #3a3550;border-radius:.9rem;padding:.8rem 1rem;margin-bottom:.9rem}
-                #fieldcases .fc-res.on{display:block}
-                #fieldcases .fc-res h4{font-size:.74rem;color:#a79ddc;margin:0 0 .5rem;font-weight:700}
-                #fieldcases .fc-r{display:flex;align-items:center;gap:.7rem;width:100%;background:none;border:0;border-top:1px solid #1f1e2b;padding:.55rem 0;color:#f2f2f5;font:inherit;font-size:.84rem;cursor:pointer;text-align:start}
-                #fieldcases .fc-r:first-of-type{border-top:0}
-                #fieldcases .fc-r span{flex:1}
-                #fieldcases .fc-bar{width:5rem;height:6px;border-radius:4px;background:#2b2b36;flex:none;overflow:hidden}
-                #fieldcases .fc-bar i{display:block;height:100%;background:#b8a9e8;border-radius:4px}
-                #fieldcases .fc-list{display:grid;grid-template-columns:1fr;gap:.6rem;align-items:start}
-                @media(min-width:768px){#fieldcases .fc-list{grid-template-columns:1fr 1fr}}
-                #fieldcases details.fc-c{background:#16161b;border:1px solid #2b2b36;border-radius:1rem;transition:border-color .35s ease}
-                #fieldcases details.fc-c[open]{border-color:rgba(184,169,232,.5)}
-                #fieldcases details.fc-c>summary{list-style:none;cursor:pointer;padding:.85rem 1rem;display:flex;align-items:flex-start;gap:.7rem}
-                #fieldcases details.fc-c>summary::-webkit-details-marker{display:none}
-                #fieldcases .fc-n{flex:none;font:800 .72rem ui-monospace,monospace;color:#b8a9e8;margin-top:.2rem}
-                #fieldcases .fc-t{flex:1}
-                #fieldcases .fc-t b{display:block;font-size:.92rem;color:#f2f2f5;line-height:1.5;margin-bottom:.35rem}
-                #fieldcases .fc-tg{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
-                #fieldcases .fc-tg span{font-size:.66rem;font-weight:700;color:#cabdf2;background:#2b2540;border-radius:999px;padding:.1rem .6rem}
-                #fieldcases .fc-tg em{font-style:normal;font-size:.68rem;color:#a79ddc}
-                #fieldcases .fc-ch{font-size:.7rem;color:#a8a8b8;margin-top:.3rem;transition:transform .35s ease}
-                #fieldcases details.fc-c[open] .fc-ch{transform:rotate(180deg)}
-                #fieldcases .fc-b{padding:0 1rem 1rem;display:grid;gap:.65rem}
-                #fieldcases .fc-b div{border-top:1px solid #1f1e2b;padding-top:.6rem}
-                #fieldcases .fc-b small{display:block;font-size:.68rem;font-weight:800;color:#a79ddc;margin-bottom:.15rem}
-                #fieldcases .fc-b p{margin:0;font-size:.84rem;color:#d8d8e2;line-height:1.85}
-                #fieldcases .fc-b .ls p{color:#cabdf2}
-                #fieldcases .fc-box{margin-top:1rem;background:#0f0e16;border:1px solid #3a3550;border-radius:1rem;padding:1rem}
-                #fieldcases .fc-box h3{font-size:1rem;font-weight:800;color:#f2f2f5;margin:0 0 .25rem}
-                #fieldcases .fc-box .fc-sub{margin-bottom:.8rem}
-                #fieldcases .fc-go{font:inherit;font-size:.85rem;font-weight:800;color:#0d0d10;background:#b8a9e8;border:0;border-radius:.8rem;padding:.6rem 1.1rem;cursor:pointer;transition:background .35s ease}
-                #fieldcases .fc-go:hover{background:#cabdf2}
-                #fieldcases .fc-o{display:block;width:100%;text-align:start;font:inherit;font-size:.85rem;color:#cabdf2;background:#14131c;border:1px solid #3a3550;border-radius:.8rem;padding:.6rem .9rem;margin-top:.45rem;cursor:pointer;transition:background .3s ease,border-color .3s ease}
-                #fieldcases .fc-o:hover{border-color:#b8a9e8}
-                #fieldcases .fc-o.ok{background:#2b2540;border-color:#b8a9e8;color:#f2f2f5}
-                #fieldcases .fc-o.no{opacity:.55}
-                #fieldcases .fc-rv{margin-top:.8rem;font-size:.84rem;color:#d8d8e2;line-height:1.85}
-                #fieldcases .fc-pat{display:flex;align-items:center;gap:.6rem;margin-top:.55rem;font-size:.82rem;color:#f2f2f5}
-                #fieldcases .fc-pat span{width:8.6rem;flex:none;line-height:1.55;font-size:.78rem}
-                #fieldcases .fc-pat .fc-bar{flex:1;height:8px}
-                #fieldcases .fc-pat b{width:1.2rem;text-align:center;color:#cabdf2;font-size:.76rem}
-                #fieldcases .fc-note{font-size:.7rem;color:#8f86c4;margin-top:.7rem}
-                @media(prefers-reduced-motion:reduce){#fieldcases *{transition:none!important}}
+                #fieldcases [hidden]{display:none!important}
+                #fieldcases .fp{position:relative;background:linear-gradient(160deg,#17161f 0%,#121118 100%);border:1px solid rgba(184,169,232,.38);border-radius:1.25rem;padding:.75rem .8rem .7rem;box-shadow:0 0 0 1px rgba(184,169,232,.05),0 18px 50px -28px rgba(184,169,232,.45)}
+                #fieldcases .fp::before{content:"";position:absolute;top:-1px;inset-inline:1.6rem;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#b8a9e8,transparent);opacity:.75}
+                #fieldcases .fp-top{display:flex;align-items:center;gap:.65rem}
+                #fieldcases .fp-bd{flex:none;width:2.4rem;height:2.4rem;border-radius:.8rem;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#cabdf2,#8f86c4);color:#0d0d10;font-size:1rem;box-shadow:0 6px 18px -6px rgba(184,169,232,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+                #fieldcases .fp-tt{flex:1;min-width:0}
+                #fieldcases .fp-k{font-size:.68rem;font-weight:700;color:#a79ddc;line-height:1.5}
+                #fieldcases .fp-k b{color:#cabdf2;font-weight:800}
+                #fieldcases .fp-h{font-size:1.02rem;font-weight:900;line-height:1.4;margin:.05rem 0 0;color:#f2f2f5;background:linear-gradient(90deg,#f2f2f5,#cabdf2 55%,#b8a9e8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+                #fieldcases .fp-ch{flex:none;font:inherit;font-size:.74rem;font-weight:800;color:#cabdf2;background:#14131c;border:1px solid #3a3550;border-radius:999px;padding:.38rem .75rem;cursor:pointer;white-space:nowrap;transition:border-color .3s ease,background .3s ease}
+                #fieldcases .fp-ch:hover{border-color:#b8a9e8;background:#1b1a26}
+                #fieldcases .fp-ch i{margin-inline-end:.35rem;font-size:.72rem}
+                #fieldcases .fp-s{display:flex;align-items:center;gap:.6rem;background:#0d0d10;border:1px solid #2b2b36;border-radius:.9rem;padding:0 .9rem;margin-top:.6rem;transition:border-color .3s ease}
+                #fieldcases .fp-s:focus-within{border-color:#b8a9e8}
+                #fieldcases .fp-s i{color:#8f86c4;font-size:.85rem}
+                #fieldcases .fp-in{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#f2f2f5;font:inherit;font-size:16px;padding:.48rem 0}
+                #fieldcases .fp-in::placeholder{color:#7d7d8f}
+                #fieldcases .fp-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:.2rem;background:#0d0d10;border:1px solid #2b2b36;border-radius:.9rem;padding:.2rem;margin-top:.45rem}
+                #fieldcases .fp-sg{font:inherit;font-size:.8rem;font-weight:800;color:#cabdf2;background:transparent;border:0;border-radius:.7rem;padding:.38rem .3rem;cursor:pointer;transition:background .3s ease,color .3s ease}
+                #fieldcases .fp-sg i{font-style:normal;font-weight:700;font-size:.68rem;opacity:.7;margin-inline-start:.3rem}
+                #fieldcases .fp-sg.on{background:#b8a9e8;color:#0d0d10}
+                #fieldcases .fp-cw{position:relative;margin-top:.4rem}
+                #fieldcases .fp-ar{display:none}
+                @media(hover:hover) and (pointer:fine){#fieldcases .fp-ar{display:flex;position:absolute;top:50%;transform:translateY(-50%);width:2rem;height:2rem;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,#cabdf2,#a79ddc);border:0;color:#0d0d10;font-size:.75rem;cursor:pointer;z-index:2;padding:0;box-shadow:0 0 0 3px #121118,0 6px 16px -4px rgba(184,169,232,.7);transition:transform .3s ease,box-shadow .3s ease}#fieldcases .fp-ar:hover{transform:translateY(-50%) scale(1.1);box-shadow:0 0 0 3px #121118,0 8px 20px -4px rgba(202,189,242,.9)}#fieldcases .fp-ar.l{left:.1rem}#fieldcases .fp-ar.r{right:.1rem}#fieldcases .fp-ar[hidden]{display:none}}
+                #fieldcases .fp-chips{display:flex;gap:.4rem;overflow-x:auto;padding:.1rem 0 .1rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+                #fieldcases .fp-chips::-webkit-scrollbar{display:none}
+                #fieldcases .fp-cp{flex:none;white-space:nowrap;font:inherit;font-size:.74rem;font-weight:700;color:#cabdf2;background:#14131c;border:1px solid #2b2b36;border-radius:999px;padding:.3rem .8rem;min-height:2rem;cursor:pointer;transition:background .3s ease,border-color .3s ease,color .3s ease}
+                #fieldcases .fp-cp i{font-style:normal;opacity:.65;margin-inline-start:.3rem;font-size:.68rem}
+                #fieldcases .fp-cp:hover{border-color:#8f86c4}
+                #fieldcases .fp-cp.on{background:#2b2540;border-color:#b8a9e8;color:#f2f2f5}
+                #fieldcases .fp-out{animation:fpIn .35s ease both}
+                @keyframes fpIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+                #fieldcases .fp-fl{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:.25rem 0 0;font-size:.74rem;font-weight:800;color:#a79ddc}
+                #fieldcases .fp-lk{font:inherit;font-size:.76rem;font-weight:800;color:#cabdf2;background:none;border:0;padding:.3rem .2rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#4a4268}
+                #fieldcases .fp-lk:hover{color:#f2f2f5}
+                #fieldcases .fp-hint{font-size:.74rem;color:#8f86c4;margin:.7rem 0 0;line-height:1.8}
+                #fieldcases .fp-c{background:#16161b;border:1px solid #2b2b36;border-radius:.95rem;margin-top:.4rem;transition:border-color .35s ease}
+                #fieldcases .fp-c.o{border-color:rgba(184,169,232,.5)}
+                #fieldcases .fp-r{display:flex;align-items:center;gap:.7rem;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:start;padding:.55rem .8rem;cursor:pointer}
+                #fieldcases .fp-n{flex:none;font:800 .72rem ui-monospace,monospace;color:#b8a9e8;direction:ltr}
+                #fieldcases .fp-t{flex:1;min-width:0}
+                #fieldcases .fp-t b{display:block;font-size:.86rem;color:#f2f2f5;line-height:1.55}
+                #fieldcases .fp-m{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin-top:.2rem;font-size:.68rem;color:#a79ddc}
+                #fieldcases .fp-m span{font-weight:700;border-radius:999px;padding:.05rem .55rem}
+                #fieldcases .fp-m .gt{background:#2b2540;color:#cabdf2}
+                #fieldcases .fp-m .ga{border:1px solid #4a4268;color:#cabdf2}
+                #fieldcases .fp-v{flex:none;font-size:.7rem;color:#a8a8b8;transition:transform .35s ease}
+                #fieldcases .fp-c.o .fp-v{transform:rotate(180deg)}
+                #fieldcases .fp-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+                #fieldcases .fp-c.o .fp-b{grid-template-rows:1fr}
+                #fieldcases .fp-bi{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .35s}
+                #fieldcases .fp-c.o .fp-bi{visibility:visible;transition-delay:0s}
+                #fieldcases .fp-bp{padding:0 .9rem .9rem;display:grid;gap:.6rem}
+                #fieldcases .fp-bp div{border-top:1px solid #1f1e2b;padding-top:.55rem}
+                #fieldcases .fp-bp small{display:block;font-size:.68rem;font-weight:800;color:#a79ddc;margin-bottom:.15rem}
+                #fieldcases .fp-bp p{margin:0;font-size:.84rem;color:#d8d8e2;line-height:1.85}
+                #fieldcases .fp-bp .ls p{color:#cabdf2}
+                #fieldcases .fp-more{display:block;margin:.75rem auto 0;font:inherit;font-size:.8rem;font-weight:800;color:#cabdf2;background:#14131c;border:1px solid #3a3550;border-radius:999px;padding:.5rem 1.2rem;cursor:pointer;transition:border-color .3s ease}
+                #fieldcases .fp-more:hover{border-color:#b8a9e8}
+                #fieldcases .fp-cnt{font-size:.74rem;color:#a8a8b8;margin:.6rem 0 0}
+                #fieldcases .fp-none{font-size:.84rem;color:#d8d8e2;line-height:1.9;margin:.8rem 0 0}
+                #fieldcases .fp-none a{color:#cabdf2;text-decoration:underline;text-underline-offset:3px}
+                #fieldcases .fp-q{margin-top:.5rem}
+                #fieldcases .fp-ql{font-size:.74rem;font-weight:800;color:#a79ddc;display:flex;justify-content:space-between;gap:.6rem}
+                #fieldcases .fp-q h3{font-size:1rem;font-weight:800;color:#f2f2f5;margin:.5rem 0 .25rem;line-height:1.55}
+                #fieldcases .fp-q .qw{font-size:.86rem;color:#d8d8e2;line-height:1.85;margin:0 0 .7rem}
+                #fieldcases .fp-q .qq{font-size:.78rem;font-weight:800;color:#cabdf2;margin-bottom:.45rem}
+                #fieldcases .fp-o{display:block;width:100%;text-align:start;font:inherit;font-size:.85rem;color:#cabdf2;background:#14131c;border:1px solid #2b2b36;border-radius:.8rem;padding:.65rem .9rem;margin-bottom:.45rem;cursor:pointer;transition:border-color .3s ease,background .3s ease,opacity .3s ease}
+                #fieldcases .fp-o:hover:not(:disabled){border-color:#b8a9e8}
+                #fieldcases .fp-o.ok{background:#2b2540;border-color:#b8a9e8;color:#f2f2f5}
+                #fieldcases .fp-o.no{opacity:.55}
+                #fieldcases .fp-o.pk{border-color:#c26a77;color:#f2f2f5}
+                #fieldcases .fp-rv{margin-top:.7rem;font-size:.84rem;color:#d8d8e2;line-height:1.85;animation:fpIn .35s ease both}
+                #fieldcases .fp-rv b{color:#f2f2f5}
+                #fieldcases .fp-rv .ls{display:block;color:#cabdf2;margin-top:.3rem}
+                @media(prefers-reduced-motion:reduce){#fieldcases *{transition:none!important;animation:none!important}}
             </style>
-            <div class="fc-k">FIELD CASES · <span id="fc-count">6</span></div>
-            <h2 class="fc-h"><span class="in-ar">مشاكل ميدانية حقيقية فنية وإجرائية</span><span class="in-en">Real field problems: technical and procedural</span></h2>
-            <p class="fc-sub"><span class="in-ar">حالات عشتها أو شاركتُ في معالجتها، بلا أسماء جهات. اقرأها، أو ابحث بمشكلتك، أو جرّب تحدّي التخمين.</span><span class="in-en">Cases I lived through or helped resolve, with no organization names. Read them, search by your own problem, or try the guessing challenge.</span></p>
-            <div class="fc-tools">
-                <input id="fc-q" class="fc-in" type="search" autocomplete="off" data-gc-skip placeholder="">
-                <div class="fc-chips" id="fc-chips"></div>
+            <div class="fp">
+                <div class="fp-top">
+                    <span class="fp-bd" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#0d0d10" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.4M12 17.3v.1"/></svg></span>
+                    <div class="fp-tt">
+                        <div class="fp-k"><b id="fc-count">24</b> <span class="in-ar">حالة واقعية · بلا أسماء جهات</span><span class="in-en">real cases · no organization names</span></div>
+                        <h2 class="fp-h"><span class="in-ar">مشاكل ميدانية حقيقية فنية وإجرائية</span><span class="in-en">Real field problems: technical and procedural</span></h2>
+                    </div>
+                    <button type="button" class="fp-ch" id="fc-mode" data-gc="fc-challenge"></button>
+                </div>
+                <div id="fc-browse">
+                    <label class="fp-s"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="fc-q" class="fp-in" type="search" enterkeyhint="search" autocomplete="off" data-gc-skip placeholder=""></label>
+                    <div class="fp-seg" id="fc-seg"></div>
+                    <div class="fp-cw"><button type="button" class="fp-ar l" id="fc-al" hidden aria-label="تمرير لليسار | Scroll left"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#0d0d10" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><div class="fp-chips" id="fc-chips"></div><button type="button" class="fp-ar r" id="fc-ar" hidden aria-label="تمرير لليمين | Scroll right"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#0d0d10" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+                    <div id="fc-out"></div>
+                </div>
+                <div id="fc-quiz" hidden></div>
             </div>
-            <div class="fc-res" id="fc-res"></div>
-            <div class="fc-list" id="fc-list"></div>
-            <div class="fc-box" id="fc-quiz"></div>
-            <div class="fc-box" id="fc-pat"></div>
         </section>
 
 <script>
 (function(){
-var CASES=[{"type": "fire", "nat": ["t", "p"], "tags": ["protect", "season"], "region": {"ar": "منشأة في المنطقة الوسطى", "en": "A facility in the Central Region"}, "ar": {"title": "حريق في لوحات الجهد المتوسط", "what": "اندلع حريق في لوحات كهرباء الجهد المتوسط داخل منشأة.", "cause": "ارتفاع الأحمال، مع حرارة موسم الصيف، وغرفة كهرباء بلا أنظمة إنذار وإخماد حريق.", "impact": "تعطّل التشغيل مؤقتاً، ولا خسائر بشرية ولا مادية في المبنى.", "lesson": "قياس الأحمال والفحص الحراري قبل الصيف، وتركيب أنظمة إنذار وإخماد في غرف الكهرباء."}, "en": {"title": "Fire in medium-voltage panels", "what": "A fire broke out in the medium-voltage electrical panels of a facility.", "cause": "Rising loads, summer heat, and an electrical room with no fire alarm or suppression systems.", "impact": "Operations were temporarily interrupted. No human casualties and no material loss to the building.", "lesson": "Measure loads and run thermal inspections before summer, and install alarm and suppression systems in electrical rooms."}, "kw": "لوحات كهربائية جهد متوسط حريق نار احمال حرارة صيف غرفة كهرباء انذار اخماد panel load heat switchgear", "quiz": {"ar": ["عطل مفاجئ في مفتاح القطع", "انفجار في محوّل الجهد", "ارتفاع الأحمال وحرارة الصيف وغياب أنظمة الإنذار والإخماد"], "en": ["A sudden fault in the breaker", "A transformer explosion", "Rising loads, summer heat and no alarm or suppression systems"], "ok": 2}}, {"type": "water", "nat": ["t"], "tags": ["season"], "region": {"ar": "مبنى في المنطقة الغربية", "en": "A building in the Western Region"}, "ar": {"title": "أمطار غزيرة تُخرج أجهزة مراكز بيانات من الخدمة", "what": "أمطار قوية على مبنى يخدم مراكز بيانات وغرفة IT حساسة، فتسربت المياه من السقف إلى الغرف.", "cause": "تسرب مياه الأمطار من السقف إلى غرف حساسة، فانقطع التيار الكهربائي وحصل تماس كهربائي حاد، حتى جهاز الـ UPS تعطّل.", "impact": "خسائر في أجهزة غالية، وخروج بعض أجهزة مراكز البيانات من الخدمة.", "lesson": "فحص عزل الأسقف وتصريف الأمطار قبل الموسم، وحساسات تسرب مياه في الغرف الحساسة، وخطة طوارئ للأمطار."}, "en": {"title": "Heavy rain takes data center equipment offline", "what": "Strong rain hit a building serving data centers and a sensitive IT room, and water leaked from the ceiling into the rooms.", "cause": "Rainwater leaked through the roof into sensitive rooms. Power was lost and a severe electrical short occurred, even the UPS failed.", "impact": "Losses of expensive equipment, and some data center devices went out of service.", "lesson": "Inspect roof waterproofing and drainage before the season, add water-leak sensors in sensitive rooms, and keep a rain emergency plan."}, "kw": "مطر امطار ماء مياه تسرب سقف مركز بيانات غرفة it ups تماس انقطاع تيار rain leak roof data center short circuit", "quiz": {"ar": ["ارتفاع الأحمال على الـ UPS", "انفجار ماسورة داخلية", "تسرب مياه الأمطار من السقف إلى غرف حساسة"], "en": ["High load on the UPS", "A burst internal pipe", "Rainwater leaking from the roof into sensitive rooms"], "ok": 2}}, {"type": "sec", "nat": ["t", "p"], "tags": ["protect"], "region": {"ar": "إحدى المنشآت التي عملتُ فيها", "en": "A facility I worked in"}, "ar": {"title": "اختراق أمني وسرقة مواد كهربائية ومعدات", "what": "تعرّضت منشأة لاختراق أمني وسُرقت مواد كهربائية ومعدات.", "cause": "ضعف المنظومة الأمنية والكاميرات.", "impact": "فقدان مواد ومعدات، ولم نتمكن من تحديد السارق.", "lesson": "مراجعة تغطية الكاميرات وتسجيلها، وضبط الدخول والمخزون، وتدقيق دوري للمنظومة الأمنية."}, "en": {"title": "Security breach and theft of electrical materials and equipment", "what": "A facility suffered a security breach and electrical materials and equipment were stolen.", "cause": "A weak security system and weak camera coverage.", "impact": "Loss of materials and equipment, and the thief could not be identified.", "lesson": "Review camera coverage and recording, control access and inventory, and audit the security system regularly."}, "kw": "سرقة اختراق امن كاميرات مخزون معدات مواد كهربائية دخول theft security camera break-in inventory", "quiz": {"ar": ["عطل في أجهزة الإنذار فقط", "انقطاع الكهرباء عن المنشأة", "ضعف المنظومة الأمنية والكاميرات"], "en": ["A fault in the alarm devices only", "A power cut at the facility", "A weak security system and cameras"], "ok": 2}}, {"type": "fire", "nat": ["t"], "tags": ["exec"], "region": {"ar": "إحدى المنشآت التي عملتُ فيها", "en": "A facility I worked in"}, "ar": {"title": "حريق بسبب توصيل لمبات LED", "what": "اندلع حريق بسبب توصيل إحدى لمبات الإضاءة LED.", "cause": "سوء في التوصيلات وتهاون في التركيب وضعف كفاءة المنفّذ.", "impact": "احتراق جزء من المبنى.", "lesson": "تنفيذ التركيبات بفنيين مؤهلين، وفحص واختبار قبل التشغيل والتسليم."}, "en": {"title": "Fire caused by LED lamp wiring", "what": "A fire started from the wiring of an LED lamp.", "cause": "Poor wiring connections, careless installation and low competence of the installer.", "impact": "Part of the building was burned.", "lesson": "Use qualified installers, and inspect and test before energizing and handover."}, "kw": "لمبات ليد led اضاءة توصيلات تركيب حريق كفاءة فني lighting wiring installation fire", "quiz": {"ar": ["لمبات رديئة الصنع فقط", "ارتفاع جهد الشبكة", "سوء التوصيلات وتهاون التركيب وضعف كفاءة المنفّذ"], "en": ["Poor-quality lamps only", "A grid over-voltage", "Poor wiring, careless installation and low installer competence"], "ok": 2}}, {"type": "safe", "nat": ["p"], "tags": ["proc"], "region": {"ar": "إحدى المنشآت", "en": "A facility"}, "ar": {"title": "سقوط فني صيانة من سلم", "what": "سقط فني صيانة من سلم ارتفاعه ثلاثة أمتار.", "cause": "عمل على ارتفاع ثلاثة أمتار بالسلم.", "impact": "كسر في الذراع.", "lesson": "إجراءات العمل على المرتفعات: فحص السلم وتثبيته، ومرافق، ومعدات حماية، وتصريح عمل."}, "en": {"title": "Maintenance technician falls from a ladder", "what": "A maintenance technician fell from a three-meter ladder.", "cause": "Work at height on a ladder, three meters up.", "impact": "A broken arm.", "lesson": "Work-at-height procedure: inspect and secure the ladder, a second person, protective equipment and a work permit."}, "kw": "سقوط سلم ارتفاع فني صيانة كسر سلامة مهنية fall ladder height injury", "quiz": {"ar": ["ضعف في بنية الأرضية", "إهمال الفني الشخصي فقط", "عمل على ارتفاع ثلاثة أمتار بالسلم"], "en": ["A weak floor structure", "The technician's personal carelessness only", "Working at three meters height on a ladder"], "ok": 2}}, {"type": "safe", "nat": ["p"], "tags": ["protect", "proc"], "region": {"ar": "إحدى المنشآت", "en": "A facility"}, "ar": {"title": "صعق كهربائي لفني تكييف", "what": "حاول فني صيانة تكييف مبردات إصلاح الجهاز فلمس جزءاً معدنياً.", "cause": "الجزء المعدني كان عليه ماء، والفني لا يلبس أي معدات حماية.", "impact": "صعق كهربائي وحروق في اليد.", "lesson": "عزل الكهرباء والتأكد من انعدام الجهد قبل العمل، وإلزام معدات الحماية، وتصريح عمل."}, "en": {"title": "Electric shock to a chiller technician", "what": "A chiller maintenance technician tried to service the unit and touched a metal part.", "cause": "The metal part was wet, and the technician wore no protective equipment.", "impact": "Electric shock and burns to the hand.", "lesson": "Isolate power and verify it is dead before work, enforce protective equipment, and use a work permit."}, "kw": "صعق كهربائي تكييف مبردات chiller ماء جزء معدني معدات حماية حروق shock ppe burn", "quiz": {"ar": ["عطل مفاجئ في الجهاز", "ارتفاع رطوبة الجو فقط", "جزء معدني مبلل وفني بلا معدات حماية"], "en": ["A sudden device fault", "High ambient humidity only", "A wet metal part and a technician with no protective equipment"], "ok": 2}}];
-var TY={fire:['حريق','Fire'],water:['مياه','Water'],sec:['أمن','Security'],safe:['سلامة مهنية','Occupational safety']};
-var NAT={t:['فنية','Technical'],p:['إجرائية','Procedural']};
-var TG={protect:['غياب وسائل الحماية والوقاية','Missing protection and prevention'],exec:['سوء التنفيذ وضعف الكفاءة','Poor workmanship and competence'],season:['ظروف الموسم والطقس','Season and weather conditions'],proc:['غياب إجراءات العمل الآمن','Missing safe-work procedures']};
-var SYN=[['حريق','نار','احتراق','اشتعال','دخان','fire'],['مطر','امطار','مياه','ماء','تسرب','سقف','rain','leak','water'],['سرقه','اختراق','امن','كاميرات','كاميرا','security','theft'],['سقوط','سلم','سقط','fall','ladder'],['صعق','كهرباء','تيار','كهربائي','shock'],['انذار','اخماد','حماية','وقاية','alarm'],['حمل','احمال','حراره','صيف','load','heat']];
-var T={ar:{ph:'اكتب مشكلتك: غرفة كهرباء بدون إنذار حريق…',all:'الكل',what:'ماذا حدث',cause:'السبب الجذري',impact:'الأثر',lesson:'الدرس',close:'أقرب الحالات لبحثك',match:'تطابق',none:'ما لقيت حالة قريبة. جرّب كلمات أبسط، مثل: حريق، مياه، سلم، سرقة.',qh:'تحدّى نفسك: خمّن السبب الجذري',qs:'اختر السبب الذي تراه، ثم اكتشف ما حدث فعلاً.',qb:'ابدأ التحدي',qn:'حالة أخرى',qok:'إجابة صحيحة. ',qno:'ليس تماماً. ',ph2:'ما يجمع هذه الحالات',ps:'تصنيف أولي للأسباب المتكررة عبر الحالات.',case:'حالة'},en:{ph:'Type your problem: electrical room with no fire alarm…',all:'All',what:'What happened',cause:'Root cause',impact:'Impact',lesson:'Lesson',close:'Closest cases to your search',match:'match',none:'No close case found. Try simpler words like: fire, water, ladder, theft.',qh:'Challenge yourself: guess the root cause',qs:'Pick the cause you think it was, then see what really happened.',qb:'Start the challenge',qn:'Another case',qok:'Correct. ',qno:'Not quite. ',ph2:'What these cases have in common',ps:'A first-pass classification of the recurring causes across the cases.',case:'Case'}};
-var filter='all',qi=-1,answered=false;
+var CASES=[{"g":"t","d":"el","ar":{"title":"حريق في لوحات الجهد المتوسط","what":"اندلع حريق في لوحات كهرباء الجهد المتوسط داخل منشأة.","cause":"ارتفاع الأحمال، مع حرارة موسم الصيف، وغرفة كهرباء بلا أنظمة إنذار وإخماد حريق.","impact":"تعطّل التشغيل مؤقتاً، ولا خسائر بشرية ولا مادية في المبنى.","lesson":"قياس الأحمال والفحص الحراري قبل الصيف، وتركيب أنظمة إنذار وإخماد في غرف الكهرباء."},"en":{"title":"Fire in medium-voltage panels","what":"A fire broke out in the medium-voltage electrical panels of a facility.","cause":"Rising loads, summer heat, and an electrical room with no fire alarm or suppression systems.","impact":"Operations were temporarily interrupted. No human casualties and no material loss to the building.","lesson":"Measure loads and run thermal inspections before summer, and install alarm and suppression systems in electrical rooms."},"qc":{"ar":"ارتفاع الأحمال وغياب أنظمة الإنذار والإخماد","en":"Rising loads and no alarm or suppression systems"},"kw":"لوحات كهربائية جهد متوسط حريق نار احمال حرارة صيف غرفة كهرباء انذار اخماد panel load heat switchgear medium voltage"},{"g":"t","d":"el","ar":{"title":"حريق بسبب توصيل لمبات LED","what":"اندلع حريق بسبب توصيل إحدى لمبات الإضاءة LED.","cause":"سوء في التوصيلات وتهاون في التركيب وضعف كفاءة المنفّذ.","impact":"احتراق جزء من المبنى.","lesson":"تنفيذ التركيبات بفنيين مؤهلين، وفحص واختبار قبل التشغيل والتسليم."},"en":{"title":"Fire caused by LED lamp wiring","what":"A fire started because of the wiring of an LED lamp.","cause":"Poor connections, careless installation and weak competence of the installer.","impact":"Part of the building was burned.","lesson":"Have installations carried out by qualified technicians, with inspection and testing before energizing and handover."},"qc":{"ar":"سوء التوصيلات وضعف كفاءة المنفّذ","en":"Poor wiring and weak installer competence"},"kw":"لمبات ليد led اضاءة توصيلات تركيب حريق كفاءة فني lighting wiring installation fire"},{"g":"t","d":"el","ar":{"title":"انقطاع الكهرباء وتعذّر تشغيل المولدات","what":"كانت الكهرباء تنقطع عن المنشأة، ولم تعمل المولدات عند الحاجة.","cause":"مشكلة في لوحة التحويل الآلي (ATS)، ولوحة وحدة التزامن غير مطابقة للمعايير والاشتراطات وغير ملائمة للمبنى.","lesson":"تشغيل تجريبي دوري للمولدات تحت الحمل، ومراجعة لوحتي التحويل والتزامن على المعايير قبل الاعتماد، وصيانة وقائية منتظمة."},"en":{"title":"Power outages and generators failing to start","what":"The facility suffered power outages, and the generators did not start when needed.","cause":"A problem in the automatic transfer switch (ATS) panel, and a synchronization panel that did not meet standards and requirements or suit the building.","lesson":"Periodic on-load generator tests, review of the transfer and synchronization panels against standards before acceptance, and regular preventive maintenance."},"qc":{"ar":"لوحتا التحويل والتزامن غير مطابقتين للمعايير","en":"Transfer and synchronization panels not meeting standards"},"kw":"كهرباء انقطاع مولد مولدات ats لوحة تزامن تحويل آلي طوارئ power outage generator transfer switch synchronization standby"},{"g":"t","d":"hv","ar":{"title":"تعطّل المبردات صيفاً وتلف الضواغط","what":"تعطّلت المبردات (التشيلرات) في موسم الصيف، حتى المبرد الاحتياطي تعطّل.","cause":"حمل مرتفع على المبردات، ولم يكن الفنيون ولا مهندس التكييف يعرفون كيفية توزيع الحمل بينها بالتناوب: تشغيل مبرد وإراحة آخر.","impact":"تلف الضواغط (الكمبريسور)، وقيمتها مرتفعة جداً.","lesson":"خطة تناوب لتشغيل المبردات، ومراقبة الأحمال في الصيف، وتدريب الفنيين على توزيع الحمل، وصيانة وقائية قبل الموسم."},"en":{"title":"Chillers failing in summer and compressor damage","what":"The chillers failed in the summer season, even the standby chiller.","cause":"A high load on the chillers, and technicians and the HVAC engineer who did not know how to rotate the load between them: running one and resting another.","impact":"Compressors were damaged, and they are very expensive.","lesson":"A rotation plan for chiller operation, load monitoring in summer, training technicians on load distribution, and preventive maintenance before the season."},"qc":{"ar":"غياب توزيع الحمل بالتناوب بين المبردات","en":"No load rotation between the chillers"},"kw":"مبرد مبردات تشيلر تشيلرات ضاغط ضواغط كمبروسر تكييف صيف حمل ستاند باي chiller compressor hvac summer load standby"},{"g":"t","d":"wt","ar":{"title":"أمطار غزيرة تُخرج أجهزة مراكز بيانات من الخدمة","what":"أمطار قوية على مبنى يخدم مراكز بيانات وغرفة IT حساسة؛ فانقطع التيار الكهربائي وحصل تماس كهربائي حاد، حتى جهاز الـ UPS تعطّل.","cause":"ضعف عزل المبنى وسوء تصميمه، فتسربت مياه الأمطار من السقف إلى الغرف الحساسة.","impact":"خسائر في أجهزة غالية، وخروج بعض أجهزة مراكز البيانات من الخدمة.","lesson":"فحص عزل الأسقف وتصريف الأمطار قبل الموسم، وحساسات تسرب مياه في الغرف الحساسة، وخطة طوارئ للأمطار."},"en":{"title":"Heavy rain takes data-center equipment out of service","what":"Strong rain hit a building serving data centers and a sensitive IT room; power was cut and a severe electrical short occurred, and even the UPS failed.","cause":"Weak waterproofing and poor design of the building, so rainwater leaked from the roof into sensitive rooms.","impact":"Losses of expensive equipment, and some data-center devices went out of service.","lesson":"Inspect roof waterproofing and drainage before the season, install water-leak sensors in sensitive rooms, and prepare a rain emergency plan."},"qc":{"ar":"ضعف عزل المبنى وسوء تصميمه","en":"Weak waterproofing and poor building design"},"kw":"مطر امطار ماء مياه تسرب سقف عزل مركز بيانات غرفة it ups تماس انقطاع تيار rain leak roof waterproofing data center short circuit"},{"g":"t","d":"wt","ar":{"title":"تسرب مياه تحت الأرض في الخط الرئيسي","what":"تسربت المياه تحت الأرض، خارج المنشأة، في الخط الرئيسي لشبكة المياه.","cause":"سوء تصميم شبكة المياه الرئيسية.","lesson":"مراجعة التصميم واختبار الضغط قبل الاستلام، ومتابعة قراءات العدادات لاكتشاف الفاقد مبكراً، وتوثيق مسار الشبكة."},"en":{"title":"Underground leak in the main water line","what":"Water leaked underground, outside the facility, in the main line of the water network.","cause":"Poor design of the main water network.","lesson":"Review the design and pressure-test before handover, follow meter readings to detect losses early, and document the network route."},"qc":{"ar":"سوء تصميم شبكة المياه الرئيسية","en":"Poor design of the main water network"},"kw":"تسرب مياه تحت الارض خط رئيسي شبكة مياه تصميم عداد underground leak main water line network design"},{"g":"t","d":"fp","ar":{"title":"أبواب ومخارج الطوارئ غير كافية","what":"لم تكن أبواب الطوارئ تغطي المبنى بشكل كافٍ.","cause":"المبنى غير مطابق لاشتراطات الدفاع المدني.","lesson":"مراجعة المبنى على اشتراطات الدفاع المدني، واستكمال مخارج الطوارئ ومساراتها، وفحصها ضمن الصيانة الوقائية."},"en":{"title":"Insufficient emergency doors and exits","what":"Emergency doors did not cover the building adequately.","cause":"The building did not comply with Civil Defense requirements.","lesson":"Review the building against Civil Defense requirements, complete the emergency exits and their routes, and inspect them within preventive maintenance."},"qc":{"ar":"مخارج الطوارئ لا تطابق اشتراطات الدفاع المدني","en":"Emergency exits not meeting Civil Defense requirements"},"kw":"ابواب طوارئ مخارج اخلاء دفاع مدني اشتراطات emergency exit door evacuation civil defense code"},{"g":"t","d":"fp","ar":{"title":"كواشف الحريق لا تغطي كامل المبنى","what":"لم تكن كواشف الحريق موزعة على جميع مساحات المبنى.","cause":"توزيع الكواشف لا يطابق اشتراطات الدفاع المدني.","lesson":"مراجعة مخطط توزيع الكواشف على اشتراطات الدفاع المدني، وسدّ المناطق غير المغطاة، واختبارها دورياً ضمن الصيانة الوقائية."},"en":{"title":"Fire detectors not covering the whole building","what":"Fire detectors were not distributed over all areas of the building.","cause":"The detector layout did not meet Civil Defense requirements.","lesson":"Review the detector layout against Civil Defense requirements, close the uncovered areas, and test periodically within preventive maintenance."},"qc":{"ar":"توزيع الكواشف لا يطابق اشتراطات الدفاع المدني","en":"Detector layout not meeting Civil Defense requirements"},"kw":"كواشف كاشف حريق دخان تغطية توزيع انذار دفاع مدني fire detector smoke coverage layout alarm"},{"g":"t","d":"fp","ar":{"title":"كواشف حريق غير ملائمة لنوع المساحة","what":"كانت حساسية الكواشف ضعيفة أو غير ملائمة، وأنواعها (حرارة، دخان، شعاع) لا تناسب طبيعة المساحات.","cause":"اختيار الكواشف لم يراعِ طبيعة كل مساحة في تصميم المنشأة.","lesson":"اختيار نوع الكاشف (حراري أو دخان أو شعاعي) وحساسيته بحسب استخدام كل مساحة، وفحص الحساسية دورياً ضمن الصيانة الوقائية."},"en":{"title":"Fire detectors unsuited to the type of space","what":"Detector sensitivity was weak or unsuitable, and the types (heat, smoke, beam) did not fit the nature of the spaces.","cause":"Detector selection did not take into account the nature of each space in the facility design.","lesson":"Select the detector type (heat, smoke or beam) and its sensitivity according to each space's use, and check sensitivity periodically within preventive maintenance."},"qc":{"ar":"اختيار كواشف لا يلائم طبيعة المساحات","en":"Detectors chosen without regard to the space"},"kw":"كاشف حساسية حراري دخان شعاعي نوع مساحة تصميم heat smoke beam detector sensitivity type space"},{"g":"t","d":"fp","ar":{"title":"توزيع عشوائي للطفايات","what":"وُزّعت الطفايات بشكل عشوائي، ولم يناسب نوع كل طفاية المساحة التي وُضعت فيها.","cause":"توزيع عشوائي للطفايات، واختيار أنواع لا تلائم المساحات.","lesson":"توزيع الطفايات بحسب مخاطر كل مساحة ونوع الحريق المتوقع، وفحصها وتحديث مخطط توزيعها دورياً."},"en":{"title":"Random placement of fire extinguishers","what":"Extinguishers were placed randomly, and the type of each one did not suit the space where it was placed.","cause":"Random placement of extinguishers, and types chosen that do not suit the spaces.","lesson":"Place extinguishers according to each space's risk and the expected type of fire, and inspect them and update the layout periodically."},"qc":{"ar":"توزيع عشوائي وأنواع لا تلائم المساحات","en":"Random placement and unsuitable types"},"kw":"طفايات طفاية اطفاء توزيع نوع مسحوق co2 رغوة extinguisher placement type powder foam"},{"g":"t","d":"fp","ar":{"title":"مواسير غير مطابقة في شبكة الحريق","what":"اكتُشف أن بعض مواسير شبكة الحريق مجهولة المصدر، وتشبه مواسير مياه عادية، ومركّبة ضمن الشبكة.","cause":"سوء تصميم وتركيب خطوط شبكة الحريق، واستخدام مواسير غير مطابقة للمعايير.","impact":"تسريبات في الشبكة.","lesson":"اعتماد مواد الشبكة ومواصفاتها قبل التركيب، واختبار الضغط عند الاستلام، وتوثيق ما نُفّذ فعلاً."},"en":{"title":"Non-compliant pipes in the fire network","what":"Some pipes in the fire network were found to be of unknown origin, resembling ordinary water pipes, installed within the network.","cause":"Poor design and installation of the fire network lines, and use of pipes that do not meet standards.","impact":"Leaks in the network.","lesson":"Approve network materials and specifications before installation, pressure-test at handover, and document what was actually built."},"qc":{"ar":"تركيب مواسير غير مطابقة للمعايير","en":"Pipes installed that do not meet standards"},"kw":"شبكة حريق مواسير ماسورة تسرب تسريب رشاشات مطابقة معايير تركيب fire network pipe leak sprinkler standards installation"},{"g":"t","d":"bm","ar":{"title":"أخطاء في برمجة نظام إدارة المبنى (BMS)","what":"أعطى النظام إنذارات ومعلومات خاطئة، مثل إنذار الحريق وأعطال المبردات والإضاءة.","cause":"خلل في برمجة النظام وضبطه.","lesson":"اختبار تشغيلي لكل نقطة قبل الاستلام، ومراجعة دورية للإنذارات الكاذبة، ومعايرة الحساسات ضمن الصيانة الوقائية."},"en":{"title":"Errors in the building management system (BMS) programming","what":"The system gave false alarms and wrong information, such as fire alarms, chiller faults and lighting.","cause":"A fault in the programming and configuration of the system.","lesson":"Functional testing of every point before handover, periodic review of false alarms, and sensor calibration within preventive maintenance."},"qc":{"ar":"خلل في برمجة النظام وضبطه","en":"A fault in system programming and configuration"},"kw":"نظام ادارة المبنى bms برمجة انذار كاذب معلومات خاطئة اضاءة مبرد حساس bms programming false alarm control building management"},{"g":"t","d":"sc","ar":{"title":"اختراق أمني وسرقة مواد كهربائية ومعدات","what":"تعرّضت منشأة لاختراق أمني وسُرقت مواد كهربائية ومعدات.","cause":"ضعف المنظومة الأمنية والكاميرات.","impact":"فقدان مواد ومعدات، ولم نتمكن من تحديد السارق.","lesson":"مراجعة تغطية الكاميرات وتسجيلها، وضبط الدخول والمخزون، وتدقيق دوري للمنظومة الأمنية."},"en":{"title":"Security breach and theft of electrical materials and equipment","what":"A facility suffered a security breach and electrical materials and equipment were stolen.","cause":"A weak security system and cameras.","impact":"Materials and equipment were lost, and we could not identify the thief.","lesson":"Review camera coverage and recording, control access and inventory, and audit the security system periodically."},"qc":{"ar":"ضعف المنظومة الأمنية والكاميرات","en":"A weak security system and cameras"},"kw":"سرقة اختراق امن كاميرات مخزون معدات مواد كهربائية دخول theft security camera break-in inventory"},{"g":"t","d":"sc","ar":{"title":"دخول الزوار وخروجهم دون معرفة أحد","what":"كان الزوار يدخلون ويخرجون من المبنى دون أن يعرفهم أحد.","cause":"ثغرة أمنية في ضبط الدخول والخروج وتسجيل الزوار.","lesson":"تسجيل كل زائر والتحقق من هويته، وبطاقة زائر ومرافق، وسجل دخول وخروج يُراجَع دورياً."},"en":{"title":"Visitors entering and leaving without anyone knowing them","what":"Visitors entered and left the building without anyone knowing who they were.","cause":"A security gap in access control and visitor registration.","lesson":"Register every visitor and verify identity, issue a visitor badge with an escort, and review the entry and exit log periodically."},"qc":{"ar":"ثغرة في ضبط الدخول وتسجيل الزوار","en":"A gap in access control and visitor registration"},"kw":"زوار زائر دخول خروج تسجيل هوية استقبال بوابة ثغرة امنية visitor entry exit registration reception gate access control"},{"g":"t","d":"sc","ar":{"title":"كاميرات لا تغطي المبنى بشكل كافٍ","what":"لم تكن الكاميرات تغطي المبنى بشكل كافٍ.","cause":"قصور في تغطية منظومة المراقبة.","lesson":"مسح النقاط العمياء وإعادة توزيع الكاميرات، وضمان مدة تسجيل كافية، وفحص دوري لعمل المنظومة."},"en":{"title":"Cameras not covering the building adequately","what":"Cameras did not cover the building adequately.","cause":"A shortfall in the coverage of the surveillance system.","lesson":"Survey blind spots and redistribute cameras, ensure sufficient recording retention, and check the system periodically."},"qc":{"ar":"قصور في تغطية منظومة المراقبة","en":"A shortfall in surveillance coverage"},"kw":"كاميرات كاميرا مراقبة تغطية نقاط عمياء تسجيل cctv camera surveillance coverage blind spots recording"},{"g":"t","d":"sc","ar":{"title":"دخول المركبات وخروجها دون انتباه","what":"كانت المركبات تدخل وتخرج دون أن ينتبه لها أحد.","cause":"غياب مراقبة بوابات المركبات وتسجيل حركتها.","lesson":"تسجيل المركبات عند البوابة (اللوحة والسائق والغرض)، وتصاريح دخول، وكاميرا قراءة لوحات إن أمكن."},"en":{"title":"Vehicles entering and leaving unnoticed","what":"Vehicles came in and went out without anyone noticing.","cause":"No monitoring of vehicle gates and no record of their movement.","lesson":"Register vehicles at the gate (plate, driver, purpose), issue entry permits, and use plate-recognition cameras where possible."},"qc":{"ar":"غياب مراقبة بوابات المركبات وتسجيلها","en":"No monitoring or logging at vehicle gates"},"kw":"سيارات مركبات بوابة دخول خروج لوحات سائق تصريح vehicle car gate plate driver permit entry"},{"g":"t","d":"sc","ar":{"title":"غياب الزي الرسمي وتسجيل بيانات المقاولين والزوار","what":"لم يكن للزوار والمقاولين زيّ رسمي أو تعريف واضح، ولم تُسجَّل بياناتهم عند الدخول والخروج.","cause":"غياب ضوابط التعريف والتسجيل للزوار والمقاولين.","lesson":"بطاقات تعريف وزيّ موحّد للمقاولين، وتسجيل البيانات ومدة الزيارة، وربط التصريح بنطاق العمل."},"en":{"title":"No uniform and no data recording for contractors and visitors","what":"Visitors and contractors had no official uniform or clear identification, and their data was not recorded on entry and exit.","cause":"No identification and registration controls for visitors and contractors.","lesson":"Issue ID badges and a unified uniform for contractors, record their data and visit duration, and tie the permit to the scope of work."},"qc":{"ar":"غياب ضوابط التعريف والتسجيل للمقاولين","en":"No identification and registration controls for contractors"},"kw":"زي رسمي مقاولين زوار بطاقة تعريف تسجيل بيانات دخول خروج تصريح uniform contractor visitor badge identification registration permit"},{"g":"a","d":"pr","ar":{"title":"غياب نطاق العمل والإجراءات الواضحة","what":"كان الفني أو المهندس لا يعرف الإجراء المطلوب منه: لا نطاق عمل واضحاً، ولا خطوات، ولا سير عمل (Workflow) عند الصيانة أو الأعمال الجديدة.","cause":"غياب السياسات والإجراءات المكتوبة ونطاق العمل المعتمد.","lesson":"دليل إجراءات مبسّط لكل نوع عمل: الخطوات والمسؤول والتوثيق، مع تدريب الفريق عليه."},"en":{"title":"No clear scope of work or procedures","what":"Technicians or engineers did not know what procedure to follow: no clear scope of work, no steps, and no workflow for maintenance or new work.","cause":"No written policies and procedures and no approved scope of work.","lesson":"A simple procedures manual for each type of work: steps, owner and documentation, with the team trained on it."},"qc":{"ar":"غياب السياسات والإجراءات ونطاق العمل","en":"No policies, procedures or scope of work"},"kw":"سياسات اجراءات نطاق عمل خطوات سير عمل فني مهندس صيانة workflow scope procedure policy steps"},{"g":"a","d":"pr","ar":{"title":"غياب خطة التواصل","what":"لم يكن الأطراف يعرفون كيف يتواصلون ولا القناة التي يستخدمونها، ولا كيف يوثّقون هذا التواصل.","cause":"غياب خطة تواصل معتمدة.","lesson":"خطة تواصل تحدد القنوات والمسؤولين ومستويات التصعيد وطريقة التوثيق."},"en":{"title":"No communication plan","what":"The parties did not know how to communicate, which channel to use, or how to document that communication.","cause":"No approved communication plan.","lesson":"A communication plan that defines channels, owners, escalation levels and the method of documentation."},"qc":{"ar":"غياب خطة تواصل معتمدة","en":"No approved communication plan"},"kw":"تواصل قناة توثيق تصعيد مراسلات خطة تواصل communication channel documentation escalation plan"},{"g":"a","d":"ct","ar":{"title":"علاقة العميل والمقاول: تطبيق حرفي للعقد","what":"كانت العلاقة بين العميل والمقاول شدّاً وجذباً، بلا تعاون ولا سعي مشترك للإنجاز؛ واقتصر الأمر على تطبيق اشتراطات العقد.","cause":"غياب روح الشراكة، والاكتفاء بحرفية العقد.","lesson":"اجتماعات دورية مشتركة، وأهداف أداء مشتركة، وآلية واضحة لحل الخلافات."},"en":{"title":"Client and contractor: a purely literal reading of the contract","what":"The relationship between client and contractor was one of constant push and pull, with no cooperation or shared drive to achieve results; it came down to applying the contract's terms.","cause":"No spirit of partnership, and reliance on the letter of the contract alone.","lesson":"Regular joint meetings, shared performance goals, and a clear mechanism for resolving disputes."},"qc":{"ar":"غياب الشراكة والاكتفاء بحرفية العقد","en":"No partnership, only the letter of the contract"},"kw":"عميل مقاول علاقة عقد شراكة تعاون خلاف client contractor relationship contract partnership cooperation dispute"},{"g":"a","d":"cu","ar":{"title":"ضعف ثقافة الصيانة والمرافق والمخاطر والسلامة","what":"لم يكن كثيرون يفهمون معنى ثقافة الصيانة وإدارة المرافق والمشاريع والمخاطر والصحة والسلامة المهنية.","cause":"ضعف الثقافة، وغياب إدارة التغيير مع الموظفين والمقاولين والعملاء وشاغلي المنشأة.","lesson":"برنامج إدارة تغيير: توعية وتدريب، وقدوة من الإدارة، وقياس للالتزام."},"en":{"title":"Weak culture of maintenance, facilities, risk and safety","what":"Many people did not understand what a culture of maintenance, facilities management, projects, risk and occupational health and safety means.","cause":"A weak culture, and no change management with employees, contractors, clients and occupants.","lesson":"A change-management program: awareness and training, management leading by example, and measuring compliance."},"qc":{"ar":"ضعف الثقافة وغياب إدارة التغيير","en":"A weak culture and no change management"},"kw":"ثقافة صيانة مرافق مشاريع مخاطر صحة سلامة مهنية ادارة تغيير وعي culture maintenance facilities risk safety change management awareness"},{"g":"a","d":"kp","ar":{"title":"مؤشرات أداء لا تلائم المبنى","what":"لم تكن مؤشرات الأداء الرئيسية ملائمة لاحتياجات المبنى ونطاق العمل ومخاطره، ولم تُصَغ بشكل احترافي يقيس النجاح واكتمال العمل.","cause":"مؤشرات غير مواءمة لاحتياجات المبنى ونطاق العمل ومخاطره، مما أضعف المساءلة والمحاسبة.","lesson":"ربط كل مؤشر بنطاق العمل والمخاطر، وتحديد مسؤول عن كل مؤشر، وطريقة قياس وسقف زمني واضحين."},"en":{"title":"Performance indicators that do not fit the building","what":"The key performance indicators did not fit the building's needs, scope of work and risks, and were not written professionally enough to measure success and completion of work.","cause":"Indicators not aligned to the building's needs, scope of work and risks, which weakened accountability.","lesson":"Tie every indicator to the scope of work and the risks, assign an owner to each, and define a clear measurement method and deadline."},"qc":{"ar":"مؤشرات غير مواءمة للمبنى ومخاطره","en":"Indicators not aligned to the building and its risks"},"kw":"مؤشرات اداء kpi مساءلة محاسبة نطاق عمل مخاطر قياس انجاز performance indicator kpi accountability scope measure"},{"g":"a","d":"sf","ar":{"title":"سقوط فني صيانة من سلم","what":"سقط فني صيانة من سلم ارتفاعه ثلاثة أمتار.","cause":"عمل على ارتفاع ثلاثة أمتار بالسلم.","impact":"كسر في الذراع.","lesson":"إجراءات العمل على المرتفعات: فحص السلم وتثبيته، ومرافق، ومعدات حماية، وتصريح عمل."},"en":{"title":"Maintenance technician falls from a ladder","what":"A maintenance technician fell from a three-metre ladder.","cause":"Work at a height of three metres using a ladder.","impact":"A broken arm.","lesson":"Work-at-height procedures: inspect and secure the ladder, use a second person, wear protective equipment, and issue a work permit."},"qc":{"ar":"عمل على ارتفاع ثلاثة أمتار بالسلم","en":"Work at three metres on a ladder"},"kw":"سقوط سلم ارتفاع فني صيانة كسر سلامة مهنية fall ladder height injury"},{"g":"a","d":"sf","ar":{"title":"صعق كهربائي لفني تكييف","what":"حاول فني صيانة تكييف مبردات إصلاح الجهاز فلمس جزءاً معدنياً.","cause":"الجزء المعدني كان عليه ماء، والفني لا يلبس أي معدات حماية.","impact":"صعق كهربائي وحروق في اليد.","lesson":"عزل الكهرباء والتأكد من انعدام الجهد قبل العمل، وإلزام معدات الحماية، وتصريح عمل."},"en":{"title":"Electric shock to an HVAC technician","what":"A chiller maintenance technician tried to repair a unit and touched a metal part.","cause":"The metal part was wet, and the technician was wearing no protective equipment.","impact":"Electric shock and burns to the hand.","lesson":"Isolate power and verify zero voltage before work, require protective equipment, and issue a work permit."},"qc":{"ar":"جزء معدني مبلل وفني بلا معدات حماية","en":"A wet metal part and no protective equipment"},"kw":"صعق كهربائي تكييف مبردات chiller ماء جزء معدني معدات حماية حروق shock ppe burn"}];
+var DO=[['el','t'],['hv','t'],['wt','t'],['fp','t'],['bm','t'],['sc','t'],['pr','a'],['ct','a'],['cu','a'],['kp','a'],['sf','a']];
+var DM={el:['الكهرباء والطاقة','Power'],hv:['التكييف والتبريد','HVAC'],wt:['المياه والعزل','Water'],fp:['الحريق والطوارئ','Fire and life safety'],bm:['أنظمة التحكم','Building controls'],sc:['الأمن','Security'],pr:['السياسات والإجراءات','Policies'],ct:['العقود والعلاقات','Contracts'],cu:['الثقافة والتغيير','Culture'],kp:['مؤشرات الأداء','KPIs'],sf:['السلامة المهنية','Occupational safety']};
+var SYN=[
+['حريق','نار','احتراق','اشتعال','دخان','fire','smoke'],
+['كاشف','كواشف','كاشف حريق','detector','detectors'],
+['طفاية','طفايات','اطفاء','extinguisher','extinguishers'],
+['دفاع مدني','اشتراطات','مطابقة','معايير','civil defense','code','standards'],
+['طوارئ','اخلاء','مخارج','emergency','exit','evacuation'],
+['مطر','امطار','سقف','عزل','rain','roof','waterproofing'],
+['مياه','ماء','تسرب','تسريب','ماسورة','مواسير','leak','water','pipe'],
+['سرقه','اختراق','امن','security','theft'],
+['كاميرات','كاميرا','cctv','camera','surveillance'],
+['زوار','زائر','مقاولين','مقاول','استقبال','بوابه','visitor','contractor','gate','reception'],
+['سيارات','سياره','مركبات','مركبه','vehicle','car'],
+['سقوط','سلم','سقط','fall','ladder'],
+['صعق','كهرباء','تيار','كهربائي','shock'],
+['مولد','مولدات','انقطاع','ats','تزامن','generator','outage','synchronization'],
+['مبرد','مبردات','تشيلر','ضاغط','كمبروسر','تكييف','chiller','compressor','hvac'],
+['حمل','احمال','حراره','صيف','load','heat','summer'],
+['برمجه','bms','انذار كاذب','نظام ادارة المبنى','programming','false alarm'],
+['اجراءات','سياسات','نطاق عمل','سير عمل','procedure','policy','workflow','scope'],
+['تواصل','قناه','توثيق','communication','channel'],
+['عقد','عميل','مقاول','علاقه','شراكه','client','contract','relationship'],
+['ثقافه','تغيير','وعي','culture','change','awareness'],
+['مؤشرات','اداء','مساءله','kpi','performance','accountability'],
+['انذار','اخماد','حمايه','وقايه','alarm','suppression']];
+var STOP=['في','من','على','الى','عن','مع','هل','ما','هو','هي','ان','او','كان','كانت','لا','لم','بدون','بعد','قبل','the','and','for','with','was','were','not','has','had'];
+var T={ar:{ph:'ابحث بمشكلتك: كاميرات، مبرد، حريق…',g:{all:'الكل',t:'فنية',a:'إدارية'},allt:'كل المواضيع',what:'ماذا حدث',cause:'السبب الجذري',impact:'الأثر',lesson:'الدرس المستفاد',feat:'حالة مختارة',rand:'حالة أخرى',hint:'اختر تصنيفاً أو موضوعاً، أو ابحث بمشكلتك، لتظهر الحالات المطابقة.',found:function(n){return n+' حالة'},more:function(n){return 'عرض '+n+' أخرى'},none:'لا توجد حالة مطابقة. جرّب كلمات أبسط، مثل: حريق، مياه، كاميرات، مبرد.',send:'أرسل لي مشكلتك',match:'تطابق',chal:'تحدَّ نفسك',back:'العودة إلى الحالات',ql:'تحدّي التخمين',qq:'ما السبب الجذري في تقديرك؟',qok:'إجابة صحيحة. ',qno:'ليست دقيقة. ',next:'حالة أخرى',score:function(a,b){return 'صحيح '+a+' من '+b}},
+en:{ph:'Search: camera, chiller, fire…',g:{all:'All',t:'Technical',a:'Administrative'},allt:'All topics',what:'What happened',cause:'Root cause',impact:'Impact',lesson:'Lesson learned',feat:'Featured case',rand:'Another case',hint:'Pick a category or topic, or search by your problem, to see matching cases.',found:function(n){return n+(n===1?' case':' cases')},more:function(n){return 'Show '+n+' more'},none:'No matching case. Try simpler words, such as: fire, water, camera, chiller.',send:'Send me your problem',match:'match',chal:'Challenge yourself',back:'Back to the cases',ql:'Guessing challenge',qq:'What do you think the root cause was?',qok:'Correct. ',qno:'Not quite. ',next:'Another case',score:function(a,b){return 'Correct '+a+' of '+b}}};
+var st={q:'',g:'all',d:'all',n:4,open:-1,feat:-1,mode:'b',qi:-1,pick:-1,ids:[],ok:0,tot:0};
 function lang(){try{return currentLang==='en'?1:0}catch(e){return 0}}
 function lk(){return lang()?'en':'ar'}
 function N(s){return String(s).replace(/[\u064B-\u065F]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase()}
 function $(i){return document.getElementById(i)}
-function hay(c){var a=c.ar,e=c.en;return N([a.title,a.what,a.cause,a.impact,a.lesson,e.title,e.what,e.cause,e.impact,e.lesson,c.kw].join(' '))}
-CASES.forEach(function(c){c._h=hay(c)});
-function chips(){var t=T[lk()],h='<button type="button" class="fc-chip'+(filter==='all'?' on':'')+'" data-f="all" data-gc="fc-filter-all">'+t.all+'</button>';
- Object.keys(TY).forEach(function(k){h+='<button type="button" class="fc-chip'+(filter===k?' on':'')+'" data-f="'+k+'" data-gc="fc-filter-'+k+'">'+TY[k][lang()]+'</button>'});$('fc-chips').innerHTML=h}
-function list(){var L=lk(),t=T[L],h='';CASES.forEach(function(c,i){if(filter!=='all'&&c.type!==filter)return;var d=c[L];
- h+='<details class="fc-c" id="fc-'+i+'"><summary><span class="fc-n">'+String(i+1).padStart(2,'0')+'</span><span class="fc-t"><b>'+d.title+'</b><span class="fc-tg"><span>'+TY[c.type][lang()]+'</span>'+c.nat.map(function(n){return '<span>'+NAT[n][lang()]+'</span>'}).join('')+'<em>'+c.region[L]+'</em></span></span><i class="fa-solid fa-chevron-down fc-ch"></i></summary><div class="fc-b"><div><small>'+t.what+'</small><p>'+d.what+'</p></div><div><small>'+t.cause+'</small><p>'+d.cause+'</p></div><div><small>'+t.impact+'</small><p>'+d.impact+'</p></div><div class="ls"><small>'+t.lesson+'</small><p>'+d.lesson+'</p></div></div></details>'});
- $('fc-list').innerHTML=h;$('fc-count').textContent=CASES.length}
-function tokens(q){return N(q).split(/[^a-z0-9\u0600-\u06FF]+/).filter(function(x){return x.length>1}).map(function(x){return x.replace(/^ال/,'')}).filter(function(x){return x.length>1})}
-function search(){var q=$('fc-q').value.trim(),box=$('fc-res'),t=T[lk()];if(!q){box.className='fc-res';box.innerHTML='';return}
- var tk=tokens(q);if(!tk.length){box.className='fc-res';box.innerHTML='';return}
- var rs=CASES.map(function(c,i){var m=0;tk.forEach(function(w){var ok=c._h.indexOf(w)>-1;if(!ok){SYN.forEach(function(g){if(g.some(function(x){return N(x).indexOf(w)>-1||w.indexOf(N(x))>-1})&&g.some(function(x){return c._h.indexOf(N(x))>-1}))ok=true})}if(ok)m++});return{i:i,p:Math.round(m/tk.length*100)}}).filter(function(r){return r.p>0}).sort(function(a,b){return b.p-a.p}).slice(0,3);
- var h='<h4>'+t.close+'</h4>';if(!rs.length)h+='<div style="font-size:.84rem;color:#d8d8e2">'+t.none+'</div>';
- rs.forEach(function(r){h+='<button type="button" class="fc-r" data-i="'+r.i+'"><span>'+CASES[r.i][lk()].title+'</span><div class="fc-bar"><i style="width:'+r.p+'%"></i></div><small style="color:#a79ddc;width:2.4rem;text-align:end">'+r.p+'%</small></button>'});
- box.innerHTML=h;box.className='fc-res on'}
-function quiz(){var L=lk(),t=T[L],box=$('fc-quiz');
- if(qi<0){box.innerHTML='<h3>'+t.qh+'</h3><p class="fc-sub" style="margin:0 0 .8rem">'+t.qs+'</p><button type="button" class="fc-go" id="fc-start" data-gc="fc-quiz-start">'+t.qb+'</button>';return}
- var c=CASES[qi],d=c[L],idx=c.quiz[L].map(function(x,i){return i});
- if(!c._ord){for(var k=idx.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),tmp=idx[k];idx[k]=idx[j];idx[j]=tmp}c._ord=idx}
- var h='<h3>'+t.case+' '+(qi+1)+'</h3><p class="fc-sub" style="margin:0 0 .6rem"><b style="color:#f2f2f5">'+d.title+'</b><br>'+d.what+'</p>';
- c._ord.forEach(function(i){h+='<button type="button" class="fc-o" data-o="'+i+'">'+c.quiz[L][i]+'</button>'});
- h+='<div id="fc-rv"></div>';box.innerHTML=h;if(answered)reveal(c._pick)}
-function reveal(pick){var c=CASES[qi],L=lk(),t=T[L],d=c[L];answered=true;c._pick=pick;
- [].forEach.call($('fc-quiz').querySelectorAll('.fc-o'),function(b){var o=+b.dataset.o;b.className='fc-o '+(o===c.quiz.ok?'ok':'no');b.disabled=true});
- $('fc-rv').innerHTML='<div class="fc-rv"><b style="color:#f2f2f5">'+(pick===c.quiz.ok?t.qok:t.qno)+'</b>'+d.cause+'<br><span style="color:#cabdf2">'+t.lesson+': '+d.lesson+'</span><br><br><button type="button" class="fc-go" id="fc-next" data-gc="fc-quiz-next">'+t.qn+'</button></div>'}
-function nextQ(){var n;do{n=Math.floor(Math.random()*CASES.length)}while(n===qi&&CASES.length>1);if(qi>=0){delete CASES[qi]._ord}qi=n;answered=false;delete CASES[qi]._ord;quiz()}
-function pat(){var L=lk(),t=T[L],cnt={};CASES.forEach(function(c){c.tags.forEach(function(g){cnt[g]=(cnt[g]||0)+1})});
- var ks=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}),h='<h3>'+t.ph2+'</h3><p class="fc-sub" style="margin:0 0 .4rem">'+t.ps+'</p>';
- ks.forEach(function(k){h+='<div class="fc-pat"><span>'+TG[k][lang()]+'</span><div class="fc-bar"><i style="width:'+Math.round(cnt[k]/CASES.length*100)+'%"></i></div><b>'+cnt[k]+'</b></div>'});
- $('fc-pat').innerHTML=h}
-function renderCases(){if(!$('fc-list'))return;$('fc-q').placeholder=T[lk()].ph;chips();list();search();quiz();pat()}
+var SYNN=SYN.map(function(g){return g.map(N)});
+var PRE=['وبال','بال','كال','فال','لل','ال','و','ب','ل','ك','ف'];
+function words(s){return N(s).replace(/[^a-z0-9\u0621-\u064a]+/g,' ').trim().split(' ').filter(Boolean)}
+function strip(w){for(var i=0;i<PRE.length;i++){var p=PRE[i];if(w.length>p.length+2&&w.indexOf(p)===0)return w.slice(p.length)}return w}
+function idx(c){var all=[c.ar.title,c.ar.what,c.ar.cause,c.ar.impact||'',c.ar.lesson,c.en.title,c.en.what,c.en.cause,c.en.impact||'',c.en.lesson,c.kw].join(' ');
+ c._w=words(all);c._s=c._w.map(strip);c._p=' '+c._w.join(' ')+' ';c._tw=words(c.ar.title+' '+c.en.title);c._ts=c._tw.map(strip);c._tp=' '+c._tw.join(' ')+' '}
+CASES.forEach(idx);
+function tokens(q){return words(q).filter(function(w){return w.length>2&&STOP.indexOf(w)<0})}
+function term(ws,ss,pp,x){if(x.indexOf(' ')>-1)return pp.indexOf(' '+x)>-1;
+ for(var i=0;i<ws.length;i++){if(ws[i].indexOf(x)===0||ss[i].indexOf(x)===0)return true}return false}
+function variants(w){var v=[w];if(w.indexOf('ال')===0&&w.length>4)v.push(w.slice(2));return v}
+function direct(c,w){return variants(w).some(function(x){return term(c._w,c._s,c._p,x)})}
+function viaSyn(c,w){return variants(w).some(function(x){return SYNN.some(function(g){return g.indexOf(x)>-1&&g.some(function(m){return term(c._w,c._s,c._p,m)})})})}
+function inTitle(c,w){return variants(w).some(function(x){return term(c._tw,c._ts,c._tp,x)})}
+function score(c,tk){var sum=0;tk.forEach(function(w){var b=0;if(direct(c,w))b=1;else if(viaSyn(c,w))b=.6;if(b&&inTitle(c,w))b+=.3;sum+=b});return Math.min(1,sum/tk.length)}
+function pool(){var r=[];CASES.forEach(function(c,i){if(st.g!=='all'&&c.g!==st.g)return;if(st.d!=='all'&&c.d!==st.d)return;r.push(i)});return r}
+function find(){var tk=tokens(st.q),out=[];
+ pool().forEach(function(i){if(!tk.length){out.push({i:i,s:0});return}
+  var s=score(CASES[i],tk);if(s>0)out.push({i:i,s:s})});
+ if(tk.length)out.sort(function(a,b){return b.s-a.s||a.i-b.i});
+ return out}
+function row(i,open,sc){var L=lk(),t=T[L],c=CASES[i],d=c[L],k=c.g;
+ var h='<div class="fp-c'+(open?' o':'')+'" id="fc-'+i+'"><button type="button" class="fp-r" data-i="'+i+'" aria-expanded="'+(open?'true':'false')+'" data-gc="fc-open"><span class="fp-n">'+String(i+1).padStart(2,'0')+'</span><span class="fp-t"><b>'+d.title+'</b><span class="fp-m"><span class="g'+k+'">'+t.g[k]+'</span>'+DM[c.d][lang()]+(sc?' · '+Math.round(sc*100)+'% '+t.match:'')+'</span></span><i class="fa-solid fa-chevron-down fp-v" aria-hidden="true"></i></button>'
+ +'<div class="fp-b"><div class="fp-bi"><div class="fp-bp"><div><small>'+t.what+'</small><p>'+d.what+'</p></div><div><small>'+t.cause+'</small><p>'+d.cause+'</p></div>'
+ +(d.impact?'<div><small>'+t.impact+'</small><p>'+d.impact+'</p></div>':'')
+ +'<div class="ls"><small>'+t.lesson+'</small><p>'+d.lesson+'</p></div></div></div></div></div>';
+ return h}
+function seg(){var t=T[lk()],cnt={all:CASES.length,t:0,a:0};CASES.forEach(function(c){cnt[c.g]++});
+ $('fc-seg').innerHTML=['all','t','a'].map(function(k){return '<button type="button" class="fp-sg'+(st.g===k?' on':'')+'" data-g="'+k+'" data-gc="fc-grp-'+k+'">'+t.g[k]+'<i>'+cnt[k]+'</i></button>'}).join('')}
+function chips(){var t=T[lk()],cnt={},tot=0;
+ CASES.forEach(function(c){if(st.g==='all'||c.g===st.g){cnt[c.d]=(cnt[c.d]||0)+1;tot++}});
+ var h='<button type="button" class="fp-cp'+(st.d==='all'?' on':'')+'" data-d="all" data-gc="fc-dom-all">'+t.allt+'<i>'+tot+'</i></button>';
+ DO.forEach(function(p){if(st.g!=='all'&&p[1]!==st.g)return;if(!cnt[p[0]])return;h+='<button type="button" class="fp-cp'+(st.d===p[0]?' on':'')+'" data-d="'+p[0]+'" data-gc="fc-dom-'+p[0]+'">'+DM[p[0]][lang()]+'<i>'+cnt[p[0]]+'</i></button>'});
+ $('fc-chips').innerHTML=h}
+function arrows(){var el=$('fc-chips'),l=$('fc-al'),r=$('fc-ar');if(!el||!l)return;
+ var max=el.scrollWidth-el.clientWidth,s=el.scrollLeft,rtl=getComputedStyle(el).direction==='rtl',cl,cr;
+ if(max<=2){l.hidden=true;r.hidden=true;return}
+ if(rtl){cr=s<-1;cl=s>-(max-1)}else{cl=s>1;cr=s<max-1}
+ l.hidden=!cl;r.hidden=!cr}
+function out(){var t=T[lk()],box=$('fc-out'),h='';
+ var filtering=!!(tokens(st.q).length||st.g!=='all'||st.d!=='all');
+ if(!filtering){
+  if(st.feat<0)st.feat=Math.floor(Date.now()/864e5)%CASES.length;
+  h='<div class="fp-fl"><span>'+t.feat+'</span><button type="button" class="fp-lk" data-act="rand" data-gc="fc-random">'+t.rand+'</button></div>'+row(st.feat,false);
+ }else{
+  var rs=find();
+  if(!rs.length){h='<p class="fp-none">'+t.none+' <a href="#contact">'+t.send+'</a></p>'}
+  else{h='<p class="fp-cnt">'+t.found(rs.length)+'</p>';
+   rs.slice(0,st.n).forEach(function(r){h+=row(r.i,false,tokens(st.q).length?r.s:0)});
+   if(rs.length>st.n)h+='<button type="button" class="fp-more" data-act="more" data-gc="fc-more">'+t.more(Math.min(4,rs.length-st.n))+'</button>'}}
+ box.innerHTML='<div class="fp-out">'+h+'</div>'}
+function newQ(){var n,L=CASES.length;do{n=Math.floor(Math.random()*L)}while(n===st.qi&&L>1);st.qi=n;st.pick=-1;
+ var c=CASES[n],others=[];CASES.forEach(function(x,i){if(i!==n&&x.d!==c.d)others.push(i)});
+ var ids=[n],seen={};seen[c.d]=1;
+ while(ids.length<3&&others.length){var k=Math.floor(Math.random()*others.length),i=others.splice(k,1)[0];if(seen[CASES[i].d])continue;seen[CASES[i].d]=1;ids.push(i)}
+ while(ids.length<3){var j=Math.floor(Math.random()*L);if(ids.indexOf(j)<0)ids.push(j)}
+ ids.sort(function(){return Math.random()-.5});st.ids=ids}
+function quiz(){var L=lk(),t=T[L],box=$('fc-quiz');if(st.qi<0)newQ();
+ var c=CASES[st.qi],d=c[L],done=st.pick>=0;
+ var h='<div class="fp-q"><div class="fp-ql"><span>'+t.ql+'</span><span>'+(st.tot?t.score(st.ok,st.tot):'')+'</span></div><h3>'+d.title+'</h3><p class="qw">'+d.what+'</p><div class="qq">'+t.qq+'</div>';
+ st.ids.forEach(function(i){var cls='fp-o';if(done)cls+=i===st.qi?' ok':(i===st.pick?' pk':' no');h+='<button type="button" class="'+cls+'" data-o="'+i+'"'+(done?' disabled':'')+' data-gc="fc-quiz-pick">'+CASES[i].qc[L]+'</button>'});
+ if(done){h+='<div class="fp-rv"><b>'+(st.pick===st.qi?t.qok:t.qno)+'</b>'+d.cause+'<span class="ls">'+t.lesson+': '+d.lesson+'</span></div><button type="button" class="fp-more" data-act="next" data-gc="fc-quiz-next">'+t.next+'</button>'}
+ box.innerHTML=h+'</div>'}
+function modeBtn(){var t=T[lk()],b=$('fc-mode');b.innerHTML=st.mode==='b'?'<i class="fa-solid fa-bullseye" aria-hidden="true"></i>'+t.chal:'<i class="fa-solid fa-list" aria-hidden="true"></i>'+t.back;
+ $('fc-browse').hidden=st.mode!=='b';$('fc-quiz').hidden=st.mode!=='q'}
+function renderCases(){if(!$('fc-out'))return;$('fc-count').textContent=CASES.length;$('fc-q').placeholder=T[lk()].ph;seg();chips();out();quiz();modeBtn();arrows()}
 window.renderCases=renderCases;
+$('fc-chips').addEventListener('scroll',arrows,{passive:true});window.addEventListener('resize',arrows);
+try{if(window.IntersectionObserver&&!sessionStorage.getItem('fc-nudge')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){
+ var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;io.disconnect();try{sessionStorage.setItem('fc-nudge','1')}catch(e){}
+  var el=$('fc-chips'),d=getComputedStyle(el).direction==='rtl'?-70:70;setTimeout(function(){el.scrollBy({left:d,behavior:'smooth'});setTimeout(function(){el.scrollBy({left:-d,behavior:'smooth'})},900)},700)},{threshold:.6});
+ io.observe($('fc-chips'))}}catch(e){}
 document.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('#fieldcases');if(!s)return;
- var ch=e.target.closest('.fc-chip');if(ch){filter=ch.dataset.f;chips();list();return}
- var r=e.target.closest('.fc-r');if(r){filter='all';chips();list();var el=$('fc-'+r.dataset.i);if(el){el.open=true;el.scrollIntoView({behavior:'smooth',block:'center'})}return}
- if(e.target.closest('#fc-start')||e.target.closest('#fc-next')){nextQ();return}
- var o=e.target.closest('.fc-o');if(o&&!answered){reveal(+o.dataset.o)}});
-document.addEventListener('input',function(e){if(e.target&&e.target.id==='fc-q')search()});
+ var ar=e.target.closest('.fp-ar');if(ar){$('fc-chips').scrollBy({left:ar.classList.contains('l')?-240:240,behavior:'smooth'});return}
+ if(e.target.closest('#fc-mode')){st.mode=st.mode==='b'?'q':'b';if(st.mode==='q'&&st.pick>=0)newQ();modeBtn();quiz();return}
+ var g=e.target.closest('[data-g]');if(g){st.g=g.dataset.g;if(st.d!=='all'){var okd=DO.some(function(p){return p[0]===st.d&&(st.g==='all'||p[1]===st.g)});if(!okd)st.d='all'}st.n=4;seg();chips();$('fc-chips').scrollLeft=0;out();arrows();return}
+ var d=e.target.closest('[data-d]');if(d){st.d=d.dataset.d;st.n=4;chips();out();return}
+ var r=e.target.closest('.fp-r');if(r){var c=r.parentNode,was=c.classList.contains('o');
+  [].forEach.call($('fc-out').querySelectorAll('.fp-c.o'),function(x){x.classList.remove('o');x.firstChild.setAttribute('aria-expanded','false')});
+  if(!was){c.classList.add('o');r.setAttribute('aria-expanded','true')}return}
+ var a=e.target.closest('[data-act]');if(a){var act=a.dataset.act;
+  if(act==='more'){st.n+=4;out();return}
+  if(act==='rand'){var n;do{n=Math.floor(Math.random()*CASES.length)}while(n===st.feat&&CASES.length>1);st.feat=n;out();return}
+  if(act==='next'){newQ();quiz();return}}
+ var o=e.target.closest('.fp-o');if(o&&st.pick<0){st.pick=+o.dataset.o;st.tot++;if(st.pick===st.qi)st.ok++;quiz()}});
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='fc-q'){st.q=e.target.value;st.n=4;out()}});
 })();
 </script>
 
@@ -1292,7 +1540,7 @@ document.addEventListener('input',function(e){if(e.target&&e.target.id==='fc-q')
                 <a class="px-4 py-2 rounded-xl border border-raha-border" href="https://www.linkedin.com/in/meshal-alziyadi-ba540a220" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin text-raha-accent"></i> LinkedIn</a>
                 <a class="px-4 py-2 rounded-xl border border-raha-border" href="https://wa.me/966557111926" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp text-raha-accent"></i> <span class="in-ar">واتساب</span><span class="in-en">WhatsApp</span></a>
             </div>
-        <div class="rt-inline"><button type="button" id="rt-start" class="rt-start"><span class="rt-st"><b class="rt-ask"></b><span class="rs-row" id="rs-row" dir="ltr"><span class="rs-s" data-n="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" stroke-linejoin="round"/></svg></span><span class="rs-s" data-n="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" stroke-linejoin="round"/></svg></span><span class="rs-s" data-n="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" stroke-linejoin="round"/></svg></span><span class="rs-s" data-n="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" stroke-linejoin="round"/></svg></span><span class="rs-s" data-n="5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" stroke-linejoin="round"/></svg></span></span><small class="rt-ask2"></small></span><span class="rt-go" aria-hidden="true">&larr;</span></button></div>
+        <div class="rt-inline"><button type="button" id="rt-start" class="rt-start"><span class="rt-st"><b class="rt-ask"></b><span class="rs-row" id="rs-row" dir="ltr"><span class="rs-s" data-n="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" stroke-linejoin="round"/></svg></span><span class="rs-s" data-n="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" stroke-linejoin="round"/></svg></span><span class="rs-s" data-n="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" stroke-linejoin="round"/></svg></span><span class="rs-s" data-n="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" stroke-linejoin="round"/></svg></span><span class="rs-s" data-n="5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" stroke-linejoin="round"/></svg></span></span><small class="rt-ask2"></small></span><span class="rt-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></span></button></div>
         </section>
 
         <section id="ayah-end" class="ayah" aria-label="سورة هود · الآية 88"><style>
@@ -1352,7 +1600,7 @@ document.addEventListener('input',function(e){if(e.target&&e.target.id==='fc-q')
         <div class="rt-card">
             <div class="rt-top">
                 <div>
-                    <div class="rt-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/></svg> AI · SITE INSPECTION</div>
+                    <div class="rt-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/></svg> SITE INSPECTION</div>
                     <h3 id="rt-h" class="rt-title"></h3>
                 </div>
                 <button type="button" class="x-cancel rt-x" id="rt-close" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -1904,26 +2152,44 @@ document.addEventListener('input',function(e){if(e.target&&e.target.id==='fc-q')
             hse: [['تقييم المخاطر', 'مصفوفة الامتثال وتصاريح العمل', 'خطة تصحيحية ومتابعة'], ['Risk assessment', 'Compliance and permit matrix', 'Corrective action plan']],
             handover: [['سجل أصول مرمّز', 'قوائم الصيانة الوقائية', 'ملف جاهزية التشغيل والاستلام'], ['Coded asset register', 'Preventive maintenance schedules', 'Operational readiness file']]
         };
+        const JOURNEY = ['audit', 'handover', 'mep', 'governance', 'hse'];
+        let svSel = 0;
+        function jyDetail() {
+            const ar = currentLang === 'ar', k = ar ? 0 : 1;
+            const order = JOURNEY.map(id => SERVICES.find(x => x.id === id)).filter(Boolean);
+            const srv = order[svSel], c = srv[currentLang];
+            const outs = (SERVICE_OUT[srv.id] || [[], []])[k].map(x => `<span>${x}</span>`).join('');
+            document.getElementById('jy-d').innerHTML = `<div class="jy-d"><div class="jy-h"><span class="jy-s">${String(svSel + 1).padStart(2, '0')}/${String(order.length).padStart(2, '0')}</span><b>${c.title}</b></div><p>${c.scope}</p><div class="jy-o">${outs}</div><button type="button" class="jy-cta" data-gc="svc-request-${srv.id}" onclick="openRequestModal('${escapeForAttr(c.title)}')">${c.cta} ${ar ? '‹' : '›'}</button></div>`;
+            document.querySelectorAll('#jy-t .jy-n[data-i]').forEach(b => {
+                const i = +b.dataset.i;
+                b.classList.toggle('on', i === svSel); b.classList.toggle('done', i < svSel);
+                b.setAttribute('aria-selected', String(i === svSel));
+            });
+            const f = document.getElementById('jy-f'); if (f) f.style.width = (svSel / order.length * 100) + '%';
+        }
+        function jySel(i) { svSel = i; jyDetail(); }
         function renderServices() {
             const grid = document.getElementById('services-grid');
-            const k = currentLang === 'ar' ? 0 : 1;
-            grid.innerHTML = SERVICES.map(srv => {
-                const c = srv[currentLang];
-                const out = (SERVICE_OUT[srv.id] || [[], []])[k].map(x => `<li>${x}</li>`).join('');
-                return `
-                    <details class="sv rounded-2xl bg-raha-surface border border-raha-border transition" ontoggle="if(this.open)this.parentNode.querySelectorAll('details[open]').forEach(function(d){if(d!==this)d.open=false},this)">
-                        <summary>
-                            <span class="w-9 h-9 rounded-xl bg-raha-surfaceAlt border border-raha-border text-raha-accent flex items-center justify-center flex-none"><i class="fa-solid ${srv.icon} text-sm"></i></span>
-                            <span class="text-sm font-extrabold text-raha-ink">${c.title}</span>
-                            <i class="fa-solid fa-chevron-down sv-ch" aria-hidden="true"></i>
-                        </summary>
-                        <div class="px-4 pb-4 space-y-2.5">
-                            <p class="text-xs text-raha-muted leading-relaxed">${c.scope}</p>
-                            <ul class="ps-4 list-disc text-xs text-raha-ink space-y-1">${out}</ul>
-                            <button type="button" onclick="openRequestModal('${escapeForAttr(c.title)}')" class="w-full py-2 px-3 rounded-xl bg-raha-surfaceAlt hover:bg-raha-accent text-raha-ink hover:text-raha-bg border border-raha-border text-xs font-extrabold transition cursor-pointer">${c.cta}</button>
-                        </div>
-                    </details>`;
-            }).join('');
+            const ar = currentLang === 'ar';
+            const order = JOURNEY.map(id => SERVICES.find(x => x.id === id)).filter(Boolean);
+            const cmpBox = document.getElementById('comparison');
+            const cmpOpen = cmpBox && !cmpBox.hidden;
+            const nodes = order.map((srv, i) => `
+                <button type="button" class="jy-n" role="tab" data-i="${i}" data-gc="svc-step-${srv.id}" onclick="jySel(${i})">
+                    <span class="jy-c"><i class="fa-solid ${srv.icon}"></i></span>
+                    <span class="jy-b">${srv.badge[currentLang]}</span>
+                </button>`).join('');
+            grid.innerHTML = `
+                <div class="jy-t" id="jy-t" role="tablist">
+                    <span class="jy-l"><i class="jy-f" id="jy-f"></i></span>
+                    ${nodes}
+                    <span class="jy-w"><button type="button" id="cmp-btn" class="jy-n jy-end" aria-expanded="${cmpOpen}" aria-controls="comparison" onclick="toggleComparison()">
+                        <span class="jy-c"><i class="fa-solid fa-scale-balanced"></i></span>
+                        <span class="jy-b" data-i18n="navComparison">${ar ? 'مصفوفة المقارنة' : 'Comparison Matrix'}</span>
+                    </button></span>
+                </div>
+                <div id="jy-d"></div>`;
+            jyDetail();
         }
         const cmpOn = new Set();
         function cmpUpdate() {
@@ -1997,7 +2263,7 @@ document.addEventListener('input',function(e){if(e.target&&e.target.id==='fc-q')
             box.innerHTML = `<h3 class="text-base font-extrabold text-raha-ink">${c.t[i]}</h3>` +
                 c.f.map(f => `<label class="flex items-center justify-between gap-3 text-xs font-bold text-raha-muted"><span>${f[i]}</span><input type="number" min="0" step="any" value="${f[2]}" oninput="calculateImpact()" class="w-32 shrink-0 px-3 py-2 rounded-xl bg-raha-bg border border-raha-border text-raha-ink"></label>`).join('') +
                 `<div id="calc-out" aria-live="polite" class="p-4 rounded-xl bg-raha-bg border border-raha-danger text-center"></div>
-                <div class="ai-note"><i class="fa-solid fa-wand-magic-sparkles"></i><b>AI · MODEL</b><span>${i ? 'Figures are based on training models, not real measurements.' : 'الأرقام مبنية على نماذج تدريبية وليست قياسات حقيقية.'}</span></div>
+                <div class="ai-note"><i class="fa-solid fa-wand-magic-sparkles"></i><b>MODEL</b><span>${i ? 'Figures are based on training models, not real measurements.' : 'الأرقام مبنية على نماذج تدريبية وليست قياسات حقيقية.'}</span></div>
                 <p class="text-[11px] text-raha-muted">${i ? 'Prefilled numbers are examples. Preliminary estimate.' : 'الأرقام المعبأة أمثلة، أدخل أرقامك. النتيجة تقدير أولي.'}</p>
                 <button type="button" onclick="openRequestModal(getSimulatorSummary())" class="w-full py-2.5 rounded-xl bg-raha-accent text-raha-bg font-extrabold cursor-pointer">${i ? 'Consult me' : 'تشاور معي'}</button>
                 <button type="button" onclick="closePillarCalc()" class="x-cancel w-full" style="padding:.65rem"><i class="fa-solid fa-xmark"></i>${i ? 'Cancel & close' : 'إلغاء وإغلاق الحاسبة'}</button>`;
@@ -2718,10 +2984,6 @@ ${blocks}
     mo.observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
     decorate(document.querySelector('main') || document.body);
     window.unlockBadge = () => {};
-    // ===== 9. presentation mode
-    const pm = document.getElementById('pm-btn');
-    pm.onclick = () => { const on = document.body.classList.toggle('present'); pm.setAttribute('aria-pressed', String(on)); scrollTo({ top: 0, behavior: 'smooth' }); };
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('present')) { document.body.classList.remove('present'); pm.setAttribute('aria-pressed', 'false'); } });
 })();
 </script>
 <script>
@@ -3021,7 +3283,7 @@ ${blocks}
   function note(id){
     var p=document.getElementById(id);if(!p||p.nextElementSibling&&p.nextElementSibling.classList.contains('ai-note'))return;
     var d=document.createElement('div');d.className='ai-note';
-    d.innerHTML='<i class="fa-solid fa-wand-magic-sparkles"></i><b>AI · MODEL</b><span><span class="in-ar">الأرقام مبنية على نماذج تدريبية وليست قياسات حقيقية.</span><span class="in-en">Figures are based on training models, not real measurements.</span></span>';
+    d.innerHTML='<i class="fa-solid fa-wand-magic-sparkles"></i><b>MODEL</b><span><span class="in-ar">الأرقام مبنية على نماذج تدريبية وليست قياسات حقيقية.</span><span class="in-en">Figures are based on training models, not real measurements.</span></span>';
     p.insertAdjacentElement('afterend',d);
   }
   note('sc-panel');note('tl-panel');
@@ -3303,7 +3565,14 @@ html{scrollbar-gutter:stable}
 .rs-s.on svg{fill:#b8a9e8}
 .rt-st b{font-size:.92rem;font-weight:800}
 .rt-st small{font-size:.7rem;color:#a8a8b8}
-.rt-go{color:#b8a9e8;font-size:1.2rem;font-weight:800;transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.rt-start{display:grid;grid-template-columns:1fr auto;column-gap:.8rem;align-items:center}
+.rt-st{display:contents}
+.rt-ask{grid-column:1;grid-row:1}
+.rs-row{grid-column:1;grid-row:2}
+.rt-ask2{grid-column:1;grid-row:3}
+.rt-go{grid-column:2;grid-row:2;align-self:center;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:#b8a9e8;color:#0d0d10;box-shadow:0 0 0 3px rgba(184,169,232,.22);transition:transform .45s cubic-bezier(.22,.61,.36,1),background .35s ease}
+.rt-go svg{width:1.05rem;height:1.05rem;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rt-start:hover .rt-go{background:#cabdf2}
 .rt-start:hover .rt-go{transform:translateX(-4px)}
 [dir=ltr] .rt-go{transform:scaleX(-1)}
 .rt-rw{display:flex;justify-content:center;margin:-.2rem 0 0}
@@ -3329,7 +3598,7 @@ html.rm-lock #dock{opacity:0;pointer-events:none}
     var go=function(){try{window.goatcounter.count({path:name,title:title||name,event:true});}catch(e){}};
     if(window.goatcounter&&window.goatcounter.count)go();else setTimeout(go,1500);
   }
-  var MAP={'brochure-icon-btn':'btn-brochure-card','sc-btn':'btn-emergency-scenarios','tl-btn':'btn-smart-check','cmp-btn':'btn-gap-analyzer','pm-btn':'btn-presentation-mode','mk':'click-made-in-saudi','dt-fault':'btn-ai-fault-demo','dt-consult':'btn-ai-twin-consult'};
+  var MAP={'brochure-icon-btn':'btn-brochure-card','sc-btn':'btn-emergency-scenarios','tl-btn':'btn-smart-check','cmp-btn':'btn-gap-analyzer','pm-btn':'btn-presentation-mode','pm-top':'btn-presentation-top','mk':'click-made-in-saudi','dt-fault':'btn-ai-fault-demo','dt-consult':'btn-ai-twin-consult'};
   document.addEventListener('click',function(e){
     try{
       var t=e.target;
@@ -3366,6 +3635,221 @@ html.rm-lock #dock{opacity:0;pointer-events:none}
     e.preventDefault();document.body.style.transition='opacity .4s ease';document.body.style.opacity='0';
     setTimeout(function(){location.href=u.href;},380);});
   window.addEventListener('pageshow',function(){document.body.style.opacity='';});
+})();
+</script>
+<script id="pm-js">
+(function(){
+'use strict';
+var D=document,H=D.documentElement,B=D.body;
+var $=function(i){return D.getElementById(i)};
+var st={mode:null,gov:false,menu:false,busy:false,anchor:null,trig:null};
+var PM=window.__pm={dwell:7000};
+function lang(){try{return currentLang==='en'?'en':'ar'}catch(e){return H.lang==='en'?'en':'ar'}}
+function isL(m){return m==='client'||m==='cv'}
+function pad(n){return n<10?'0'+n:''+n}
+
+/* ================= الجولة ================= */
+var STOPS=[
+{id:'top',t:['مرحباً بك','Welcome'],p:['أنا مشعل الزيادي، مهندس كهرباء متخصص في إدارة المرافق والأصول. هذه جولة سريعة في أقسام الموقع.','I am Meshal Alziyadi, an electrical engineer specialising in facilities and asset management. This is a quick tour of the site.']},
+{id:'map',t:['أين أعمل؟','Where I work'],p:['رادار يعرض المدن التي أعمل فيها، ومقري الرئيسي في الرياض.','A radar of the cities I work in, with my base in Riyadh.']},
+{id:'about',t:['نبذة عني','About me'],p:['بكالوريوس هندسة كهربائية، وتخصص في هندسة المرافق وإدارة الأصول والمشاريع وموثوقية الأنظمة والسلامة.','A B.Sc. in electrical engineering, specialising in facilities engineering, asset and project management, system reliability and safety.']},
+{id:'power',t:['اختبار سريع','Quick test'],p:['ستون ثانية وتسعة سيناريوهات طوارئ: هل منشأتك جاهزة لأي طارئ مفاجئ؟','Sixty seconds and nine emergency scenarios: is your facility ready for a sudden emergency?']},
+{id:'tools',t:['فحص ذكي','Smart check'],p:['دقيقة واحدة لتشخيص صحة منشأتك وحساب كلفة التوقف.','One minute to diagnose your facility\u2019s health and calculate the cost of downtime.']},
+{id:'pillars-data',t:['المحاور الستة','The six pillars'],p:['ستة محاور تشغيلية في إطار واحد، مع نموذج تفاعلي يوضح كيف تترابط.','Six operating pillars in one framework, with an interactive model showing how they connect.']},
+{id:'cafm',t:['نظام إدارة المرافق الذكي','Smart facilities management system'],p:['نموذج تجريبي بلوحة تحكم وسجل أصول وأوامر عمل وصيانة وقائية، مبني بخبرة ميدانية.','A demo with a control dashboard, asset register, work orders and preventive maintenance, built on field experience.']},
+{id:'services',t:['الخدمات','Services'],p:['خمس خدمات تمثل رحلة من التدقيق إلى الامتثال، وتنتهي بمصفوفة المقارنة.','Five services forming a journey from audit to compliance, ending with the comparison matrix.']},
+{id:'fieldcases',t:['مشاكل ميدانية حقيقية','Real field problems'],p:['حالات واقعية بلا أسماء جهات، مع بحث وتصنيف واختبار لتخمين السبب الجذري.','Real cases with no organisation names, with search, categories and a root-cause guessing challenge.']},
+{id:'contact',t:['تواصل معي','Contact me'],p:['البريد الإلكتروني وLinkedIn وواتساب، مع تقييم لتجربتك مع الموقع.','Email, LinkedIn and WhatsApp, plus a rating of your experience of the site.']}
+];
+var T={running:false,paused:false,finished:false,i:-1,el:0,stops:[],timer:null,cur:null};
+function tspan(a){return '<span class="in-ar">'+a[0]+'</span><span class="in-en">'+a[1]+'</span>'}
+function shown(e){return !!e&&e.getClientRects().length>0}
+function mark(el,on){if(!el)return;if(on&&el.id!=='top')el.classList.add('pm-cur');else el.classList.remove('pm-cur')}
+function card(i){var s=T.stops[i];$('pt-n').textContent=pad(i+1)+' / '+pad(T.stops.length);$('pt-h').innerHTML=tspan(s.t);$('pt-p').innerHTML=tspan(s.p);$('pt-st').textContent=''}
+function tourUI(){var c=$('pm-tour');c.classList.toggle('paused',T.paused||T.finished)}
+function go(i){var s=T.stops[i];if(!s)return;
+  if(T.cur)mark(T.cur,false);
+  T.i=i;T.el=0;T.paused=false;T.finished=false;T.cur=s.el;
+  mark(s.el,true);card(i);$('pt-fill').style.width='0%';tourUI();
+  if(s.id==='top')window.scrollTo({top:0,behavior:'smooth'});else s.el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function finish(){T.finished=true;T.paused=true;if(T.cur)mark(T.cur,false);T.cur=null;
+  $('pt-n').textContent=pad(T.stops.length)+' / '+pad(T.stops.length);
+  $('pt-h').innerHTML=tspan(['انتهت الجولة','Tour complete']);
+  $('pt-p').innerHTML=tspan(['شكراً لوقتك. يمكنك إعادة الجولة، أو إنهاء العرض والعودة إلى الموقع.','Thank you for your time. You can replay the tour, or end the presentation and return to the site.']);
+  $('pt-fill').style.width='100%';tourUI()}
+function tick(){if(!T.running||T.paused)return;T.el+=100;$('pt-fill').style.width=Math.min(100,T.el/PM.dwell*100)+'%';
+  if(T.el>=PM.dwell){if(T.i<T.stops.length-1)go(T.i+1);else finish()}}
+function userMove(e){if(!T.running||T.paused)return;var t=e.target;if(t&&t.closest&&t.closest('#pm-tour,#pm-menu,#pm-bd'))return;T.paused=true;tourUI()}
+function userKey(e){if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].indexOf(e.key)>-1)userMove(e)}
+function startTour(){
+  T.stops=STOPS.map(function(s){return {id:s.id,t:s.t,p:s.p,el:$(s.id)}}).filter(function(s){return shown(s.el)});
+  if(!T.stops.length)return;
+  T.running=true;$('pm-tour').classList.add('open');$('pm-tour').setAttribute('aria-hidden','false');B.classList.add('pm-tour');
+  clearInterval(T.timer);T.timer=setInterval(tick,100);
+  window.addEventListener('wheel',userMove,{passive:true});window.addEventListener('touchstart',userMove,{passive:true});window.addEventListener('keydown',userKey);
+  go(0)}
+function stopTour(){if(!T.running&&!$('pm-tour').classList.contains('open'))return;
+  if(T.running)window.scrollTo({top:window.scrollY,left:0,behavior:'instant'});
+  T.running=false;clearInterval(T.timer);if(T.cur)mark(T.cur,false);T.cur=null;
+  window.removeEventListener('wheel',userMove);window.removeEventListener('touchstart',userMove);window.removeEventListener('keydown',userKey);
+  var c=$('pm-tour');c.classList.remove('open');c.setAttribute('aria-hidden','true');B.classList.remove('pm-tour')}
+
+/* ================= المظهر الرسمي ================= */
+var GOV_EXTRA="html.gov{color-scheme:light}"
++"html.gov .id-mesh,html.gov .id-pts,html.gov .id-scan{display:none!important}"
++"html.gov *,html.gov *::before,html.gov *::after{animation-iteration-count:1!important;animation-duration:.001s!important;animation-delay:0s!important}"
++"html.gov #top{background:linear-gradient(180deg,#fff 0%,#f3f6f4 100%)!important}"
++"html.gov *,html.gov *::before,html.gov *::after{box-shadow:none!important;text-shadow:none!important}"
++"html.gov body *:not([class*=\"fa-\"]),html.gov body{font-family:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,'Segoe UI',Tahoma,sans-serif!important}"
++"html[lang=\"en\"].gov body *:not([class*=\"fa-\"]),html[lang=\"en\"].gov body{font-family:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,'Segoe UI',sans-serif!important}"
++"html.gov header{border-bottom:3px solid #0b5d3b!important}"
++"html.gov ::selection{background:#0b5d3b;color:#fff}"
++"html.gov #pm-menu .pm-x,html.gov #pm-tour .pt-end,html.pm-on.gov #dock>#pm-btn{background:#b3261e!important;color:#fff!important;border-color:#b3261e!important}"
++"html.gov #pm-menu .pm-oi{background:#0b5d3b!important;color:#fff!important}"
++"html.gov .pm-cur{outline-color:rgba(11,93,59,.6)}";
+var GOV_FONT='https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap';
+function ensureFont(){if($('pm-font'))return;var l=D.createElement('link');l.id='pm-font';l.rel='stylesheet';l.href=GOV_FONT;D.head.appendChild(l)}
+function waitFont(){if(!D.fonts||!D.fonts.load)return Promise.resolve();
+  var p=Promise.all([D.fonts.load('600 16px "IBM Plex Sans Arabic"'),D.fonts.load('600 16px "IBM Plex Sans"')]).catch(function(){});
+  return Promise.race([p,new Promise(function(r){setTimeout(r,1600)})])}
+function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,h=0,s=0,d=mx-mn;
+  if(d){s=l>.5?d/(2-mx-mn):d/(mx+mn);if(mx===r)h=(g-b)/d+(g<b?6:0);else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60}return [h,s,l]}
+function hsl2rgb(h,s,l){var c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,r=0,g=0,b=0;
+  if(h<60){r=c;g=x}else if(h<120){r=x;g=c}else if(h<180){g=c;b=x}else if(h<240){g=x;b=c}else if(h<300){r=x;b=c}else{r=c;b=x}
+  return [Math.round((r+m)*255),Math.round((g+m)*255),Math.round((b+m)*255)]}
+function mapRGB(r,g,b){var t=rgb2hsl(r,g,b),h=t[0],s=t[1],nl=1-t[2];
+  if(t[2]<.035)return [r,g,b];
+  if(s<.16){s=0;if(nl>.93)nl=1;else if(nl<.07)nl=.04}
+  else{if(h>=225&&h<=300)h=155;if(s>.7)s=.7;if(nl>.96)nl=.97}
+  return hsl2rgb(h,s,nl)}
+function hex2rgb(x){x=x.replace('#','');if(x.length<=4)x=x.split('').map(function(c){return c+c}).join('');return [parseInt(x.substr(0,2),16),parseInt(x.substr(2,2),16),parseInt(x.substr(4,2),16),x.length===8?parseInt(x.substr(6,2),16)/255:1]}
+var COLOR_RE=/(#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{4}|[0-9a-f]{3})\b)|(rgba?\(\s*(\d*\.?\d+)\s*[,\s]\s*(\d*\.?\d+)\s*[,\s]\s*(\d*\.?\d+)\s*(?:([,\/])\s*((?:var\([^)]*\)|[^)])+?))?\s*\))|((?:^|[\s,(:]))(white|black)(?![\w-])/gi;
+function mapPlain(s){return s.replace(COLOR_RE,function(m,hex,rgbm,r,g,b,sep,a,pfx,nm){
+  if(hex){var c=hex2rgb(hex),n=mapRGB(c[0],c[1],c[2]);return c[3]<1?'rgba('+n[0]+','+n[1]+','+n[2]+','+(+c[3].toFixed(3))+')':'rgb('+n[0]+','+n[1]+','+n[2]+')'}
+  if(rgbm){var n2=mapRGB(+r,+g,+b);
+    if(a===undefined)return 'rgb('+n2[0]+','+n2[1]+','+n2[2]+')';
+    return sep===','?'rgba('+n2[0]+','+n2[1]+','+n2[2]+','+a+')':'rgb('+n2[0]+' '+n2[1]+' '+n2[2]+' / '+a+')'}
+  var n3=nm.toLowerCase()==='white'?mapRGB(255,255,255):mapRGB(0,0,0);return pfx+'rgb('+n3[0]+','+n3[1]+','+n3[2]+')'})}
+function mapVal(v){return v.split(/(url\([^)]*\))/).map(function(p,i){return i%2?p:mapPlain(p)}).join('')}
+PM.mapVal=mapVal;
+function splitSel(s){var out=[],d=0,q=null,cur='';
+  for(var i=0;i<s.length;i++){var c=s[i];
+    if(q){cur+=c;if(c===q&&s[i-1]!=='\\')q=null;continue}
+    if(c==='"'||c==="'"){q=c;cur+=c;continue}
+    if(c==='('||c==='[')d++;if(c===')'||c===']')d--;
+    if(c===','&&d===0){out.push(cur.trim());cur='';continue}
+    cur+=c}
+  if(cur.trim())out.push(cur.trim());return out}
+function pre(sel){var m=sel.match(/^(?::root|html)((?:\[[^\]]*\]|\.[\w-]+|:[\w-]+(?:\([^)]*\))?)*)(\s.*)?$/);
+  if(m)return 'html.gov'+(m[1]||'')+(m[2]||'');return 'html.gov '+sel}
+function xrule(r){var s=r.style,d=[];
+  for(var i=0;i<s.length;i++){var p=s[i],v=s.getPropertyValue(p);if(!v||v.length>3000)continue;
+    var nv=mapVal(v);if(nv!==v)d.push(p+':'+nv+(s.getPropertyPriority(p)?'!important':''))}
+  if(!d.length)return '';
+  return splitSel(r.selectorText).map(pre).join(',')+'{'+d.join(';')+'}'}
+function walk(rules,out){for(var i=0;i<rules.length;i++){var r=rules[i];
+  if(r.type===1){var x=xrule(r);if(x)out.push(x)}
+  else if(r.type===4||r.type===12){var inner=[];walk(r.cssRules,inner);if(inner.length)out.push((r.type===4?'@media ':'@supports ')+r.conditionText+'{'+inner.join('')+'}')}}}
+var sig='';
+function signature(){var n=0,c=0;for(var i=0;i<D.styleSheets.length;i++){var sh=D.styleSheets[i];if(sh.ownerNode&&sh.ownerNode.id==='gov-css')continue;c++;try{n+=sh.cssRules.length}catch(e){}}return n+':'+c}
+function buildGov(force){var sg=signature();if(!force&&sg===sig)return;sig=sg;var out=[];
+  for(var i=0;i<D.styleSheets.length;i++){var sh=D.styleSheets[i];if(sh.ownerNode&&sh.ownerNode.id==='gov-css')continue;var rules;try{rules=sh.cssRules}catch(e){continue}
+    try{walk(rules,out)}catch(e){}}
+  var el=$('gov-css');if(!el){el=D.createElement('style');el.id='gov-css'}
+  el.textContent=out.join('\n')+'\n'+GOV_EXTRA;D.head.appendChild(el)}
+var touched=new Map(),ATTRS=['fill','stroke','stop-color','flood-color'];
+function recolor(root){if(!root||root.nodeType!==1)return;
+  var list=[root].concat([].slice.call(root.querySelectorAll('[style],[fill],[stroke],[stop-color],[flood-color]')));
+  list.forEach(function(el){if(el.closest&&el.closest('#pm-veil'))return;
+    var rec=touched.get(el)||{},ch=false;
+    var s=el.getAttribute&&el.getAttribute('style');
+    if(s&&rec.ns!==s&&/#|rgb|hsl|white|black/i.test(s)){var ns=mapVal(s);if(ns!==s){rec.s=s;rec.ns=ns;el.setAttribute('style',ns);ch=true}}
+    ATTRS.forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(!v)return;rec.a=rec.a||{};rec.na=rec.na||{};
+      if(rec.na[a]===v)return;if(/#|rgb|white|black/i.test(v)){var nv=mapVal(v);if(nv!==v){rec.a[a]=v;rec.na[a]=nv;el.setAttribute(a,nv);ch=true}}});
+    if(ch)touched.set(el,rec)})}
+function unrecolor(){touched.forEach(function(rec,el){try{if(rec.s!==undefined)el.setAttribute('style',rec.s);if(rec.a)for(var a in rec.a)el.setAttribute(a,rec.a[a])}catch(e){}});touched.clear()}
+var oBody=null,oHead=null,rbT=0;
+function startObs(){
+  if(!oBody){oBody=new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType===1)recolor(n)})})});oBody.observe(B,{childList:true,subtree:true})}
+  if(!oHead){oHead=new MutationObserver(function(ms){var rel=ms.some(function(m){var t=m.target;return !(t&&t.id==='gov-css')&&!(t&&t.parentNode&&t.parentNode.id==='gov-css')});if(!rel)return;clearTimeout(rbT);rbT=setTimeout(function(){if(st.gov)buildGov(false)},300)});oHead.observe(D.head,{childList:true,subtree:true,characterData:true})}}
+function stopObs(){if(oBody){oBody.disconnect();oBody=null}if(oHead){oHead.disconnect();oHead=null}clearTimeout(rbT)}
+function meta(c){var m=D.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',c)}
+function setGov(on){
+  if(on){ensureFont();try{buildGov(true)}catch(e){var el=$('gov-css');if(!el){el=D.createElement('style');el.id='gov-css';D.head.appendChild(el)}el.textContent=GOV_EXTRA}
+    H.classList.add('gov');recolor(B);startObs();meta('#ffffff')}
+  else{H.classList.remove('gov');stopObs();unrecolor();var s=$('gov-css');if(s)s.textContent='';sig='';meta('#0d0d10')}}
+
+/* ================= الموضع والستار ================= */
+function anchorEls(){return [].slice.call(D.querySelectorAll('#top,main>section,footer')).filter(shown)}
+function capture(){var h=D.querySelector('header'),y=(h?h.offsetHeight:0)+8,best=null,els=anchorEls();
+  els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<=y&&r.bottom>y)best=e});
+  if(!best)els.some(function(e){if(e.getBoundingClientRect().top>y){best=e;return true}});
+  return best?{el:best,top:best.getBoundingClientRect().top}:null}
+function restore(a){if(!a||!a.el||!shown(a.el))return;var d=a.el.getBoundingClientRect().top-a.top;if(Math.abs(d)>1)window.scrollBy({top:d,left:0,behavior:'instant'})}
+function veil(fn,toGov,after,fix){st.busy=true;var v=$('pm-veil');v.style.background=toGov?'#ffffff':'#0d0d10';v.classList.add('on');
+  setTimeout(function(){fn();
+    (toGov?waitFont():Promise.resolve()).then(function(){requestAnimationFrame(function(){requestAnimationFrame(function(){if(fix)fix();v.classList.remove('on');
+      setTimeout(function(){st.busy=false;if(after)after();sync()},280)})})})},270)}
+
+/* ================= تطبيق الوضع ================= */
+function apply(mode,gov){
+  if(st.busy)return;
+  var from=st.mode,themeChange=gov!==st.gov,lf=isL(from),lt=isL(mode),sameTour=(mode==='tour'&&from==='tour');
+  var needVeil=themeChange||(lf!==lt)||(lf&&lt&&from!==mode);
+  if(!sameTour)stopTour();else if(T.running){T.paused=true;tourUI()}
+  var keep=(!lf&&!lt&&themeChange)?capture():null;
+  if(!lf&&lt)st.anchor=capture();
+  var run=function(){
+    B.classList.remove('pm-client','pm-cv');
+    if(lt)B.classList.add('pm-'+mode);
+    if(themeChange)setGov(gov);
+    if(lt){window.scrollTo({top:0,left:0,behavior:'instant'})}
+    else if(lf){restore(anc)}
+    else if(keep)restore(keep);
+  };
+  var anc=lf&&!lt?st.anchor:null;
+  var fix=function(){if(lt)window.scrollTo({top:0,left:0,behavior:'instant'});else if(anc)restore(anc);else if(keep)restore(keep)};
+  var after=function(){if(mode==='tour'&&!sameTour)startTour();else if(sameTour&&T.running){T.paused=false;tourUI()}};
+  st.mode=mode;st.gov=gov;
+  if(needVeil){veil(run,gov,function(){st.anchor=lt?st.anchor:null;after()},fix)}else{run();after();sync()}
+  sync()}
+function end(){closeMenu(true);apply(null,false)}
+
+/* ================= القائمة ================= */
+function sync(){var on=!!(st.mode||st.gov);H.classList.toggle('pm-on',on);
+  [].forEach.call(D.querySelectorAll('#pm-menu .pm-o'),function(b){b.classList.toggle('on',b.dataset.pm===st.mode)});
+  var g=$('pm-gov');if(g)g.checked=st.gov;
+  $('pm-menu').classList.toggle('act',on);
+  var t=$('pm-top');if(t)t.dataset.on=on?'1':'0'}
+function openMenu(trig){if(st.menu||st.busy)return;st.menu=true;st.trig=trig||null;
+  $('pm-menu').classList.add('open');$('pm-bd').classList.add('open');$('pm-menu').setAttribute('aria-hidden','false');
+  var t=$('pm-top');if(t)t.setAttribute('aria-expanded','true');sync();
+  setTimeout(function(){var f=D.querySelector('#pm-menu .pm-o');if(f)try{f.focus({preventScroll:true})}catch(e){f.focus()}},80)}
+function closeMenu(skipFocus){if(!st.menu)return;st.menu=false;
+  $('pm-menu').classList.remove('open');$('pm-bd').classList.remove('open');$('pm-menu').setAttribute('aria-hidden','true');
+  var t=$('pm-top');if(t)t.setAttribute('aria-expanded','false');
+  if(!skipFocus&&st.trig&&st.trig.focus)try{st.trig.focus({preventScroll:true})}catch(e){}}
+D.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
+  var top=t.closest('#pm-top');if(top){e.preventDefault();st.menu?closeMenu():openMenu(top);return}
+  var dk=t.closest('#pm-btn');if(dk){e.preventDefault();if(st.mode||st.gov)end();else st.menu?closeMenu():openMenu(dk);return}
+  if(t.closest('#pm-bd')){closeMenu();return}
+  var a=t.closest('[data-pm]');if(!a)return;var k=a.dataset.pm;
+  if(k==='close'){closeMenu();return}
+  if(k==='end'){end();return}
+  if(k==='tour'||k==='client'||k==='cv'){closeMenu(true);
+    if(st.mode===k&&k!=='tour')return;
+    if(k==='tour'&&st.mode==='tour'){stopTour();startTour();return}
+    apply(k,st.gov);return}
+  if(k==='prev'&&T.running){go(Math.max(0,T.i-1));return}
+  if(k==='next'&&T.running){go(Math.min(T.stops.length-1,T.i+1));return}
+  if(k==='toggle'&&T.running){if(T.finished){go(0)}else{T.paused=!T.paused;tourUI()}return}
+},false);
+D.addEventListener('change',function(e){if(e.target&&e.target.id==='pm-gov'){var on=e.target.checked;if(st.busy){e.target.checked=st.gov;return}apply(st.mode,on)}});
+D.addEventListener('keydown',function(e){if(e.key!=='Escape')return;
+  if(st.menu){closeMenu();return}
+  if(st.mode||st.gov)end()});
+sync();
 })();
 </script>
 </body>
