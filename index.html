@@ -189,8 +189,42 @@
     <script data-goatcounter="https://meshalalziyadi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style id="pg-in">@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:ease}@keyframes pgIn{from{opacity:0}to{opacity:1}}.no-vt body{animation:pgIn .55s ease both}html:not(.no-vt) body.pg-new{animation:pgIn .55s ease both}@media(prefers-reduced-motion:reduce){.no-vt body,body.pg-new{animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style>
 <script>if(!('CSSViewTransitionRule' in window))document.documentElement.classList.add('no-vt')</script>
+<style id="wl-css">
+#site-welcome,#site-welcome *{font-family:'Cairo',sans-serif!important}
+#site-welcome{position:fixed;inset:0;z-index:99999;background:#0d0d10;display:flex;align-items:center;justify-content:center;padding:1.2rem;text-align:center;color:#f2effc;opacity:1;transition:opacity .8s ease}
+#site-welcome.out{opacity:0;pointer-events:none}
+html.wl-off #site-welcome{display:none}
+html:not(.wl-off){overflow:hidden}
+#site-welcome .wl-in{max-width:26rem;width:100%}
+#site-welcome .wl-lg{width:5.4rem;height:5.4rem;display:block;margin:0 auto 1.2rem}
+#site-welcome .wl-a{font-size:1.35rem;font-weight:800;line-height:1.5}
+#site-welcome .wl-e{font-size:1rem;font-weight:600;color:#cabdf2;margin-top:.25rem;direction:ltr}
+#site-welcome .wl-s{margin-top:1rem;font-size:.85rem;color:#a79ddc;line-height:1.9}
+#site-welcome .wl-s span{display:block}
+#site-welcome .wl-s .wl-se{direction:ltr;font-size:.8rem}
+#site-welcome .wl-b{height:2px;background:#2b2b36;border-radius:2px;margin:1.6rem 2rem 0;overflow:hidden}
+#site-welcome .wl-b i{display:block;height:100%;width:0;background:#b8a9e8;border-radius:2px;transition:width 6s linear}
+#site-welcome.go .wl-b i{width:100%}
+#site-welcome .wl-lg,#site-welcome .wl-a,#site-welcome .wl-e,#site-welcome .wl-s{opacity:0;transform:translateY(8px);transition:opacity 1s ease,transform 1s ease}
+#site-welcome.go .wl-lg{opacity:1;transform:none}
+#site-welcome.go .wl-a{opacity:1;transform:none;transition-delay:.5s}
+#site-welcome.go .wl-e{opacity:1;transform:none;transition-delay:1.1s}
+#site-welcome.go .wl-s{opacity:1;transform:none;transition-delay:1.8s}
+@media(prefers-reduced-motion:reduce){#site-welcome,#site-welcome *{transition:none!important}#site-welcome .wl-lg,#site-welcome .wl-a,#site-welcome .wl-e,#site-welcome .wl-s{opacity:1;transform:none}#site-welcome .wl-b i{width:100%}}
+</style>
+<script>try{if(sessionStorage.getItem('mz-wl'))document.documentElement.classList.add('wl-off')}catch(e){}</script>
 </head>
 <body class="min-h-screen bg-raha-bg text-raha-ink antialiased selection:bg-raha-accent selection:text-raha-bg">
+<div id="site-welcome" role="status" aria-live="polite"><div class="wl-in"><svg class="wl-lg" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="var(--lg,#7d72b0)"/><circle cx="50" cy="50" r="37" fill="none" stroke="#0d0d10" stroke-width="4.6"/><g transform="translate(50 50) scale(.78) translate(-50 -50)"><path d="M25.5 63V37L37 53L48.5 37V63M58.5 38H75.5L58.5 62H75.5" fill="none" stroke="#0d0d10" stroke-width="6.2" stroke-linejoin="miter" stroke-miterlimit="2"/></g></svg><div class="wl-a">أهلاً بك في موقع مشعل الزيادي</div><div class="wl-e">Welcome to Meshal Alziyadi's website</div><div class="wl-s"><span>منظومة المنشآت والمرافق الذكية</span><span class="wl-se">Smart Facilities &amp; Buildings System</span></div><div class="wl-b"><i></i></div></div></div>
+<noscript><style>#site-welcome{display:none}html:not(.wl-off){overflow:auto}</style></noscript>
+<script>
+(function(){var w=document.getElementById('site-welcome');if(!w)return;var de=document.documentElement;if(de.classList.contains('wl-off'))return;
+var done=0;function end(){if(done)return;done=1;try{sessionStorage.setItem('mz-wl','1');}catch(e){}w.classList.add('out');setTimeout(function(){de.classList.add('wl-off');},850);}
+requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.add('go');});});
+setTimeout(end,6000);w.addEventListener('click',end);document.addEventListener('keydown',end,{once:true});
+})();
+</script>
+
 
     <div id="read-prog" aria-hidden="true"></div><div id="dock" class="no-print"><button type="button" id="pm-btn" aria-label="Presentation mode"><i class="fa-solid fa-display"></i><span class="in-ar">وضع العرض</span><span class="in-en">Present</span></button></div><div id="cur-glow" aria-hidden="true"></div>
     <!-- Toast Notification -->
@@ -321,6 +355,7 @@ html.rm-lock,html.rm-lock body{overflow:hidden}
                 <div id="nm-panel" class="nm-panel" role="menu" aria-hidden="true">
                     <div class="nm-h"><i></i><span class="in-ar">أقسام الموقع</span><span class="in-en">SITE SECTIONS</span></div>
                     <a role="menuitem" tabindex="-1" href="/cafm/" target="_blank" rel="noopener" class="nm-i" style="--d:0" data-gc="cafm-open-menu"><b>★</b><i class="fa-solid fa-diagram-project"></i><span><span class="in-ar">نظام إدارة المرافق الذكي</span><span class="in-en">Smart facilities system</span></span></a>
+                    <a role="menuitem" tabindex="-1" href="#fieldcases" class="nm-i" style="--d:0"><b>★</b><i class="fa-solid fa-triangle-exclamation"></i><span><span class="in-ar">مشاكل ميدانية حقيقية</span><span class="in-en">Real field problems</span></span></a>
                     <a role="menuitem" tabindex="-1" href="#map" class="nm-i" style="--d:0"><b>01</b><i class="fa-solid fa-location-dot"></i><span><span class="in-ar">أين أعمل</span><span class="in-en">Where I work</span></span></a>
                     <a role="menuitem" tabindex="-1" href="#about" class="nm-i" style="--d:1"><b>02</b><i class="fa-solid fa-user-tie"></i><span><span class="in-ar">عني والرؤية والخبرات</span><span class="in-en">About, vision &amp; experience</span></span></a>
                     <a role="menuitem" tabindex="-1" href="#power" class="nm-i" style="--d:2"><b>03</b><i class="fa-solid fa-bolt"></i><span><span class="in-ar">هل منشأتك جاهزة؟</span><span class="in-en">Is your facility ready?</span></span></a>
@@ -1129,6 +1164,127 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
     }, 2200);
 })();
 </script>
+        <section id="fieldcases" class="no-print" aria-label="مشاكل ميدانية حقيقية | Real field problems">
+            <style>
+                #fieldcases .fc-k{font:800 .68rem ui-monospace,monospace;letter-spacing:.12em;color:#b8a9e8;direction:ltr;display:inline-block}
+                #fieldcases .fc-h{font-size:1.35rem;font-weight:800;color:#f2f2f5;line-height:1.35;margin:.3rem 0 .3rem}
+                #fieldcases .fc-sub{font-size:.85rem;color:#a8a8b8;line-height:1.8;margin:0 0 1rem}
+                #fieldcases .fc-tools{display:flex;flex-direction:column;gap:.7rem;margin-bottom:.9rem}
+                #fieldcases .fc-in{width:100%;background:#0d0d10;border:1px solid #2b2b36;border-radius:.85rem;padding:.7rem 1rem;color:#f2f2f5;font:inherit;font-size:.88rem;outline:none;transition:border-color .35s ease}
+                #fieldcases .fc-in:focus{border-color:#b8a9e8}
+                #fieldcases .fc-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+                #fieldcases .fc-chip{font:inherit;font-size:.74rem;font-weight:700;color:#cabdf2;background:#14131c;border:1px solid #2b2b36;border-radius:999px;padding:.3rem .85rem;cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease}
+                #fieldcases .fc-chip.on{background:#b8a9e8;color:#0d0d10;border-color:#b8a9e8}
+                #fieldcases .fc-res{display:none;background:#0f0e16;border:1px solid #3a3550;border-radius:.9rem;padding:.8rem 1rem;margin-bottom:.9rem}
+                #fieldcases .fc-res.on{display:block}
+                #fieldcases .fc-res h4{font-size:.74rem;color:#a79ddc;margin:0 0 .5rem;font-weight:700}
+                #fieldcases .fc-r{display:flex;align-items:center;gap:.7rem;width:100%;background:none;border:0;border-top:1px solid #1f1e2b;padding:.55rem 0;color:#f2f2f5;font:inherit;font-size:.84rem;cursor:pointer;text-align:start}
+                #fieldcases .fc-r:first-of-type{border-top:0}
+                #fieldcases .fc-r span{flex:1}
+                #fieldcases .fc-bar{width:5rem;height:6px;border-radius:4px;background:#2b2b36;flex:none;overflow:hidden}
+                #fieldcases .fc-bar i{display:block;height:100%;background:#b8a9e8;border-radius:4px}
+                #fieldcases .fc-list{display:grid;grid-template-columns:1fr;gap:.6rem;align-items:start}
+                @media(min-width:768px){#fieldcases .fc-list{grid-template-columns:1fr 1fr}}
+                #fieldcases details.fc-c{background:#16161b;border:1px solid #2b2b36;border-radius:1rem;transition:border-color .35s ease}
+                #fieldcases details.fc-c[open]{border-color:rgba(184,169,232,.5)}
+                #fieldcases details.fc-c>summary{list-style:none;cursor:pointer;padding:.85rem 1rem;display:flex;align-items:flex-start;gap:.7rem}
+                #fieldcases details.fc-c>summary::-webkit-details-marker{display:none}
+                #fieldcases .fc-n{flex:none;font:800 .72rem ui-monospace,monospace;color:#b8a9e8;margin-top:.2rem}
+                #fieldcases .fc-t{flex:1}
+                #fieldcases .fc-t b{display:block;font-size:.92rem;color:#f2f2f5;line-height:1.5;margin-bottom:.35rem}
+                #fieldcases .fc-tg{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+                #fieldcases .fc-tg span{font-size:.66rem;font-weight:700;color:#cabdf2;background:#2b2540;border-radius:999px;padding:.1rem .6rem}
+                #fieldcases .fc-tg em{font-style:normal;font-size:.68rem;color:#a79ddc}
+                #fieldcases .fc-ch{font-size:.7rem;color:#a8a8b8;margin-top:.3rem;transition:transform .35s ease}
+                #fieldcases details.fc-c[open] .fc-ch{transform:rotate(180deg)}
+                #fieldcases .fc-b{padding:0 1rem 1rem;display:grid;gap:.65rem}
+                #fieldcases .fc-b div{border-top:1px solid #1f1e2b;padding-top:.6rem}
+                #fieldcases .fc-b small{display:block;font-size:.68rem;font-weight:800;color:#a79ddc;margin-bottom:.15rem}
+                #fieldcases .fc-b p{margin:0;font-size:.84rem;color:#d8d8e2;line-height:1.85}
+                #fieldcases .fc-b .ls p{color:#cabdf2}
+                #fieldcases .fc-box{margin-top:1rem;background:#0f0e16;border:1px solid #3a3550;border-radius:1rem;padding:1rem}
+                #fieldcases .fc-box h3{font-size:1rem;font-weight:800;color:#f2f2f5;margin:0 0 .25rem}
+                #fieldcases .fc-box .fc-sub{margin-bottom:.8rem}
+                #fieldcases .fc-go{font:inherit;font-size:.85rem;font-weight:800;color:#0d0d10;background:#b8a9e8;border:0;border-radius:.8rem;padding:.6rem 1.1rem;cursor:pointer;transition:background .35s ease}
+                #fieldcases .fc-go:hover{background:#cabdf2}
+                #fieldcases .fc-o{display:block;width:100%;text-align:start;font:inherit;font-size:.85rem;color:#cabdf2;background:#14131c;border:1px solid #3a3550;border-radius:.8rem;padding:.6rem .9rem;margin-top:.45rem;cursor:pointer;transition:background .3s ease,border-color .3s ease}
+                #fieldcases .fc-o:hover{border-color:#b8a9e8}
+                #fieldcases .fc-o.ok{background:#2b2540;border-color:#b8a9e8;color:#f2f2f5}
+                #fieldcases .fc-o.no{opacity:.55}
+                #fieldcases .fc-rv{margin-top:.8rem;font-size:.84rem;color:#d8d8e2;line-height:1.85}
+                #fieldcases .fc-pat{display:flex;align-items:center;gap:.6rem;margin-top:.55rem;font-size:.82rem;color:#f2f2f5}
+                #fieldcases .fc-pat span{width:8.6rem;flex:none;line-height:1.55;font-size:.78rem}
+                #fieldcases .fc-pat .fc-bar{flex:1;height:8px}
+                #fieldcases .fc-pat b{width:1.2rem;text-align:center;color:#cabdf2;font-size:.76rem}
+                #fieldcases .fc-note{font-size:.7rem;color:#8f86c4;margin-top:.7rem}
+                @media(prefers-reduced-motion:reduce){#fieldcases *{transition:none!important}}
+            </style>
+            <div class="fc-k">FIELD CASES · <span id="fc-count">6</span></div>
+            <h2 class="fc-h"><span class="in-ar">مشاكل ميدانية حقيقية فنية وإجرائية</span><span class="in-en">Real field problems: technical and procedural</span></h2>
+            <p class="fc-sub"><span class="in-ar">حالات عشتها أو شاركتُ في معالجتها، بلا أسماء جهات. اقرأها، أو ابحث بمشكلتك، أو جرّب تحدّي التخمين.</span><span class="in-en">Cases I lived through or helped resolve, with no organization names. Read them, search by your own problem, or try the guessing challenge.</span></p>
+            <div class="fc-tools">
+                <input id="fc-q" class="fc-in" type="search" autocomplete="off" data-gc-skip placeholder="">
+                <div class="fc-chips" id="fc-chips"></div>
+            </div>
+            <div class="fc-res" id="fc-res"></div>
+            <div class="fc-list" id="fc-list"></div>
+            <div class="fc-box" id="fc-quiz"></div>
+            <div class="fc-box" id="fc-pat"></div>
+        </section>
+
+<script>
+(function(){
+var CASES=[{"type": "fire", "nat": ["t", "p"], "tags": ["protect", "season"], "region": {"ar": "منشأة في المنطقة الوسطى", "en": "A facility in the Central Region"}, "ar": {"title": "حريق في لوحات الجهد المتوسط", "what": "اندلع حريق في لوحات كهرباء الجهد المتوسط داخل منشأة.", "cause": "ارتفاع الأحمال، مع حرارة موسم الصيف، وغرفة كهرباء بلا أنظمة إنذار وإخماد حريق.", "impact": "تعطّل التشغيل مؤقتاً، ولا خسائر بشرية ولا مادية في المبنى.", "lesson": "قياس الأحمال والفحص الحراري قبل الصيف، وتركيب أنظمة إنذار وإخماد في غرف الكهرباء."}, "en": {"title": "Fire in medium-voltage panels", "what": "A fire broke out in the medium-voltage electrical panels of a facility.", "cause": "Rising loads, summer heat, and an electrical room with no fire alarm or suppression systems.", "impact": "Operations were temporarily interrupted. No human casualties and no material loss to the building.", "lesson": "Measure loads and run thermal inspections before summer, and install alarm and suppression systems in electrical rooms."}, "kw": "لوحات كهربائية جهد متوسط حريق نار احمال حرارة صيف غرفة كهرباء انذار اخماد panel load heat switchgear", "quiz": {"ar": ["عطل مفاجئ في مفتاح القطع", "انفجار في محوّل الجهد", "ارتفاع الأحمال وحرارة الصيف وغياب أنظمة الإنذار والإخماد"], "en": ["A sudden fault in the breaker", "A transformer explosion", "Rising loads, summer heat and no alarm or suppression systems"], "ok": 2}}, {"type": "water", "nat": ["t"], "tags": ["season"], "region": {"ar": "مبنى في المنطقة الغربية", "en": "A building in the Western Region"}, "ar": {"title": "أمطار غزيرة تُخرج أجهزة مراكز بيانات من الخدمة", "what": "أمطار قوية على مبنى يخدم مراكز بيانات وغرفة IT حساسة، فتسربت المياه من السقف إلى الغرف.", "cause": "تسرب مياه الأمطار من السقف إلى غرف حساسة، فانقطع التيار الكهربائي وحصل تماس كهربائي حاد، حتى جهاز الـ UPS تعطّل.", "impact": "خسائر في أجهزة غالية، وخروج بعض أجهزة مراكز البيانات من الخدمة.", "lesson": "فحص عزل الأسقف وتصريف الأمطار قبل الموسم، وحساسات تسرب مياه في الغرف الحساسة، وخطة طوارئ للأمطار."}, "en": {"title": "Heavy rain takes data center equipment offline", "what": "Strong rain hit a building serving data centers and a sensitive IT room, and water leaked from the ceiling into the rooms.", "cause": "Rainwater leaked through the roof into sensitive rooms. Power was lost and a severe electrical short occurred, even the UPS failed.", "impact": "Losses of expensive equipment, and some data center devices went out of service.", "lesson": "Inspect roof waterproofing and drainage before the season, add water-leak sensors in sensitive rooms, and keep a rain emergency plan."}, "kw": "مطر امطار ماء مياه تسرب سقف مركز بيانات غرفة it ups تماس انقطاع تيار rain leak roof data center short circuit", "quiz": {"ar": ["ارتفاع الأحمال على الـ UPS", "انفجار ماسورة داخلية", "تسرب مياه الأمطار من السقف إلى غرف حساسة"], "en": ["High load on the UPS", "A burst internal pipe", "Rainwater leaking from the roof into sensitive rooms"], "ok": 2}}, {"type": "sec", "nat": ["t", "p"], "tags": ["protect"], "region": {"ar": "إحدى المنشآت التي عملتُ فيها", "en": "A facility I worked in"}, "ar": {"title": "اختراق أمني وسرقة مواد كهربائية ومعدات", "what": "تعرّضت منشأة لاختراق أمني وسُرقت مواد كهربائية ومعدات.", "cause": "ضعف المنظومة الأمنية والكاميرات.", "impact": "فقدان مواد ومعدات، ولم نتمكن من تحديد السارق.", "lesson": "مراجعة تغطية الكاميرات وتسجيلها، وضبط الدخول والمخزون، وتدقيق دوري للمنظومة الأمنية."}, "en": {"title": "Security breach and theft of electrical materials and equipment", "what": "A facility suffered a security breach and electrical materials and equipment were stolen.", "cause": "A weak security system and weak camera coverage.", "impact": "Loss of materials and equipment, and the thief could not be identified.", "lesson": "Review camera coverage and recording, control access and inventory, and audit the security system regularly."}, "kw": "سرقة اختراق امن كاميرات مخزون معدات مواد كهربائية دخول theft security camera break-in inventory", "quiz": {"ar": ["عطل في أجهزة الإنذار فقط", "انقطاع الكهرباء عن المنشأة", "ضعف المنظومة الأمنية والكاميرات"], "en": ["A fault in the alarm devices only", "A power cut at the facility", "A weak security system and cameras"], "ok": 2}}, {"type": "fire", "nat": ["t"], "tags": ["exec"], "region": {"ar": "إحدى المنشآت التي عملتُ فيها", "en": "A facility I worked in"}, "ar": {"title": "حريق بسبب توصيل لمبات LED", "what": "اندلع حريق بسبب توصيل إحدى لمبات الإضاءة LED.", "cause": "سوء في التوصيلات وتهاون في التركيب وضعف كفاءة المنفّذ.", "impact": "احتراق جزء من المبنى.", "lesson": "تنفيذ التركيبات بفنيين مؤهلين، وفحص واختبار قبل التشغيل والتسليم."}, "en": {"title": "Fire caused by LED lamp wiring", "what": "A fire started from the wiring of an LED lamp.", "cause": "Poor wiring connections, careless installation and low competence of the installer.", "impact": "Part of the building was burned.", "lesson": "Use qualified installers, and inspect and test before energizing and handover."}, "kw": "لمبات ليد led اضاءة توصيلات تركيب حريق كفاءة فني lighting wiring installation fire", "quiz": {"ar": ["لمبات رديئة الصنع فقط", "ارتفاع جهد الشبكة", "سوء التوصيلات وتهاون التركيب وضعف كفاءة المنفّذ"], "en": ["Poor-quality lamps only", "A grid over-voltage", "Poor wiring, careless installation and low installer competence"], "ok": 2}}, {"type": "safe", "nat": ["p"], "tags": ["proc"], "region": {"ar": "إحدى المنشآت", "en": "A facility"}, "ar": {"title": "سقوط فني صيانة من سلم", "what": "سقط فني صيانة من سلم ارتفاعه ثلاثة أمتار.", "cause": "عمل على ارتفاع ثلاثة أمتار بالسلم.", "impact": "كسر في الذراع.", "lesson": "إجراءات العمل على المرتفعات: فحص السلم وتثبيته، ومرافق، ومعدات حماية، وتصريح عمل."}, "en": {"title": "Maintenance technician falls from a ladder", "what": "A maintenance technician fell from a three-meter ladder.", "cause": "Work at height on a ladder, three meters up.", "impact": "A broken arm.", "lesson": "Work-at-height procedure: inspect and secure the ladder, a second person, protective equipment and a work permit."}, "kw": "سقوط سلم ارتفاع فني صيانة كسر سلامة مهنية fall ladder height injury", "quiz": {"ar": ["ضعف في بنية الأرضية", "إهمال الفني الشخصي فقط", "عمل على ارتفاع ثلاثة أمتار بالسلم"], "en": ["A weak floor structure", "The technician's personal carelessness only", "Working at three meters height on a ladder"], "ok": 2}}, {"type": "safe", "nat": ["p"], "tags": ["protect", "proc"], "region": {"ar": "إحدى المنشآت", "en": "A facility"}, "ar": {"title": "صعق كهربائي لفني تكييف", "what": "حاول فني صيانة تكييف مبردات إصلاح الجهاز فلمس جزءاً معدنياً.", "cause": "الجزء المعدني كان عليه ماء، والفني لا يلبس أي معدات حماية.", "impact": "صعق كهربائي وحروق في اليد.", "lesson": "عزل الكهرباء والتأكد من انعدام الجهد قبل العمل، وإلزام معدات الحماية، وتصريح عمل."}, "en": {"title": "Electric shock to a chiller technician", "what": "A chiller maintenance technician tried to service the unit and touched a metal part.", "cause": "The metal part was wet, and the technician wore no protective equipment.", "impact": "Electric shock and burns to the hand.", "lesson": "Isolate power and verify it is dead before work, enforce protective equipment, and use a work permit."}, "kw": "صعق كهربائي تكييف مبردات chiller ماء جزء معدني معدات حماية حروق shock ppe burn", "quiz": {"ar": ["عطل مفاجئ في الجهاز", "ارتفاع رطوبة الجو فقط", "جزء معدني مبلل وفني بلا معدات حماية"], "en": ["A sudden device fault", "High ambient humidity only", "A wet metal part and a technician with no protective equipment"], "ok": 2}}];
+var TY={fire:['حريق','Fire'],water:['مياه','Water'],sec:['أمن','Security'],safe:['سلامة مهنية','Occupational safety']};
+var NAT={t:['فنية','Technical'],p:['إجرائية','Procedural']};
+var TG={protect:['غياب وسائل الحماية والوقاية','Missing protection and prevention'],exec:['سوء التنفيذ وضعف الكفاءة','Poor workmanship and competence'],season:['ظروف الموسم والطقس','Season and weather conditions'],proc:['غياب إجراءات العمل الآمن','Missing safe-work procedures']};
+var SYN=[['حريق','نار','احتراق','اشتعال','دخان','fire'],['مطر','امطار','مياه','ماء','تسرب','سقف','rain','leak','water'],['سرقه','اختراق','امن','كاميرات','كاميرا','security','theft'],['سقوط','سلم','سقط','fall','ladder'],['صعق','كهرباء','تيار','كهربائي','shock'],['انذار','اخماد','حماية','وقاية','alarm'],['حمل','احمال','حراره','صيف','load','heat']];
+var T={ar:{ph:'اكتب مشكلتك: غرفة كهرباء بدون إنذار حريق…',all:'الكل',what:'ماذا حدث',cause:'السبب الجذري',impact:'الأثر',lesson:'الدرس',close:'أقرب الحالات لبحثك',match:'تطابق',none:'ما لقيت حالة قريبة. جرّب كلمات أبسط، مثل: حريق، مياه، سلم، سرقة.',qh:'تحدّى نفسك: خمّن السبب الجذري',qs:'اختر السبب الذي تراه، ثم اكتشف ما حدث فعلاً.',qb:'ابدأ التحدي',qn:'حالة أخرى',qok:'إجابة صحيحة. ',qno:'ليس تماماً. ',ph2:'ما يجمع هذه الحالات',ps:'تصنيف أولي للأسباب المتكررة عبر الحالات.',case:'حالة'},en:{ph:'Type your problem: electrical room with no fire alarm…',all:'All',what:'What happened',cause:'Root cause',impact:'Impact',lesson:'Lesson',close:'Closest cases to your search',match:'match',none:'No close case found. Try simpler words like: fire, water, ladder, theft.',qh:'Challenge yourself: guess the root cause',qs:'Pick the cause you think it was, then see what really happened.',qb:'Start the challenge',qn:'Another case',qok:'Correct. ',qno:'Not quite. ',ph2:'What these cases have in common',ps:'A first-pass classification of the recurring causes across the cases.',case:'Case'}};
+var filter='all',qi=-1,answered=false;
+function lang(){try{return currentLang==='en'?1:0}catch(e){return 0}}
+function lk(){return lang()?'en':'ar'}
+function N(s){return String(s).replace(/[\u064B-\u065F]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase()}
+function $(i){return document.getElementById(i)}
+function hay(c){var a=c.ar,e=c.en;return N([a.title,a.what,a.cause,a.impact,a.lesson,e.title,e.what,e.cause,e.impact,e.lesson,c.kw].join(' '))}
+CASES.forEach(function(c){c._h=hay(c)});
+function chips(){var t=T[lk()],h='<button type="button" class="fc-chip'+(filter==='all'?' on':'')+'" data-f="all" data-gc="fc-filter-all">'+t.all+'</button>';
+ Object.keys(TY).forEach(function(k){h+='<button type="button" class="fc-chip'+(filter===k?' on':'')+'" data-f="'+k+'" data-gc="fc-filter-'+k+'">'+TY[k][lang()]+'</button>'});$('fc-chips').innerHTML=h}
+function list(){var L=lk(),t=T[L],h='';CASES.forEach(function(c,i){if(filter!=='all'&&c.type!==filter)return;var d=c[L];
+ h+='<details class="fc-c" id="fc-'+i+'"><summary><span class="fc-n">'+String(i+1).padStart(2,'0')+'</span><span class="fc-t"><b>'+d.title+'</b><span class="fc-tg"><span>'+TY[c.type][lang()]+'</span>'+c.nat.map(function(n){return '<span>'+NAT[n][lang()]+'</span>'}).join('')+'<em>'+c.region[L]+'</em></span></span><i class="fa-solid fa-chevron-down fc-ch"></i></summary><div class="fc-b"><div><small>'+t.what+'</small><p>'+d.what+'</p></div><div><small>'+t.cause+'</small><p>'+d.cause+'</p></div><div><small>'+t.impact+'</small><p>'+d.impact+'</p></div><div class="ls"><small>'+t.lesson+'</small><p>'+d.lesson+'</p></div></div></details>'});
+ $('fc-list').innerHTML=h;$('fc-count').textContent=CASES.length}
+function tokens(q){return N(q).split(/[^a-z0-9\u0600-\u06FF]+/).filter(function(x){return x.length>1}).map(function(x){return x.replace(/^ال/,'')}).filter(function(x){return x.length>1})}
+function search(){var q=$('fc-q').value.trim(),box=$('fc-res'),t=T[lk()];if(!q){box.className='fc-res';box.innerHTML='';return}
+ var tk=tokens(q);if(!tk.length){box.className='fc-res';box.innerHTML='';return}
+ var rs=CASES.map(function(c,i){var m=0;tk.forEach(function(w){var ok=c._h.indexOf(w)>-1;if(!ok){SYN.forEach(function(g){if(g.some(function(x){return N(x).indexOf(w)>-1||w.indexOf(N(x))>-1})&&g.some(function(x){return c._h.indexOf(N(x))>-1}))ok=true})}if(ok)m++});return{i:i,p:Math.round(m/tk.length*100)}}).filter(function(r){return r.p>0}).sort(function(a,b){return b.p-a.p}).slice(0,3);
+ var h='<h4>'+t.close+'</h4>';if(!rs.length)h+='<div style="font-size:.84rem;color:#d8d8e2">'+t.none+'</div>';
+ rs.forEach(function(r){h+='<button type="button" class="fc-r" data-i="'+r.i+'"><span>'+CASES[r.i][lk()].title+'</span><div class="fc-bar"><i style="width:'+r.p+'%"></i></div><small style="color:#a79ddc;width:2.4rem;text-align:end">'+r.p+'%</small></button>'});
+ box.innerHTML=h;box.className='fc-res on'}
+function quiz(){var L=lk(),t=T[L],box=$('fc-quiz');
+ if(qi<0){box.innerHTML='<h3>'+t.qh+'</h3><p class="fc-sub" style="margin:0 0 .8rem">'+t.qs+'</p><button type="button" class="fc-go" id="fc-start" data-gc="fc-quiz-start">'+t.qb+'</button>';return}
+ var c=CASES[qi],d=c[L],idx=c.quiz[L].map(function(x,i){return i});
+ if(!c._ord){for(var k=idx.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),tmp=idx[k];idx[k]=idx[j];idx[j]=tmp}c._ord=idx}
+ var h='<h3>'+t.case+' '+(qi+1)+'</h3><p class="fc-sub" style="margin:0 0 .6rem"><b style="color:#f2f2f5">'+d.title+'</b><br>'+d.what+'</p>';
+ c._ord.forEach(function(i){h+='<button type="button" class="fc-o" data-o="'+i+'">'+c.quiz[L][i]+'</button>'});
+ h+='<div id="fc-rv"></div>';box.innerHTML=h;if(answered)reveal(c._pick)}
+function reveal(pick){var c=CASES[qi],L=lk(),t=T[L],d=c[L];answered=true;c._pick=pick;
+ [].forEach.call($('fc-quiz').querySelectorAll('.fc-o'),function(b){var o=+b.dataset.o;b.className='fc-o '+(o===c.quiz.ok?'ok':'no');b.disabled=true});
+ $('fc-rv').innerHTML='<div class="fc-rv"><b style="color:#f2f2f5">'+(pick===c.quiz.ok?t.qok:t.qno)+'</b>'+d.cause+'<br><span style="color:#cabdf2">'+t.lesson+': '+d.lesson+'</span><br><br><button type="button" class="fc-go" id="fc-next" data-gc="fc-quiz-next">'+t.qn+'</button></div>'}
+function nextQ(){var n;do{n=Math.floor(Math.random()*CASES.length)}while(n===qi&&CASES.length>1);if(qi>=0){delete CASES[qi]._ord}qi=n;answered=false;delete CASES[qi]._ord;quiz()}
+function pat(){var L=lk(),t=T[L],cnt={};CASES.forEach(function(c){c.tags.forEach(function(g){cnt[g]=(cnt[g]||0)+1})});
+ var ks=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}),h='<h3>'+t.ph2+'</h3><p class="fc-sub" style="margin:0 0 .4rem">'+t.ps+'</p>';
+ ks.forEach(function(k){h+='<div class="fc-pat"><span>'+TG[k][lang()]+'</span><div class="fc-bar"><i style="width:'+Math.round(cnt[k]/CASES.length*100)+'%"></i></div><b>'+cnt[k]+'</b></div>'});
+ $('fc-pat').innerHTML=h}
+function renderCases(){if(!$('fc-list'))return;$('fc-q').placeholder=T[lk()].ph;chips();list();search();quiz();pat()}
+window.renderCases=renderCases;
+document.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('#fieldcases');if(!s)return;
+ var ch=e.target.closest('.fc-chip');if(ch){filter=ch.dataset.f;chips();list();return}
+ var r=e.target.closest('.fc-r');if(r){filter='all';chips();list();var el=$('fc-'+r.dataset.i);if(el){el.open=true;el.scrollIntoView({behavior:'smooth',block:'center'})}return}
+ if(e.target.closest('#fc-start')||e.target.closest('#fc-next')){nextQ();return}
+ var o=e.target.closest('.fc-o');if(o&&!answered){reveal(+o.dataset.o)}});
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='fc-q')search()});
+})();
+</script>
+
         <section id="contact" class="p-5 rounded-2xl bg-raha-surface border border-raha-border text-center space-y-3">
             <h2 class="text-xl font-extrabold text-raha-ink"><span class="in-ar">تواصل معي</span><span class="in-en">Contact me</span></h2>
             <div class="flex flex-wrap justify-center gap-3 text-sm font-bold text-raha-ink">
@@ -1651,6 +1807,7 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
             renderPillarTabs();
             renderOperationalItems();
             renderServices();
+            if(window.renderCases)renderCases();
             renderComparisonMatrix();
             calculateImpact();
 
