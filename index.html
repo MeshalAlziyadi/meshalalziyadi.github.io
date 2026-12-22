@@ -321,7 +321,7 @@ html[dir="rtl"] #pm-menu .pm-sw input:checked+.pm-tg::after{transform:translateX
 #pm-menu .pm-x:hover{background:#c8322a;border-color:#c8322a}
 #pm-menu .pm-dot{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><clipPath id='c'><circle cx='16' cy='16' r='14'/></clipPath></defs><g clip-path='url(%23c)'><rect width='16' height='32' fill='%23ffffff'/><rect x='16' width='16' height='32' fill='%23195739'/></g><circle cx='16' cy='16' r='14' fill='none' stroke='%23195739' stroke-width='2.5'/></svg>") center/100% 100% no-repeat}
 </style>
-    <div id="dock" class="no-print"><button type="button" id="pm-btn" aria-label="وضع العرض | Presentation mode" aria-haspopup="dialog" aria-controls="pm-menu"><svg class="pm-ic1" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><svg class="pm-ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="pm-l1"><span class="in-ar">وضع العرض</span><span class="in-en">Present</span></span><span class="pm-l2"><span class="in-ar">إنهاء العرض</span><span class="in-en">End</span></span></button></div>
+    <div id="dock" class="no-print"><button type="button" id="pm-btn" aria-label="وضع العرض | Presentation mode" aria-haspopup="dialog" aria-controls="pm-menu"><svg class="pm-ic1" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="pm-ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="pm-l1"><span class="in-ar">وضع العرض</span><span class="in-en">Present</span></span><span class="pm-l2"><span class="in-ar">إنهاء العرض</span><span class="in-en">End</span></span></button></div>
 <div id="pm-veil" aria-hidden="true"></div>
 <div id="pm-bd" aria-hidden="true"></div>
 <section id="pm-menu" class="no-print" role="dialog" aria-labelledby="pm-mh" aria-hidden="true">
@@ -503,7 +503,7 @@ html.rm-lock,html.rm-lock body{overflow:hidden}
 
             <!-- Prominent AR / EN Switcher + Isolated Brochure Icon + Quick Request -->
             <div class="flex items-center gap-2 shrink-0">
-                <button id="pm-top" type="button" class="pm-top px-3 py-1.5 rounded-xl bg-raha-surfaceAlt hover:bg-raha-border border border-raha-accent/50 text-xs font-extrabold text-raha-ink flex items-center gap-2 transition shadow-sm" aria-haspopup="dialog" aria-expanded="false" aria-controls="pm-menu" aria-label="وضع العرض | Presentation mode" data-gc="pm-top-open"><svg class="pm-ic1" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><svg class="pm-ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="pm-l1"><span class="in-ar">وضع العرض</span><span class="in-en">Present</span></span><span class="pm-l2"><span class="in-ar">إنهاء العرض</span><span class="in-en">End</span></span></button>
+                <button id="pm-top" type="button" class="pm-top px-3 py-1.5 rounded-xl bg-raha-surfaceAlt hover:bg-raha-border border border-raha-accent/50 text-xs font-extrabold text-raha-ink flex items-center gap-2 transition shadow-sm" aria-haspopup="dialog" aria-expanded="false" aria-controls="pm-menu" aria-label="وضع العرض | Presentation mode" data-gc="pm-top-open"><svg class="pm-ic1" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="pm-ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="pm-l1"><span class="in-ar">وضع العرض</span><span class="in-en">Present</span></span><span class="pm-l2"><span class="in-ar">إنهاء العرض</span><span class="in-en">End</span></span></button>
                 <button id="lang-switch-btn" type="button" onclick="toggleLanguage()" class="px-3.5 py-1.5 rounded-xl bg-raha-surfaceAlt hover:bg-raha-border border border-raha-accent/50 text-xs font-extrabold text-raha-ink flex items-center gap-2 transition cursor-pointer shadow-sm" aria-label="Switch between Arabic and English">
                     <i class="fa-solid fa-language text-raha-accent text-sm"></i>
                     <span id="lang-switch-label">English</span>
@@ -1370,6 +1370,15 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
                 #fieldcases .fp-bp .ls p{color:#cabdf2}
                 #fieldcases .fp-more{display:block;margin:.75rem auto 0;font:inherit;font-size:.8rem;font-weight:800;color:#cabdf2;background:#14131c;border:1px solid #3a3550;border-radius:999px;padding:.5rem 1.2rem;cursor:pointer;transition:border-color .3s ease}
                 #fieldcases .fp-more:hover{border-color:#b8a9e8}
+                #fieldcases .fp-x{display:inline-flex;align-items:center;gap:.35rem;font:inherit;font-size:.74rem;font-weight:800;color:#fff;background:#b3261e;border:0;border-radius:999px;padding:.38rem .85rem;cursor:pointer;transition:background .3s ease}
+                #fieldcases .fp-x:hover{background:#c8322a}
+                #fieldcases .fp-x svg{width:.7rem;height:.7rem;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round}
+                #fieldcases .fp-cr{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:.6rem 0 0}
+                #fieldcases .fp-cr .fp-cnt{margin:0}
+                #fieldcases .fp-btm{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem;margin-top:.75rem}
+                #fieldcases .fp-btm .fp-more{margin:0}
+                #fc-out{transition:height .45s cubic-bezier(.22,.61,.36,1)}
+                @media (prefers-reduced-motion:reduce){#fc-out{transition:none}}
                 #fieldcases .fp-cnt{font-size:.74rem;color:#a8a8b8;margin:.6rem 0 0}
                 #fieldcases .fp-none{font-size:.84rem;color:#d8d8e2;line-height:1.9;margin:.8rem 0 0}
                 #fieldcases .fp-none a{color:#cabdf2;text-decoration:underline;text-underline-offset:3px}
@@ -1437,8 +1446,8 @@ var SYN=[
 ['مؤشرات','اداء','مساءله','kpi','performance','accountability'],
 ['انذار','اخماد','حمايه','وقايه','alarm','suppression']];
 var STOP=['في','من','على','الى','عن','مع','هل','ما','هو','هي','ان','او','كان','كانت','لا','لم','بدون','بعد','قبل','the','and','for','with','was','were','not','has','had'];
-var T={ar:{ph:'ابحث بمشكلتك: كاميرات، مبرد، حريق…',g:{all:'الكل',t:'فنية',a:'إدارية'},allt:'كل المواضيع',what:'ماذا حدث',cause:'السبب الجذري',impact:'الأثر',lesson:'الدرس المستفاد',feat:'حالة مختارة',rand:'حالة أخرى',hint:'اختر تصنيفاً أو موضوعاً، أو ابحث بمشكلتك، لتظهر الحالات المطابقة.',found:function(n){return n+' حالة'},more:function(n){return 'عرض '+n+' أخرى'},none:'لا توجد حالة مطابقة. جرّب كلمات أبسط، مثل: حريق، مياه، كاميرات، مبرد.',send:'أرسل لي مشكلتك',match:'تطابق',chal:'تحدَّ نفسك',back:'العودة إلى الحالات',ql:'تحدّي التخمين',qq:'ما السبب الجذري في تقديرك؟',qok:'إجابة صحيحة. ',qno:'ليست دقيقة. ',next:'حالة أخرى',score:function(a,b){return 'صحيح '+a+' من '+b}},
-en:{ph:'Search: camera, chiller, fire…',g:{all:'All',t:'Technical',a:'Administrative'},allt:'All topics',what:'What happened',cause:'Root cause',impact:'Impact',lesson:'Lesson learned',feat:'Featured case',rand:'Another case',hint:'Pick a category or topic, or search by your problem, to see matching cases.',found:function(n){return n+(n===1?' case':' cases')},more:function(n){return 'Show '+n+' more'},none:'No matching case. Try simpler words, such as: fire, water, camera, chiller.',send:'Send me your problem',match:'match',chal:'Challenge yourself',back:'Back to the cases',ql:'Guessing challenge',qq:'What do you think the root cause was?',qok:'Correct. ',qno:'Not quite. ',next:'Another case',score:function(a,b){return 'Correct '+a+' of '+b}}};
+var T={ar:{ph:'ابحث بمشكلتك: كاميرات، مبرد، حريق…',g:{all:'الكل',t:'فنية',a:'إدارية'},allt:'كل المواضيع',what:'ماذا حدث',cause:'السبب الجذري',impact:'الأثر',lesson:'الدرس المستفاد',feat:'حالة مختارة',rand:'حالة أخرى',close:'إغلاق وإلغاء الفلاتر',hint:'اختر تصنيفاً أو موضوعاً، أو ابحث بمشكلتك، لتظهر الحالات المطابقة.',found:function(n){return n+' حالة'},more:function(n){return 'عرض '+n+' أخرى'},none:'لا توجد حالة مطابقة. جرّب كلمات أبسط، مثل: حريق، مياه، كاميرات، مبرد.',send:'أرسل لي مشكلتك',match:'تطابق',chal:'تحدَّ نفسك',back:'العودة إلى الحالات',ql:'تحدّي التخمين',qq:'ما السبب الجذري في تقديرك؟',qok:'إجابة صحيحة. ',qno:'ليست دقيقة. ',next:'حالة أخرى',score:function(a,b){return 'صحيح '+a+' من '+b}},
+en:{ph:'Search: camera, chiller, fire…',g:{all:'All',t:'Technical',a:'Administrative'},allt:'All topics',what:'What happened',cause:'Root cause',impact:'Impact',lesson:'Lesson learned',feat:'Featured case',rand:'Another case',close:'Close and reset',hint:'Pick a category or topic, or search by your problem, to see matching cases.',found:function(n){return n+(n===1?' case':' cases')},more:function(n){return 'Show '+n+' more'},none:'No matching case. Try simpler words, such as: fire, water, camera, chiller.',send:'Send me your problem',match:'match',chal:'Challenge yourself',back:'Back to the cases',ql:'Guessing challenge',qq:'What do you think the root cause was?',qok:'Correct. ',qno:'Not quite. ',next:'Another case',score:function(a,b){return 'Correct '+a+' of '+b}}};
 var st={q:'',g:'all',d:'all',n:4,open:-1,feat:-1,mode:'b',qi:-1,pick:-1,ids:[],ok:0,tot:0};
 function lang(){try{return currentLang==='en'?1:0}catch(e){return 0}}
 function lk(){return lang()?'en':'ar'}
@@ -1483,18 +1492,34 @@ function arrows(){var el=$('fc-chips'),l=$('fc-al'),r=$('fc-ar');if(!el||!l)retu
  if(max<=2){l.hidden=true;r.hidden=true;return}
  if(rtl){cr=s<-1;cl=s>-(max-1)}else{cl=s>1;cr=s<max-1}
  l.hidden=!cl;r.hidden=!cr}
-function out(){var t=T[lk()],box=$('fc-out'),h='';
+function outNow(){var t=T[lk()],box=$('fc-out'),h='';
  var filtering=!!(tokens(st.q).length||st.g!=='all'||st.d!=='all');
  if(!filtering){
   if(st.feat<0)st.feat=Math.floor(Date.now()/864e5)%CASES.length;
   h='<div class="fp-fl"><span>'+t.feat+'</span><button type="button" class="fp-lk" data-act="rand" data-gc="fc-random">'+t.rand+'</button></div>'+row(st.feat,false);
  }else{
   var rs=find();
-  if(!rs.length){h='<p class="fp-none">'+t.none+' <a href="#contact">'+t.send+'</a></p>'}
-  else{h='<p class="fp-cnt">'+t.found(rs.length)+'</p>';
+  if(!rs.length){h='<p class="fp-none">'+t.none+' <a href="#contact">'+t.send+'</a></p><div class="fp-btm">'+'<button type="button" class="fp-x" data-act="close" data-gc="fc-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'+t.close+'</button>'+'</div>'}
+  else{h='<div class="fp-cr"><p class="fp-cnt">'+t.found(rs.length)+'</p>'+'<button type="button" class="fp-x" data-act="close" data-gc="fc-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'+t.close+'</button>'+'</div>';
    rs.slice(0,st.n).forEach(function(r){h+=row(r.i,false,tokens(st.q).length?r.s:0)});
-   if(rs.length>st.n)h+='<button type="button" class="fp-more" data-act="more" data-gc="fc-more">'+t.more(Math.min(4,rs.length-st.n))+'</button>'}}
+   h+='<div class="fp-btm">';if(rs.length>st.n)h+='<button type="button" class="fp-more" data-act="more" data-gc="fc-more">'+t.more(Math.min(4,rs.length-st.n))+'</button>';h+='<button type="button" class="fp-x" data-act="close" data-gc="fc-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'+t.close+'</button>'+'</div>'}}
  box.innerHTML='<div class="fp-out">'+h+'</div>'}
+var outFirst=true;
+function hdrH(){var h=document.querySelector('header');return h?h.offsetHeight:0}
+function out(done){var box=$('fc-out');
+ if(outFirst||!box||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){outFirst=false;outNow();if(done)done();return}
+ var h0=box.offsetHeight,top0=box.getBoundingClientRect().top;
+ box.style.height=h0+'px';box.style.overflow='hidden';
+ outNow();
+ var inner=box.firstChild,h1=inner?inner.offsetHeight:0;
+ var d=box.getBoundingClientRect().top-top0;if(Math.abs(d)>1)window.scrollBy({top:d,left:0,behavior:'instant'});
+ void box.offsetHeight;box.style.height=h1+'px';
+ var fin=function(){box.removeEventListener('transitionend',fin);clearTimeout(tm);box.style.height='';box.style.overflow='';if(done)done()};
+ var tm=setTimeout(fin,600);box.addEventListener('transitionend',function(e){if(e.target===box)fin()})}
+function resetAll(){
+ var q=$('fc-q'),tgt=q?q.closest('.fp-s')||q.parentNode:null,y=tgt?tgt.getBoundingClientRect().top:0,H=hdrH()+10;
+ var go=function(){st.q='';st.g='all';st.d='all';st.n=4;if(q)q.value='';seg();chips();var c=$('fc-chips');if(c)c.scrollLeft=0;out();arrows()};
+ if(tgt&&y<H){window.scrollBy({top:y-H,left:0,behavior:'smooth'});setTimeout(go,420)}else go()}
 function newQ(){var n,L=CASES.length;do{n=Math.floor(Math.random()*L)}while(n===st.qi&&L>1);st.qi=n;st.pick=-1;
  var c=CASES[n],others=[];CASES.forEach(function(x,i){if(i!==n&&x.d!==c.d)others.push(i)});
  var ids=[n],seen={};seen[c.d]=1;
@@ -1526,6 +1551,7 @@ document.addEventListener('click',function(e){var s=e.target.closest&&e.target.c
   if(!was){c.classList.add('o');r.setAttribute('aria-expanded','true')}return}
  var a=e.target.closest('[data-act]');if(a){var act=a.dataset.act;
   if(act==='more'){st.n+=4;out();return}
+  if(act==='close'){resetAll();return}
   if(act==='rand'){var n;do{n=Math.floor(Math.random()*CASES.length)}while(n===st.feat&&CASES.length>1);st.feat=n;out();return}
   if(act==='next'){newQ();quiz();return}}
  var o=e.target.closest('.fp-o');if(o&&st.pick<0){st.pick=+o.dataset.o;st.tot++;if(st.pick===st.qi)st.ok++;quiz()}});
@@ -1586,12 +1612,11 @@ document.addEventListener('input',function(e){if(e.target&&e.target.id==='fc-q')
                 </div>
                 <div class="ft-meta">
                     <span class="ft-chip" id="footer-scope-text">6 محاور • 24 عنصراً ومؤشر أداء</span>
-                    <p class="ft-series"><span class="in-ar">موقع تجريبي مولّد بمساعدة الذكاء الاصطناعي · ديسمبر 2026</span><span class="in-en">Experimental site, AI-assisted · Dec 2026</span></p>
                 </div>
             </div>
             <div class="ft-c">
-                <span class="in-ar">© 2026 مشعل الزيادي، جميع الحقوق محفوظة · <a href="/license.html" style="color:#b8a9e8;text-decoration:none">حقوق الاستخدام</a></span>
-                <span class="in-en">© 2026 Meshal Alziyadi. All rights reserved. · <a href="/license.html" style="color:#b8a9e8;text-decoration:none">Usage rights</a></span>
+                <span class="in-ar">© 2026 مشعل الزيادي، جميع الحقوق محفوظة</span>
+                <span class="in-en">© 2026 Meshal Alziyadi. All rights reserved.</span>
             </div>
         </div>
     </footer>
@@ -3705,7 +3730,7 @@ var GOV_EXTRA="html.gov{color-scheme:light}"
 +"html[lang=\"en\"].gov body *:not([class*=\"fa-\"]),html[lang=\"en\"].gov body{font-family:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,'Segoe UI',sans-serif!important}"
 +"html.gov header{border-bottom:3px solid #0b5d3b!important}"
 +"html.gov ::selection{background:#0b5d3b;color:#fff}"
-+"html.gov #pm-menu .pm-x,html.gov #pm-tour .pt-end,html.pm-on.gov #dock>#pm-btn{background:#b3261e!important;color:#fff!important;border-color:#b3261e!important}"
++"html.gov #pm-menu .pm-x,html.gov #fieldcases .fp-x,html.gov #pm-tour .pt-end,html.pm-on.gov #dock>#pm-btn{background:#b3261e!important;color:#fff!important;border-color:#b3261e!important}"
 +"html.gov #pm-menu .pm-oi{background:#0b5d3b!important;color:#fff!important}"
 +"html.gov .pm-cur{outline-color:rgba(11,93,59,.6)}";
 var GOV_FONT='https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap';
