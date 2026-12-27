@@ -736,12 +736,13 @@ html[dir="rtl"] .hd-fx::after{background:linear-gradient(270deg,#b8a9e8,rgba(184
 (function(){
 var v=document.getElementById('t3-veil'),h=document.documentElement;
 function go(){try{localStorage.setItem('v3d-lang',h.lang==='en'?'en':'ar');localStorage.setItem('tour-look',h.classList.contains('gov')?'official':'normal')}catch(e){}
- v.classList.add('on');setTimeout(function(){location.href='tour/index.html'},370)}
+ v.classList.add('on');setTimeout(function(){location.href='tour/index.html?walk=1'},370)}
 document.getElementById('t3-open').addEventListener('click',go);document.getElementById('t3-mo').addEventListener('click',go);
 window.addEventListener('pageshow',function(e){if(e.persisted)v.classList.remove('on')});
 })();
 </script>
 </section>
+
 
 
 
