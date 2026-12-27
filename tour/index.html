@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>المنشأة 3D: عارض ومشي</title>
+<meta name="claude:search" content="عارض ثلاثي الأبعاد تفاعلي لمنشأة صناعية ومكتبية من عشر مناطق، بالعربي والإنجليزي. يلف الزائر المجسم ويقربه، ويقصه بمستوى أفقي، ويعزل أي نظام، ويقيس المسافات، ويشوف قدرات المعدات من التصميم الأولي. Interactive 3D facility viewer, dollhouse and section view of plant rooms.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#15181a;--ink:#f3f1ec;--dim:#b9bcb8;--line:#3a4043;--hi:#f2b705;--hink:#15181a;--no:#d92d20;--sky1:#39424a;--sky2:#171b1e}
+:root[data-look=official]{color-scheme:light;--bg:#fff;--ink:#111;--dim:#4c524f;--line:#cfd6d2;--hi:#0c4a34;--hink:#fff;--sky1:#f4f7f5;--sky2:#ccd6d1}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Cairo",Tahoma,sans-serif;display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;min-height:44px;border-radius:6px;padding:0 14px;background:none}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{display:flex;align-items:center;gap:6px 10px;padding:8px 16px;flex-wrap:wrap}
+h1{font-size:21px;line-height:1.3;margin:0;font-weight:700;margin-inline-end:auto}h1 small{display:block;font-size:14px;font-weight:400;color:var(--dim)}
+header button,#bar button{border:1px solid var(--line)}button.on{background:var(--hi)!important;color:var(--hink);border-color:var(--hi)!important}
+#view{position:relative;flex:1;overflow:hidden;background:radial-gradient(circle at 50% 38%,var(--sky1),var(--sky2));user-select:none;-webkit-user-select:none}
+#view.out{background:linear-gradient(#7fa9cf,#d9e4ea 62%)}
+#view.walk{background:linear-gradient(#7fa9cf,#d9e4ea 60%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-3px}#gl:active{cursor:grabbing}#view.m #gl{cursor:crosshair}
+#tags{position:absolute;inset:0;overflow:hidden;pointer-events:none;direction:ltr}
+.t{pointer-events:auto;position:absolute;left:0;top:0;padding:0;width:44px;height:44px;margin:-22px;display:grid;place-items:center}
+.t i{width:15px;height:15px;border-radius:50%;background:var(--hi);border:3px solid #fff;box-shadow:0 1px 6px #000a;transition:transform .3s}.t:hover i,.t.sel i{transform:scale(1.4)}
+.t span,.ml{position:absolute;top:34px;white-space:nowrap;background:#111e;color:#fff;font-size:14px;line-height:1.3;padding:4px 9px;border-radius:4px;opacity:0;transition:opacity .25s;pointer-events:none}
+.t:hover span,.t:focus-visible span,.t.sel span,.all .t span{opacity:1}.t.sel,.t:hover{z-index:2}.ml{left:0;top:0;opacity:1;margin:-14px 0 0 12px;direction:ltr;font-weight:700}
+.t.door{width:auto;height:auto;margin:0;translate:-50% -50%;background:#fff;color:#111;padding:0 12px;font-size:14px;font-weight:500;box-shadow:0 2px 10px #0006;min-height:40px}
+#bar{position:absolute;inset-block-end:12px;inset-inline:12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;pointer-events:none}
+#bar>*{pointer-events:auto;background:var(--bg)}#bar label{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:6px;padding:0 12px;min-height:44px}#cut{width:130px;accent-color:var(--hi);min-height:36px}#cv{min-width:3.6em;font-variant-numeric:tabular-nums}
+#wk{font-weight:700;background:var(--hi)!important;color:var(--hink);border-color:var(--hi)!important}
+.walk #bar label,.walk #top,.walk #ms,.walk #rs{display:none!important}.walk #gl{cursor:move}
+#joy{position:absolute;inset-block-end:70px;left:22px;width:118px;height:118px;border-radius:50%;background:#0006;border:2px solid #fff9;touch-action:none;display:none}#joy i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:#fffd}
+.walk #joy{display:block}#hint{position:absolute;inset-block-start:12px;left:50%;translate:-50% 0;background:#111d;color:#fff;padding:8px 14px;border-radius:6px;font-size:15px;text-align:center;max-width:calc(100% - 24px);width:max-content;pointer-events:none;transition:opacity .6s}
+#load{z-index:6;position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);transition:opacity .4s;text-align:center;padding:24px}#load.off{opacity:0;pointer-events:none}#load i{display:block;width:180px;height:4px;margin:12px auto;background:linear-gradient(90deg,transparent,var(--hi),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:l 1.2s linear infinite}@keyframes l{from{background-position:-100% 0}to{background-position:200% 0}}
+aside{position:absolute;z-index:5;inset-block-start:12px;inset-inline-start:12px;width:min(370px,calc(100% - 24px));max-height:calc(100% - 84px);background:var(--bg);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:9px;box-shadow:0 8px 30px #0005;overflow-y:auto}
+aside h2{margin:0;font-size:22px;line-height:1.35}aside p{margin:0}.en{color:var(--dim);font-size:14px}
+.row{display:flex;gap:8px;align-items:center}.row>*:first-child{margin-inline-end:auto}.x{background:var(--no);color:#fff;font-weight:500}.step{border:1px solid var(--line)}
+.eq{border-top:1px solid var(--line);padding-top:8px}.eq b{display:block}.eq div{display:flex;justify-content:space-between;gap:12px}.eq span:first-child{color:var(--dim)}.eq span:last-child{text-align:end;font-weight:500}
+#q{width:100%;min-height:44px;border:1px solid var(--line);border-radius:6px;background:transparent;padding:0 12px}
+#list{inset-block-end:12px;max-height:none}#res{overflow-y:auto;flex:1;overscroll-behavior:contain}#res h3{font-size:15px;margin:12px 0 2px;color:var(--dim);font-weight:500}
+#res button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:start;padding:6px 8px;border-bottom:1px solid var(--line);border-radius:0}#res button:hover{background:var(--hi);color:var(--hink)}#res small{font-size:13px;opacity:.8;text-align:end}
+nav{display:flex;align-items:flex-start;gap:8px;overflow-x:auto;padding:10px 16px 4px;scroll-snap-type:x proximity}
+nav button{flex:none;width:128px;padding:0;scroll-snap-align:center;text-align:start;font-size:14px;line-height:1.35;border-radius:0;opacity:.75}nav button:hover,nav .on{opacity:1}nav .on{background:none!important;color:inherit;font-weight:700}
+nav img{display:block;width:100%;height:54px;object-fit:cover;border-radius:5px;margin-bottom:4px;border:3px solid transparent}nav .on img{border-color:var(--hi)}
+footer{font-size:13px;color:var(--dim);padding:2px 16px 8px}
+@media(max-width:700px){#fs{display:none}h1{flex:1 1 60%;font-size:19px;order:-2}#lg{order:-1}header{padding:8px 12px}header{gap:6px}header button{padding:0 9px;font-size:14px}nav button{width:104px}nav img{height:42px}aside:not(#list){inset-block:auto 12px;max-height:54%;padding:12px}aside h2{font-size:19px}#cut{width:96px}#bar button{padding:0 10px;font-size:15px}.info .t:not(.sel) span{display:none}}
+@media(max-height:560px){nav img,footer,h1 small{display:none}nav button{width:auto;padding:0 8px}}
+#bk{order:-3;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:#c0392b;color:#fff;font-weight:700;font-size:15px;text-decoration:none}#bk:hover{background:#d4483a}@keyframes t3in{from{opacity:0}to{opacity:1}}body{animation:t3in .5s ease}#vl{position:fixed;inset:0;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .35s ease;z-index:50}body.go #vl{opacity:1;pointer-events:all}
+</style></head><body>
+<header><a id="bk" href="../index.html#tour3d">العودة إلى الموقع</a><h1><span id="zn">عارض المنشأة 3D</span><small id="ze"></small></h1>
+<button id="gd" aria-pressed="false" data-i="gd">جولة موجهة</button><button id="ls" data-i="ls">كل الأنظمة</button><button id="lk">المظهر الرسمي</button><button id="lg" lang="en">English</button><button id="fs" data-i="fs">ملء الشاشة</button></header>
+<main id="view"><canvas id="gl" tabindex="0"></canvas><div id="tags"></div>
+<div id="joy" aria-hidden="true"><i></i></div><div id="hint" role="status" hidden></div>
+<div id="bar"><button id="wk" aria-pressed="false">امش داخل المنشأة</button><label><span data-i="cut">مستوى القص</span><input id="cut" type="range" min="1" max="100" value="80"><output id="cv" for="cut"></output></label><button id="top" data-i="top" aria-pressed="false">مسقط علوي</button><button id="lb" data-i="lb" aria-pressed="false">الأسماء</button><button id="ms" data-i="ms" aria-pressed="false">قياس</button><button id="rs" data-i="rs">إعادة الضبط</button></div>
+<aside id="info" aria-live="polite" hidden><div class="row"><span id="ic"></span><button class="x" data-x data-i="x">إغلاق</button></div><h2 id="ia"></h2><p id="id"></p><div id="ed"></div><div class="row"><button class="step" id="iso" data-i="iso" aria-pressed="false">اعزل النظام</button><button class="step" id="pv" data-i="pv">السابق</button><button class="step" id="nx" data-i="nx">التالي</button></div></aside>
+<aside id="list" hidden><div class="row"><h2 data-i="ls">كل الأنظمة</h2><button class="x" data-x data-i="x">إغلاق</button></div><input id="q" type="search"><div id="res"></div></aside>
+<div id="load" role="status"><div><span id="lt">جاري تحميل المجسم</span><i></i></div></div></main>
+<nav id="nv"></nav>
+<footer data-i="ft">نموذج لمنشأة مرجعية. القدرات من التصميم الأولي، وليست للتنفيذ.</footer>
+<script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script><script src="lib/fflate.js"></script><script src="data.js"></script><script src="app.js"></script>
+<div id="vl"></div><script>(function(){var b=document.getElementById("bk");function t(){b.textContent=document.documentElement.lang==="en"?"Back to the site":"العودة إلى الموقع"}t();new MutationObserver(t).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});b.addEventListener("click",function(e){e.preventDefault();document.body.classList.add("go");var back=false;try{back=document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1}catch(_){}setTimeout(function(){if(back)history.back();else location.href=b.href},360)});addEventListener("pageshow",function(e){if(e.persisted)document.body.classList.remove("go")})})();</script></body></html>
