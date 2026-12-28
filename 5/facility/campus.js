@@ -1,0 +1,60 @@
+// The campus: buildings, places and their texts
+{const D=window.D,Z=D.zones.find(z=>z.id==='Z10');D.zones=[Z,...D.zones.filter(z=>z!==Z)];
+D.cats.push('المباني');D.catsE.push('Buildings');const B=D.cats.length-1;
+// the old lobby gives way to a reception and a service corridor
+D.zones=D.zones.filter(z=>z.id!=='Z8');const zn=id=>D.zones.find(z=>z.id===id),swp=(id)=>{const z=zn(id);z.tags=z.tags.map(t=>t[0]==='>Z8'?['>U1',t[1]]:t)};swp('Z7');swp('Z9');
+const S0=D.sys;for(const k in S0)S0[k].d=S0[k].d.replace('المبردة اللي','المبردة التي').replace('البخار اللي تحتاجه','البخار الذي تحتاجه');
+const add=(id,ar,en,room,tags,after)=>{const z={id,room,ar,en,mb:6,tags,img:'img/'+id+'.webp',keys:{}};const i=D.zones.findIndex(q=>q.id===after);D.zones.splice(i+1,0,z)};
+Z.ar='ساحة المنشأة';Z.en='Facility site';Z.img='img/GATE.webp';
+const O={Z11:['المبنى الإداري – الدور الأرضي','Admin building – ground floor'],Z12:['المبنى الإداري – الدور الأول','Admin building – first floor'],Z9:['الورشة ومنطقة التحميل','Workshop and loading bay']};for(const z of D.zones)if(O[z.id]){z.ar=O[z.id][0];z.en=O[z.id][1]}
+const S=D.sys,b=(id,ar,en,d,de,rows,has)=>S[id]={c:B,ar,en,d,de,rows,has};
+b('BLD1','المبنى الإداري','Administration building','دوران من المكاتب بينهما مصعدان ودرج، مع مخرجي طوارئ وسلم طوارئ خارجي.','Two office floors joined by lifts and a stair, with two emergency exits and an outdoor escape stair.',
+ [['المساحة','Floor area','3,600 م²','3,600 m²'],['الطوابق','Floors','2','2'],['محطات العمل','Workstations','288','288']],
+ [['قاعات اجتماعات','Meeting rooms'],['مكاتب مديرين','Directors’ offices'],['استقبال ومقهى','Reception and café'],['مصعدان ودرج','Two lifts and a stair'],['مخرجا طوارئ وسلم خارجي','Two emergency exits and an escape stair'],['تحكم بالدخول وكاميرات','Access control and CCTV']]);
+b('BLD2','مبنى الأنظمة والخدمات المركزية','Central utilities building','يجمع أنظمة المنشأة تحت سقف واحد: التبريد والكهرباء والحريق والمياه والهواء.','Brings the facility’s systems under one roof: cooling, power, fire, water and air.',
+ [['المساحة','Floor area','6,500 م²','6,500 m²'],['الارتفاع','Height','15 م','15 m'],['غرف الأنظمة','Plant rooms','8','8'],['المخارج','Exits','باب رئيسي ومخرج طوارئ','Main door and emergency exit']],
+ [['استقبال وممر خدمات','Reception and service corridor'],['محطة تبريد','Chiller plant'],['كهرباء رئيسية ومولدات','Main electrical and generators'],['مضخات حريق','Fire pumps'],['مياه وغلايات','Water and boilers'],['مناولة هواء','Air handling'],['ورشة ومنطقة تحميل','Workshop and loading bay']]);
+b('BLD3','مركز البيانات والبنية التحتية','Data centre and infrastructure','مبنى مؤمّن بسياج مستقل ومولدات احتياطية ووحدات تبريد على السطح.','A secured building with its own fence, standby generators and rooftop cooling units.',
+ [['المساحة','Floor area','3,700 م²','3,700 m²'],['الارتفاع','Height','13 م','13 m'],['المولدات الاحتياطية','Standby generators','6','6'],['وحدات التبريد على السطح','Rooftop cooling units','24','24']],
+ [['صالة خوادم بممرات باردة','Data hall with cold aisles'],['غرفة طاقة وUPS','Power and UPS room'],['مركز تشغيل ومراقبة','Operations centre'],['مكاتب وفرق تقنية','Offices and technical teams'],['قاعات اجتماعات واستراحة','Meeting and break rooms'],['إطفاء بالغاز','Gas fire suppression'],['مخرج طوارئ','Emergency exit']]);
+b('BLD4','مصنع المواد الكيميائية','Chemical production plant','أكبر مباني الموقع: صالة إنتاج، ومنطقة معالجة، وخزانات بحوض احتواء، ومبنى مكاتب ملاصق.','The largest building on site: a production hall, a process area, bunded storage tanks and an attached office block.',
+ [['مساحة صالة الإنتاج','Production hall','9,400 م²','9,400 m²'],['الارتفاع','Height','27 م','27 m'],['خزانات التخزين','Storage tanks','6','6'],['أوعية المعالجة','Process vessels','14','14'],['المكاتب','Offices','20','20']],
+ [['خطوط إنتاج ومعدات','Production lines and equipment'],['لوحات كهربائية','Electrical panels'],['إنذار وإطفاء ورغوة','Fire alarm, sprinklers and foam'],['تصريف واحتواء','Drainage and containment'],['خطوط سلامة ومعدات وقاية','Safety lines and PPE'],['استراحات ودورات مياه','Break rooms and restrooms'],['مواقف سيارات','Car parking'],['مخرج طوارئ','Emergency exit']]);
+b('BLD5','المستودعات والمعدات','Warehouse and equipment','مستودع لقطع الغيار والمعدات الثقيلة والسيارات، بأرصفة تحميل مباشرة على الساحة.','Storage for spare parts, heavy equipment and vehicles, with loading docks facing the yard.',
+ [['المساحة','Floor area','7,100 م²','7,100 m²'],['الارتفاع','Height','15 م','15 m'],['أرصفة التحميل','Loading docks','10','10'],['المكاتب','Offices','5','5']],
+ [['أرفف قطع غيار','Spare parts racking'],['معدات ثقيلة','Heavy equipment'],['سيارات ورافعات شوكية','Vehicles and forklifts'],['استراحة ودورة مياه','Break room and restroom'],['مخرج طوارئ','Emergency exit']]);
+const n=(id,c,ar,en,d,de)=>S[id]={c,ar,en,d,de};
+n('SITE GENERATORS',5,'مولدات مركز البيانات','Data centre generators','تغذي مركز البيانات عند انقطاع التيار الرئيسي.','Feed the data centre when the main supply fails.');
+n('DOCKS',7,'أرصفة التحميل','Loading docks','تُحمّل الشاحنات منها وتُفرّغ على مستوى أرضية المستودع.','Trucks load and unload here at the warehouse floor level.');
+n('FOAM',1,'قواذف الرغوة','Foam monitors','توجّه الرغوة أو الماء نحو الخزانات عند الحريق.','Aim foam or water at the tanks in a fire.');
+n('SAFETY',7,'دش الطوارئ وغسيل العيون','Emergency shower and eyewash','يغسل المواد الكيميائية عن الجسم والعينين فور التعرض لها.','Washes chemicals off the body and eyes right after exposure.');
+n('PROCESS',7,'منطقة المعالجة','Process area','أبراج وأوعية ومفاعلات على منصات فولاذية، يخدمها جسر أنابيب.','Columns, vessels and reactors on steel platforms, served by a pipe rack.');
+n('TANK FARM',7,'خزانات المواد الكيميائية','Chemical storage tanks','ستة خزانات داخل حوض خرساني يحتوي أي تسرب.','Six tanks inside a concrete bund that holds any leak.');
+n('PIPE RACK',3,'جسر الأنابيب','Pipe rack','ينقل المواد والمياه والهواء المضغوط بين المصنع ومنطقة المعالجة.','Carries product, water and compressed air between the plant and the process area.');
+n('SIGNAGE',7,'لوحات السلامة والإرشاد','Safety and direction signs','تعرّف الزائر بالمخاطر ومعدات الوقاية المطلوبة وطرق الخروج، بالعربية والإنجليزية.','Show the hazards, the protective gear needed and the ways out, in Arabic and English.');
+n('CABLE TRAYS',2,'مسارات الكابلات','Cable trays','تحمل كابلات القوى والتحكم من اللوحات إلى المعدات.','Carry power and control cables from the panels to the equipment.');
+n('DRAINAGE',4,'قنوات التصريف','Floor drains','تجمع مياه الغسيل والانسكابات وتنقلها إلى المعالجة.','Collect wash water and spills and lead them to treatment.');
+n('PLATFORMS',8,'المنصات والسلالم','Platforms and stairs','توصل الفنيين إلى أعلى الأوعية للتشغيل والصيانة.','Give technicians access to the top of the vessels.');
+n('STRUCTURE',8,'الهيكل الفولاذي','Steel structure','أعمدة وجمالونات تحمل السقف، وقواعدها محمية من الصدم.','Columns and trusses that carry the roof, with guarded bases.');
+n('RACKS',7,'أرفف التخزين','Pallet racking','خمسة مستويات لتخزين المنصات، بحماية عند القواعد.','Five levels of pallet storage with guards at the base.');
+n('PALLETS',7,'منصات البضائع','Pallets','بضائع ومواد معبأة جاهزة للتخزين أو الشحن.','Packed goods ready for storage or dispatch.');
+n('FORKLIFTS',7,'الرافعات الشوكية','Forklifts','تنقل المنصات بين أرصفة التحميل والأرفف.','Move pallets between the docks and the racks.');
+n('WORKBENCHES',7,'طاولات الصيانة','Workbenches','للأعمال الخفيفة وصيانة المركبات والمعدات.','For light work and vehicle maintenance.');
+add('U1','استقبال مبنى الأنظمة وممر الخدمات','Utilities reception and service corridor',[60,14,3.6],[['BMS SYSTEM',[36,8.8,1.8]],['PIPE RACK',[10,10.1,3.3]],['CABLE TRAYS',[50,13.5,3.3]],['SIGNAGE',[24,13.8,1.8]],['FACP (CONTROL SYS)',[39,13.7,1.7]],['FIRE EXTINGUISHERS',[22,13.8,1]],['>Z10',[30,.3,1.6]],['>Z1',[6,13.9,1.5]],['>Z3',[18,13.9,1.5]],['>Z4',[30,13.9,1.5]],['>Z6',[42,13.9,1.5]],['>Z7',[54,13.9,1.5]],['>Z5',[6,9.1,1.5]],['>Z2',[14.4,9.1,1.5]],['>Z9',[47,9.1,1.5]]],'Z10');
+add('W1','المستودعات والمعدات','Warehouse',[122,66,14],[['RACKS',[40,32,4]],['FORKLIFTS',[79.8,12,1.6]],['ROLLING SHUTTER DOORS',[64.6,8.2,3]],['DOCKS',[49.4,9,1]],['PALLETS',[86.4,12,1]],['OVERHEAD CRANE',[103,33,8.6]],['TRACTOR',[92,28.4,1.6]],['GENERATORS',[115.6,36.5,2]],['WORKBENCHES',[96,64.4,1.4]],['SPRINKLER & NOZZLES SYSTEM',[60,24,11.4]],['CONTROL VALVES',[1.2,59.6,2.4]],['FIRE HOSE CABINET',[.6,40,1.4]],['SIGNAGE',[4.6,7.9,2]],['STRUCTURE',[84,38.5,3]],['WASH BASINS',[119.6,3,1]],['>Z10',[108,.3,1.6]]],'Z12');
+add('P1','مصنع المواد الكيميائية','Chemical plant',[120,88.5,16],[['PROCESS',[62,31,4]],['MCC PANEL',[17,19.2,1.8]],['TRANSFORMERS',[7,14.4,2]],['MV SWITCH GEAR',[4.2,26,1.8]],['MAIN SWITCHBOARD',[17,26,1.8]],['ATS PANELS',[28.6,26.2,1.7]],['CAPACITOR BANK',[19.6,12.2,1.7]],['DIESEL PUMP',[8,33.4,1.4]],['ELECTRIC PUMP',[16,33.4,1.2]],['CONTROL VALVES',[16,40,2]],['FIRE WATER TANKS',[2.4,35,2.4]],['ELECTRICAL CONTROL PANELS',[12.8,29.4,1.8]],['FM 200 SYSTEM',[.9,20.6,1.5]],['SPRINKLER & NOZZLES SYSTEM',[60,40,13]],['FIRE HOSE CABINET',[62,11,1.5]],['TANK FARM',[8.6,52,4]],['BOILERS',[8,73,3]],['CHILLER',[18,74,2]],['PIPE RACK',[70,25.6,7]],['CABLE TRAYS',[80,28,2.8]],['PLATFORMS',[60,34,3.6]],['DRAINAGE',[80,36.3,.1]],['SAFETY',[70.4,26.4,2.2]],['BMS SYSTEM',[23.6,55,2]],['SIGNAGE',[37,11,2]],['OFFICE FURNITURE',[84,13,1]],['>Z10',[41,.3,1.6]]],'Z12');
+add('D1','مركز البيانات','Data centre',[74,55,3.6],[['TEL & DATA CABINETS',[45,31.6,2.2]],['UPS',[50,25.4,1.7]],['MAIN SWITCHBOARD',[67,25.4,1.7]],['ATS PANELS',[49.6,16.3,1.7]],['CAPACITOR BANK',[55.3,16.3,1.7]],['DX-UNITS',[73,38.6,1.6]],['FM 200 SYSTEM',[68,54.2,1.6]],['FACP (CONTROL SYS)',[31,54.5,1.6]],['BMS SYSTEM',[35,26,2.2]],['ACCESS CONTROL SYSTEMS',[39.7,10.6,1.2]],['WORKSTATIONS',[10.6,22.6,1.2]],['MEETING ROOM AV',[51,5.8,1.6]],['CABLE TRAYS',[50,28,3.1]],['CCTV SYSTEM',[44,13.4,3.4]],['SIGNAGE',[47.6,5.5,1.8]],['>Z10',[37,.3,1.6]]],'Z12');
+for(const[id,p]of[['Z1',[33.8,15,1.6]],['Z2',[23.8,8.8,1.6]],['Z3',[33.8,2.4,1.6]],['Z4',[29.8,14,1.6]],['Z5',[3,13.8,1.6]],['Z6',[31.8,13,1.6]]])zn(id).tags.push(['>U1',p]);
+zn('Z12').tags.push(['>Z10',[.4,13.4,1.6]]);
+const hub={to:'U1',ar:'ممر الخدمات والمخرج',en:'Service corridor and exit',col:0x9a86d8};
+window.EXTRA={Z10:[{board:1,x:-82.1,y:-25.4,r:0,ar:'سلم الطوارئ',ar2:'مخرج الدور الأول',en:'Emergency stair',en2:'First floor exit'},{board:1,x:-148.8,y:-32.2,r:0,ar:'مخرج طوارئ',ar2:'الدور الأرضي',en:'Emergency exit',en2:'Ground floor'}],Z1:[{x:33.9,y:15,r:-90,...hub}],Z2:[{x:23.9,y:8.8,r:-90,...hub}],Z3:[{x:33.9,y:2.4,r:-90,...hub}],Z4:[{x:29.9,y:14,r:-90,...hub}],Z5:[{x:3,y:13.9,r:0,...hub}],Z6:[{x:31.9,y:13,r:-90,...hub}],
+ Z11:[{x:59.6,y:13.4,r:-90,to:'Z10',kind:'ex',exit:1,hang:[[40.4,13.4,-90],[52.5,13.4,-90],[22,13.4,-90]]}],Z12:[{x:.4,y:13.4,r:90,to:'Z10',kind:'ex',exit:1,hang:[[19.6,13.4,90],[8,13.4,90],[38,13.4,90]]}]};
+Z.tags=[['BLD1',[-116,-30,13]],['BLD2',[-112,44,18]],['BLD3',[4,-46,17]],['BLD4',[50,60,31]],['BLD5',[100,-45,19]],
+ ['ARM BARRIER & ROAD BLOCKER SYSTEM',[-171.5,-4.4,1.4]],['GOLF CAR',[-134,-6.9,2.1]],['COOLING TOWERS',[-27,52,7.6]],['TRANSFORMERS',[-152.5,49,3.9]],['FIRE WATER TANKS',[-125,89.6,6]],['FIRE HYDRANT',[-104,14.6,1.2]],['SITE GENERATORS',[-20.3,-83,3.6]],['PROCESS',[136,54,9]],['PIPE RACK',[140,51.7,9.4]],['TANK FARM',[145,97,8]],['FOAM',[121.2,92,1.8]],['SAFETY',[120.2,78,2.4]],['DOCKS',[106.8,-27,3.2]],['SIGNAGE',[-156.5,-10.6,3.4]],
+ ['>Z11',[-116,-21,2.6]],['>U1',[-90,22.4,2.6]],['>D1',[-13,-18.6,2.6]],['>P1',[37,37,2.6]],['>W1',[64,-20,2.6]],['>Z9',[-58.5,23.4,2.6]]];Z.room=null;
+window.SPOT={GATE:{at:[-160.5,-4.9,3,.02]},
+ BLD1:{b:1,at:[-116.6,-9.6,-88,.1],in:['Z11','Z12'],orbit:[-116,-34,-150,32,46]},
+ BLD2:{b:1,at:[-90,12.5,89,.12],in:['U1','Z3','Z4','Z2'],orbit:[-90,50,-168,-34,64]},
+ BLD3:{b:1,at:[-13,-7.4,-89,.12],in:['D1'],orbit:[-13,-48,-62,38,52]},
+ BLD4:{b:1,at:[36,27.5,86,.12],in:['P1'],orbit:[78,74,-46,-26,92]},
+ BLD5:{b:1,at:[60,-10.6,-72,.08],in:['W1'],orbit:[110,-55,34,42,60]}}}
